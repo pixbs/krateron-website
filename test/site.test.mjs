@@ -6,8 +6,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
 import { pathToFileURL } from 'node:url';
-import { LANGUAGES, root } from '../languages.js';
+import { chosen, LANGUAGES, root, written } from '../languages.js';
 import { build, words } from '../scripts/build.mjs';
+import worker from '../worker.js';
 
 const PAGES = ['index', 'privacy', 'imprint', 'support', '404'], SEEN = PAGES.slice(0, 4);
 const folder = mkdtempSync(join(tmpdir(), 'krateron-')), site = pathToFileURL(`${folder}/`);
@@ -54,7 +55,7 @@ for (const language of LANGUAGES) {
 
   for (const name of PAGES) test(`${language}/${name}: head, one h1, links that lead somewhere`, () => {
     const html = read(`.${root(language)}/${name}.html`);
-    assert.match(html, /^<!doctype html>\n<html lang="[A-Za-z-]+">/);
+    assert.ok(html.startsWith(`<!doctype html>\n<html lang="${written(language)}">`));
     assert.doesNotMatch(html, /\{[a-z{]/);
     one(html, /<h1[ >]([^]*?)<\/h1>/g);
     for (const [, to] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
@@ -76,6 +77,9 @@ for (const language of LANGUAGES) {
     assert.equal(meta(html, 'og:title'), title);
     for (const more of ['og:description', 'og:image', 'og:image:alt', 'og:type', 'og:site_name', 'og:locale']) assert.ok(meta(html, more));
     assert.ok(read('sitemap.xml').includes(`<loc>${address(name, language)}</loc>`));
+    // Each page names all of them, itself too, and the address that chooses: only then search engines believe it.
+    const named = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map(([, tag, to]) => [tag, to]);
+    assert.deepEqual(named, [...LANGUAGES.map((other) => [other, address(name, other)]), ['x-default', address(name, 'en').replace('/en/', '/')]]);
   });
 
   test(`${language}: what is said to machines about the game can be read`, () => {
@@ -83,6 +87,16 @@ for (const language of LANGUAGES) {
     assert.equal(game.name, 'Krateron');
   });
 }
+
+test('an address without a language leads to the one the browser asks for first', () => {
+  for (const [asked, language] of [['de-AT,de;q=0.9,en;q=0.8', 'de'], ['nl,fr;q=0.7,uk;q=0.8', 'uk'], ['pt-PT', 'pt'], ['EN-gb', 'en'],
+    ['fr;q=0,it;q=0.1', 'it'], ['nl', 'en'], ['*', 'en'], ['', 'en'], [undefined, 'en']]) assert.equal(chosen(asked), language, asked);
+  const ask = (path, headers = {}) => worker.fetch(new Request(`https://krateron.com${path}`, { headers }), {});
+  const answer = ask('/privacy?a=1', { 'accept-language': 'pl' });
+  assert.deepEqual([answer.status, answer.headers.get('location'), answer.headers.get('vary')], [302, '/pl/privacy?a=1', 'accept-language']);
+  assert.equal(ask('/').headers.get('location'), '/en/');
+  assert.equal(ask('/play').headers.get('location'), '/play/');
+});
 
 test('titles and descriptions are all different', () => {
   for (const what of ['title', 'description']) {
@@ -92,7 +106,7 @@ test('titles and descriptions are all different', () => {
 });
 
 test('the postal address stands on imprint and policy as a mark only, for the repository is public', () => {
-  for (const name of ['imprint', 'privacy']) assert.equal(read(`${name}.html`).split('(address)').length, 2);
+  for (const name of ['imprint', 'privacy']) assert.equal(read(`en/${name}.html`).split('(address)').length, 2);
 });
 
 test('the sharing picture has the size the pages name', () => {

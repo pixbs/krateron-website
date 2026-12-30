@@ -2,11 +2,11 @@
 //   node scripts/build.mjs     wrangler runs it by itself before it serves, previews or deploys
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { ENGLISH, LANGUAGES, locale, root, written } from '../languages.js';
+import { ENGLISH, LANGUAGES, locale, PAGES, root, written } from '../languages.js';
 
-const SITE = 'https://krateron.com', PAGES = ['index', 'privacy', 'imprint', 'support', '404'];
+const SITE = 'https://krateron.com', FILES = ['index', 'privacy', 'imprint', 'support', '404'];
 const here = new URL('../', import.meta.url), read = (path) => readFileSync(new URL(path, here), 'utf8');
-const url = (name, language) => `${SITE}${root(language)}/${name === 'index' ? '' : name}`;
+const path = (name) => `/${name.replace('index', '')}`;
 
 // The repository is public, so the postal address is a variable at Cloudflare. Elsewhere a mark stands in its place.
 const address = process.env.ADDRESS || '(address)';
@@ -43,12 +43,15 @@ function size(title) {
 function page(name, language) {
   const text = words(language), open = places(language), key = { index: 'home', 404: 'missing' }[name] ?? name;
   const given = {
-    address, mail: open.mail, lang: written(language), locale: locale(language), root: root(language), url: url(name, language),
+    address, mail: open.mail, lang: written(language), locale: locale(language), root: root(language), url: SITE + root(language) + path(name),
     seen: read(`pages/parts/${name === '404' ? 'unseen' : 'seen'}.html`).trimEnd(),
-    // The same page in each language, for search engines and for people.
-    alternates: LANGUAGES.map((other) => `<link rel="alternate" hreflang="${other}" href="${url(name, other)}">`)
-      .concat(`<link rel="alternate" hreflang="x-default" href="${url(name, ENGLISH)}">`).join('\n'),
-    others: LANGUAGES.map((other) => `<a href="${root(other)}/${name === 'index' || name === '404' ? '' : name}" lang="${written(other)}" hreflang="${other}"${
+    // The same page in each language, for search engines, for shared links and for people. The address without a language
+    // is for all who speak none of them.
+    alternates: [...LANGUAGES.map((other) => [other, SITE + root(other) + path(name)]), ['x-default', SITE + path(name)]]
+      .map(([tag, to]) => `<link rel="alternate" hreflang="${tag}" href="${to}">`).join('\n'),
+    locales: LANGUAGES.filter((other) => other !== language)
+      .map((other) => `<meta property="og:locale:alternate" content="${locale(other)}">`).join('\n'),
+    others: LANGUAGES.map((other) => `<a href="${root(other)}${name === '404' ? '/' : path(name)}" lang="${written(other)}" hreflang="${other}"${
       other === language ? ' aria-current="true"' : ''}>${words(other).language}</a>`).join(''),
   };
   const say = (words) => words
@@ -70,13 +73,17 @@ export function build(dist) {
   rmSync(dist, { recursive: true, force: true });
   cpSync(new URL('public/', here), dist, { recursive: true });
   for (const language of LANGUAGES) {
-    mkdirSync(new URL(`.${root(language)}/`, dist), { recursive: true });
-    for (const name of PAGES) writeFileSync(new URL(`.${root(language)}/${name}.html`, dist), page(name, language));
+    mkdirSync(new URL(`.${root(language)}/`, dist));
+    for (const name of FILES) writeFileSync(new URL(`.${root(language)}/${name}.html`, dist), page(name, language));
   }
-  const seen = LANGUAGES.flatMap((language) => PAGES.filter((name) => name !== '404').map((name) => url(name, language)));
+  cpSync(new URL(`.${root(ENGLISH)}/404.html`, dist), new URL('404.html', dist));
+  // The language of each page once more as a header, for search engines that do not read hreflang.
+  const headers = LANGUAGES.map((language) => `${root(language)}/*\n  Content-Language: ${written(language)}\n`);
+  writeFileSync(new URL('_headers', dist), [readFileSync(new URL('_headers', dist), 'utf8'), ...headers].join('\n'));
+  const all = LANGUAGES.flatMap((language) => PAGES.map((page) => root(language) + page));
   writeFileSync(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...seen, `${SITE}/play/`].map((address) => `<url><loc>${address}</loc></url>`).join('\n')}
+${[...all, '/play/'].map((page) => `<url><loc>${SITE}${page}</loc></url>`).join('\n')}
 </urlset>
 `);
 }

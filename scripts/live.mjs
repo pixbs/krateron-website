@@ -14,6 +14,8 @@ async function look() {
     // Cloudflare can add statistics, hide mail addresses or write into robots.txt: settings of the domain, see AGENTS.md.
     assert.ok(await answer.text() === readFileSync(new URL(name, dist), 'utf8'), `${path} is not what the file says`);
   }));
+  const german = await fetch(site, { headers: { 'accept-language': 'de-AT,en;q=0.5' }, redirect: 'manual' });
+  assert.equal(german.headers.get('location'), '/de/');
   const game = await fetch(`${site}/play`);
   assert.equal(game.url, `${site}/play/`);
   assert.match(await game.text(), /<canvas/);

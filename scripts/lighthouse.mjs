@@ -4,15 +4,15 @@
 import { execFile } from 'node:child_process';
 import { availableParallelism } from 'node:os';
 import { promisify } from 'node:util';
-import { ENGLISH, LANGUAGES, root } from '../languages.js';
+import { ENGLISH, LANGUAGES, PAGES, root } from '../languages.js';
 
-const LIGHTHOUSE = 'lighthouse@', PAGES = ['/', '/privacy', '/imprint', '/support'];
+const LIGHTHOUSE = 'lighthouse@13.9.1';
 const [site, all] = process.argv.slice(2), run = promisify(execFile);
 const jobs = LANGUAGES.flatMap((language) => (language === ENGLISH || all ? PAGES : ['/']).flatMap((page) =>
   (language === ENGLISH ? ['phone', 'desktop'] : ['phone']).map((device) => [root(language) + page, device])));
 
 async function measure([page, device]) {
-  const flags = ['--quiet', '--output=json', '--chrome-flags=--headless=new', '--only-categories=accessibility,best-practices,seo'];
+  const flags = ['--quiet', '--output=json', '--throttling-method=provided', '--disable-full-page-screenshot', '--chrome-flags=--headless=new', '--only-categories=accessibility,best-practices,seo'];
   if (device === 'desktop') flags.push('--preset=desktop');
   const { stdout } = await run('npx', ['--yes', LIGHTHOUSE, site + page, ...flags], { maxBuffer: 1e9 });
   const { categories, audits } = JSON.parse(stdout), parts = Object.values(categories);

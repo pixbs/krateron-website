@@ -44,6 +44,7 @@ function draw(now) {
   }
   const { width, height } = sky, from = game.frame(seconds);
   brush.putImageData(new ImageData(new Uint8ClampedArray(game.memory.buffer, from, width * height * 4), width, height), 0, 0);
+  sky.hidden = false; // an empty one would be a black box
   colour();
 }
 

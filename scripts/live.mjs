@@ -1,21 +1,19 @@
-// Looks at the site after a deploy: every page as in the files, the game under /play, and nothing added on the way.
+// Looks at the site after a deploy: every page as in `dist`, the game under /play, and nothing added on the way.
 //   node scripts/live.mjs https://krateron.com
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { setTimeout as wait } from 'node:timers/promises';
 
-const site = process.argv[2];
-const file = (name) => readFileSync(new URL(`../public/${name}`, import.meta.url), 'utf8');
+const site = process.argv[2], dist = new URL('../dist/', import.meta.url);
+const files = readdirSync(dist, { recursive: true }).filter((name) => /\.(html|txt|xml)$/.test(name) && !name.endsWith('404.html'));
 
 async function look() {
-  for (const [path, name] of [['/', 'index.html'], ['/privacy', 'privacy.html'], ['/imprint', 'imprint.html'], ['/support', 'support.html'], ['/robots.txt', 'robots.txt'], ['/sitemap.xml', 'sitemap.xml']]) {
-    const answer = await fetch(site + path), text = await answer.text();
+  await Promise.all(files.map(async (name) => {
+    const path = `/${name.replace(/(index)?\.html$/, '')}`, answer = await fetch(site + path);
     assert.equal(answer.status, 200, path);
-    assert.ok(!text.includes('{{'), `${path}: the address is missing`);
-    // Cloudflare can add statistics, hide mail addresses or write into robots.txt: the zone settings turn that off.
-    const [before, after = ''] = file(name).split('{{ADDRESS}}');
-    assert.ok(text.startsWith(before) && text.endsWith(after), `${path} is not what the file says`);
-  }
+    // Cloudflare can add statistics, hide mail addresses or write into robots.txt: settings of the domain, see AGENTS.md.
+    assert.ok(await answer.text() === readFileSync(new URL(name, dist), 'utf8'), `${path} is not what the file says`);
+  }));
   const game = await fetch(`${site}/play`);
   assert.equal(game.url, `${site}/play/`);
   assert.match(await game.text(), /<canvas/);
@@ -30,4 +28,4 @@ for (let left = 12; ; left--) {
     await wait(10_000);
   }
 }
-console.log(`${site} is as it should be.`);
+console.log(`${site} is as it should be, ${files.length} files.`);

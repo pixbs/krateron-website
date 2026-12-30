@@ -41,6 +41,8 @@ imprint.address: Adres
 imprint.mail: E-posta
 imprint.marks: Ticari markalar
 imprint.marks.text: App Store, iPhone ve iPad, Apple Inc. şirketinin ticari markalarıdır. Google Play ve Android, Google LLC şirketinin ticari markalarıdır.
+imprint.letters: Harfler
+imprint.letters.text: Japonca, Korece ve Çince harfler, TakWolf'un [SIL Open Font License 1.1]({licence}) lisanslı Fusion Pixel Font yazı tipinden yapılmıştır.
 
 privacy.title: Krateron gizlilik politikası
 privacy.description: Krateron hakkınızda veri toplamaz: hesap, reklam, istatistik, izleme yok. Oyunun neyi kaydettiği, onu kimin ulaştırdığı ve haklarınız.

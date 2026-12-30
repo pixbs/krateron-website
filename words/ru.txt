@@ -41,6 +41,8 @@ imprint.address: Адрес
 imprint.mail: Электронная почта
 imprint.marks: Товарные знаки
 imprint.marks.text: App Store, iPhone и iPad являются товарными знаками Apple Inc. Google Play и Android являются товарными знаками Google LLC.
+imprint.letters: Шрифт
+imprint.letters.text: Японские, корейские и китайские знаки сделаны из шрифта Fusion Pixel Font (автор TakWolf) по лицензии [SIL Open Font License 1.1]({licence}).
 
 privacy.title: Политика конфиденциальности Krateron
 privacy.description: Krateron не собирает данных о вас: нет аккаунта, рекламы, статистики и отслеживания. Что сохраняет игра, кто её доставляет и какие у вас права.

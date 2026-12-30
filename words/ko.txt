@@ -1,0 +1,105 @@
+# The words of krateron.com in Korean.
+
+language: 한국어
+nav.legal: 법적 고지
+nav.languages: 언어
+share.picture: 빨강과 파랑 유닛이 있는 얼음 별 위에 픽셀 글자로 쓴 Krateron 이름.
+
+home.title: Krateron: 작은 별에서 펼치는 턴제 전략 게임
+home.description: 한 판이 작은 별 하나, 그 별 전체가 차지할 땅이다. iPhone, iPad, Android, 웹에서 하는 턴제 전략 게임. 광고도 계정도 없다.
+home.about: 한 판이 작은 별 하나, 그 별 전체가 차지할 땅이다. 은하 6곳, 별 21개, 여섯 종족이 나오는 턴제 전략 게임.
+home.genre: 턴제 전략
+
+home.line: 작은 별에서 펼치는 턴제 전략 게임.
+home.short: 땅을 차지하고, 광석을 캐고, 상대 기지를 빼앗자.
+badge.soon: 출시 예정
+badge.web: 최신 버전
+
+link.privacy: 개인정보
+link.imprint: 운영자
+link.support: 지원
+
+missing.title: 없는 페이지: Krateron
+missing.description: 이 페이지는 없다.
+missing.name: 우주 미아
+missing.text: 여기에는 페이지가 없다. [Krateron]({home}) 첫 화면으로 돌아가자.
+
+support.title: Krateron 지원
+support.description: Krateron에 잘못된 점이나 알기 어려운 점이 있나요? 메일을 보내거나 GitHub에 이슈를 남겨 주세요. 적을 내용과 진행 상황 저장 위치도 안내합니다.
+support.name: 지원
+support.write: 잘못된 점이나 알기 어려운 점이 있나요? {mail} 주소로 메일을 보내 주세요. 어떤 기기로 게임을 하는지도 적어 주세요.
+support.issue: [GitHub]({issues})에 이슈를 남겨도 됩니다. 이슈는 누구나 볼 수 있습니다.
+support.progress: 진행 상황
+support.progress.text: 진행 상황은 게임을 하는 기기에만 저장됩니다. 저희는 볼 수도, 되살릴 수도 없습니다.
+
+imprint.title: Krateron 운영자 정보
+imprint.description: 게임 Krateron과 krateron.com의 책임자, 주소, 이메일. 독일 디지털서비스법 제5조에 따른 정보입니다.
+imprint.name: 운영자 정보
+imprint.law: 게임 Krateron과 krateron.com에 대한 독일 디지털서비스법(DDG) 제5조에 따른 정보입니다.
+imprint.responsible: 책임자
+imprint.address: 주소
+imprint.mail: 이메일
+imprint.marks: 상표
+imprint.marks.text: App Store, iPhone, iPad는 Apple Inc.의 상표입니다. Google Play와 Android는 Google LLC의 상표입니다.
+imprint.letters: 글자
+imprint.letters.text: 일본어, 한국어, 중국어 글자는 TakWolf의 Fusion Pixel Font로 만들었습니다. 이 글꼴의 라이선스는 [SIL Open Font License 1.1]({licence})입니다.
+
+privacy.title: Krateron 개인정보 처리방침
+privacy.description: Krateron은 이용자에 관한 데이터를 수집하지 않습니다. 계정, 광고, 통계, 추적이 없습니다. 게임이 저장하는 것, 전송하는 곳, 이용자의 권리.
+privacy.name: 개인정보 처리방침
+privacy.date: 2026년 12월 30일 기준. iPhone, iPad, Android, 웹의 게임 Krateron과 이 웹사이트 krateron.com에 대한 내용입니다.
+privacy.short: 이 게임은 이용자에 관한 데이터를 수집하지 않습니다. 계정, 광고, 구매, 통계, 추적이 모두 없습니다.
+
+privacy.who: 개인정보처리자
+
+privacy.saves: 게임이 저장하는 것
+privacy.saves.text: 진행 상황과 설정입니다. 이 데이터는 이용자의 기기에 남습니다. 저희에게 전달되는 일은 없으며, 저희는 볼 수도 없습니다.
+privacy.saves.apple: iPhone과 iPad
+privacy.saves.apple.text: 앱의 저장 공간에 저장됩니다. 기기를 백업하면 백업에도 포함됩니다. 백업은 이용자와 Apple만 가지고 있습니다.
+privacy.saves.android: Android
+privacy.saves.android.text: 앱의 저장 공간에 저장됩니다. 백업이 켜져 있으면 Google 계정에 사본이 보관됩니다. 사본은 이용자와 Google만 가지고 있습니다.
+privacy.saves.web: 웹
+privacy.saves.web.text: 브라우저의 저장 공간에 게임 사본과 함께 저장됩니다. 그래서 인터넷 없이도 게임이 시작됩니다.
+privacy.saves.delete: 삭제 방법
+privacy.saves.delete.text: 앱을 삭제하거나 브라우저에서 krateron.com의 데이터를 지우면 됩니다. 백업은 Apple 계정이나 Google 계정의 설정에서 삭제합니다.
+privacy.saves.law: 이 저장이 없으면 게임이 진행 상황을 잊어버립니다. 따라서 법은 동의를 요구하지 않습니다(독일 법률 TDDDG 제25조 제2항 제2호).
+privacy.saves.offline: 앱이 스스로 인터넷에 접속하는 일은 없습니다. Android 앱이 가진 권한은 휴대전화를 진동시키는 것 하나뿐입니다. iPhone 앱은 어떤 권한도 요청하지 않습니다.
+
+privacy.stores: App Store와 Google Play
+privacy.stores.text: 앱은 Apple이나 Google에서 받습니다. 두 회사가 그곳에서 이용자에 관해 알게 되는 것은 각 회사의 책임입니다:
+privacy.stores.apple: [App Store 및 개인정보 보호]({apple})
+privacy.stores.google: [Google 개인정보 처리방침]({google})
+privacy.stores.show: 두 회사는 게임을 몇 명이 다운로드했는지 저희에게 보여 줍니다. 기기가 이런 데이터를 개발자와 공유하도록 이용자가 허용한 경우에는 비정상 종료 보고서와 게임을 얼마나 자주 사용하는지도 보여 줍니다. 이용자가 누구인지는 알려 주지 않습니다. 저희는 이 정보를 게임을 고치고 개선하는 데에만 사용하며, 이는 저희의 정당한 이익입니다(GDPR 제6조 제1항 (f)호). 저희는 사본을 보관하지 않습니다. 이 정보는 Apple과 Google이 보관하는 동안 두 회사에 남아 있습니다.
+privacy.stores.review: 이용자가 쓴 리뷰는 그곳에서 정한 이름으로 공개됩니다.
+
+privacy.site: 이 웹사이트와 웹 게임
+privacy.site.text: 이 웹사이트와 웹 게임은 Cloudflare, Inc.(101 Townsend Street, San Francisco, CA 94107, 미국)가 저희를 위해 전송합니다. 요청할 때마다 이용자의 브라우저는 다음을 보냅니다:
+privacy.site.what: 항목
+privacy.site.what.text: IP 주소, 시각, 페이지나 파일의 주소, 어느 페이지에서 왔는지, 선호하는 언어, 브라우저와 시스템의 종류입니다. 사이트에 연결할 수 없으면 브라우저가 그 오류를 Cloudflare에 보고할 수 있습니다.
+privacy.site.why: 목적
+privacy.site.why.text: 사이트를 전송하고, 이용자의 언어로 열고, 공격을 막기 위해서입니다. 이는 저희의 정당한 이익입니다(GDPR 제6조 제1항 (f)호).
+privacy.site.long: 보관 기간
+privacy.site.long.text: 저희는 로그를 보관하지 않습니다. Cloudflare는 자사의 로그가 이 목적에 더 이상 필요하지 않으면 삭제합니다.
+privacy.site.usa: 미국
+privacy.site.usa.text: Cloudflare는 계약에 따라 저희를 위해 일하며(GDPR 제28조), EU-미국 데이터 프라이버시 프레임워크 인증을 받았습니다(GDPR 제45조). 표준계약조항이 이를 뒷받침합니다(GDPR 제46조).
+privacy.site.cookies: 저희는 쿠키를 설정하지 않으며, 다른 사이트에서 아무것도 불러오지 않습니다. Cloudflare가 어떤 방문을 공격으로 판단한 경우에만 확인을 요구하고 그 결과를 기억하는 쿠키를 설정할 수 있습니다. 자세한 내용: [Cloudflare 개인정보 처리방침]({cloudflare}).
+
+privacy.write: 저희에게 연락하는 경우
+privacy.write.mail: 이메일
+privacy.write.mail.text: 이용자의 이메일 주소와 메시지는 답변하는 데에만 사용합니다. 이는 저희와 이용자의 정당한 이익입니다(GDPR 제6조 제1항 (f)호). 저희 메일함은 Google Ireland Limited(Gordon House, Barrow Street, Dublin 4, 아일랜드)가 운영합니다. Google은 미국에서도 메일을 처리할 수 있으며, 데이터 프라이버시 프레임워크 인증을 받았습니다. 용건이 끝나면 메시지를 삭제합니다. 다만 법에 따라 보관해야 하는 경우는 예외입니다.
+privacy.write.github: GitHub
+privacy.write.github.text: 그곳에 쓴 이슈는 공개됩니다. 해당 사이트의 책임은 GitHub, Inc.에 있습니다: [GitHub 개인정보 처리방침]({github}).
+
+privacy.rights: 이용자의 권리
+privacy.rights.text: {mail} 주소로 메일을 보내 주십시오. 이용자는 저희가 가진 이용자에 관한 데이터를 요청하고(GDPR 제15조), 그 데이터의 정정(제16조), 삭제(제17조), 처리 제한(제18조)을 요구하며, 가져갈 수 있는 형식으로 받을 수 있습니다(제20조). 저희에게 연락한 적이 없다면, 이용자와 연결할 수 있는 정보가 저희에게 없을 가능성이 매우 큽니다.
+privacy.rights.free: 저희에게 데이터를 제공할 의무는 없습니다. 여기에서 이용자에 관한 결정을 기계가 내리는 일은 없습니다.
+privacy.rights.complain: 이용자가 사는 곳이나 저희가 있는 곳의 데이터 보호 감독기관에 민원을 제기할 수 있습니다. 저희가 있는 곳의 기관: Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59-61, 10555 Berlin, 독일, {authority}.
+
+privacy.object: 반대할 권리
+privacy.object.text: 저희가 정당한 이익을 근거로 삼는 경우, 이용자는 자신의 상황에서 비롯된 이유로 언제든지 반대할 수 있습니다(GDPR 제21조). 그러면 저희는 중단합니다. 다만 더 우선하는 강력한 사유가 있거나 법적 청구를 위해 데이터가 필요한 경우는 예외입니다. {mail} 주소로 메일 한 통을 보내면 충분합니다.
+
+privacy.children: 아동
+privacy.children.text: 이 게임은 누구에게서도 아무것도 수집하지 않으므로, 아동에게서도 수집하지 않습니다.
+
+privacy.changes: 변경
+privacy.changes.text: 게임이나 이 사이트가 데이터를 다른 방식으로 다루기 시작하면, 이 페이지가 먼저 바뀝니다. 위의 날짜는 이 페이지가 언제 기준인지 알려 줍니다.

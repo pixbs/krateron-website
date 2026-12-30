@@ -1,0 +1,105 @@
+# The words of krateron.com in traditional Chinese, for Taiwan.
+
+language: 繁體中文
+nav.legal: 法律資訊
+nav.languages: 語言
+share.picture: 以像素字寫成的Krateron，下方是一顆冰星球，上面有紅藍兩方的小隊。
+
+home.title: Krateron：小星球上的回合制策略遊戲
+home.description: 每一局都是一顆小星球，整顆都是可以拿下的土地。回合制策略遊戲，在iPhone、iPad、Android和網頁上都能玩。沒有廣告，不需要帳號。
+home.about: 每一局都是一顆小星球，整顆都是可以拿下的土地。回合制策略遊戲，有6個星系、21顆星球和6個種族。
+home.genre: 回合制策略遊戲
+
+home.line: 小星球上的~回合制~策略遊戲。
+home.short: 佔領土地，開採礦石，拿下對手的基地。
+badge.soon: 即將推出
+badge.web: 最新版本
+
+link.privacy: 隱私權
+link.imprint: 營運者資訊
+link.support: 技術支援
+
+missing.title: 找不到頁面：Krateron
+missing.description: 這個頁面不存在。
+missing.name: 在太空中迷路了
+missing.text: 這裡沒有頁面。回到[Krateron]({home})。
+
+support.title: Krateron技術支援
+support.description: Krateron有問題，或是哪裡不清楚嗎？寫信給我們，或在GitHub上回報問題。這裡說明信裡要寫什麼，以及遊戲進度存在哪裡。
+support.name: 技術支援
+support.write: 遇到問題，或是哪裡不清楚嗎？請寫信到{mail}，並告訴我們你用什麼裝置玩。
+support.issue: 你也可以在[GitHub]({issues})上回報問題，內容是公開的。
+support.progress: 你的進度
+support.progress.text: 進度只存在你的裝置上。我們看不到，也無法復原。
+
+imprint.title: Krateron營運者資訊
+imprint.description: 遊戲Krateron與網站krateron.com由誰負責，附地址和電子郵件。依德國《數位服務法》（DDG）第5條提供的資訊。
+imprint.name: 營運者資訊
+imprint.law: 依德國《數位服務法》（DDG）第5條，就遊戲Krateron與網站krateron.com提供的資訊。
+imprint.responsible: 負責人
+imprint.address: 地址
+imprint.mail: 電子郵件
+imprint.marks: 商標
+imprint.marks.text: App Store、iPhone和iPad是Apple Inc.的商標。Google Play和Android是Google LLC的商標。
+imprint.letters: 字型
+imprint.letters.text: 日文、韓文和中文字以TakWolf的Fusion Pixel Font製作而成，該字型採用[SIL Open Font License 1.1]({licence})授權。
+
+privacy.title: Krateron隱私權政策
+privacy.description: Krateron不蒐集您的資料：沒有帳號，沒有廣告，沒有統計，沒有追蹤。本頁說明遊戲會儲存什麼、由誰傳送，以及您的權利。
+privacy.name: 隱私權政策
+privacy.date: 版本日期：2026年12月30日。適用於iPhone、iPad、Android和網頁上的遊戲Krateron，以及本網站krateron.com。
+privacy.short: 本遊戲不蒐集您的資料。沒有帳號，沒有廣告，沒有內購，沒有統計，沒有追蹤。
+
+privacy.who: 由誰負責
+
+privacy.saves: 遊戲會儲存什麼
+privacy.saves.text: 您的遊戲進度和設定。這些資料留在您的裝置上。我們不會收到，也無法看到。
+privacy.saves.apple: iPhone和iPad
+privacy.saves.apple.text: 存放在應用程式的儲存空間。如果您備份裝置，備份裡也會有這些資料。只有您和Apple持有備份。
+privacy.saves.android: Android
+privacy.saves.android.text: 存放在應用程式的儲存空間。如果已開啟備份，您的Google帳號會保留一份副本。只有您和Google持有副本。
+privacy.saves.web: 網頁
+privacy.saves.web.text: 存放在瀏覽器的儲存空間，並附有一份遊戲副本，讓遊戲沒有網路也能啟動。
+privacy.saves.delete: 如何刪除
+privacy.saves.delete.text: 刪除應用程式，或在瀏覽器中清除krateron.com的資料。備份可以在您的Apple或Google帳號設定中刪除。
+privacy.saves.law: 不儲存這些資料，遊戲就會忘記您的進度，因此法律不要求取得同意（德國TDDDG第25條第2項第2款）。
+privacy.saves.offline: 應用程式絕不會自行連上網路。Android應用程式唯一的權限是讓手機震動。iPhone應用程式不要求任何權限。
+
+privacy.stores: App Store~和Google Play
+privacy.stores.text: 您從Apple或Google取得應用程式。它們在那裡得知的關於您的資訊，由它們自行負責：
+privacy.stores.apple: [App Store與隱私權]({apple})
+privacy.stores.google: [Google隱私權政策]({google})
+privacy.stores.show: 它們會讓我們看到有多少人下載遊戲。如果您允許裝置與開發者分享這類資料，它們也會讓我們看到當機報告，以及遊戲的使用頻率。它們不會告訴我們您是誰。我們只將這些資料用於修正和改進遊戲，這是我們的正當利益（GDPR第6條第1項第f款）。我們不保留副本。這些資料留在Apple和Google，直到它們不再保存為止。
+privacy.stores.review: 您撰寫的評論是公開的，並會顯示您在那裡選用的名稱。
+
+privacy.site: 本網站與~網頁版遊戲
+privacy.site.text: 本網站與網頁版遊戲由Cloudflare, Inc.（101 Townsend Street, San Francisco, CA 94107, 美國）為我們傳送。每次提出請求時，您的瀏覽器會送出：
+privacy.site.what: 哪些資料
+privacy.site.what.text: 您的IP位址、時間、網頁或檔案的網址、您從哪個網頁過來、您偏好的語言，以及瀏覽器和系統的種類。如果無法連上網站，您的瀏覽器可能會向Cloudflare回報該錯誤。
+privacy.site.why: 用途
+privacy.site.why.text: 用來傳送網站、以您的語言開啟網站，並防範攻擊。這是我們的正當利益（GDPR第6條第1項第f款）。
+privacy.site.long: 保存多久
+privacy.site.long.text: 我們不保留紀錄檔。Cloudflare不再為此需要紀錄檔時，會刪除自己的紀錄檔。
+privacy.site.usa: 美國
+privacy.site.usa.text: Cloudflare依契約為我們工作（GDPR第28條），並已取得歐盟-美國資料隱私框架認證（GDPR第45條）。另有標準契約條款作為後盾（GDPR第46條）。
+privacy.site.cookies: 我們不設定Cookie，也不從其他網站載入任何內容。只有在Cloudflare將某次造訪視為攻擊時，它才可能要求驗證，並設定一個Cookie來記住驗證結果。詳情請見：[Cloudflare隱私權政策]({cloudflare})。
+
+privacy.write: 如果您~寫信給我們
+privacy.write.mail: 電子郵件
+privacy.write.mail.text: 您的電子郵件地址和來信內容，我們只用來回覆。這是我們和您的正當利益（GDPR第6條第1項第f款）。我們的信箱由Google Ireland Limited（Gordon House, Barrow Street, Dublin 4, 愛爾蘭）營運。Google也可能在美國處理郵件，並已取得資料隱私框架認證。事情處理完畢後，我們會刪除您的來信，除非法律要求我們保留。
+privacy.write.github: GitHub
+privacy.write.github.text: 您在那裡回報的問題是公開的。GitHub, Inc.對其網站負責：[GitHub隱私權聲明]({github})。
+
+privacy.rights: 您的權利
+privacy.rights.text: 請寫信到{mail}。您可以要求查閱我們持有的關於您的資料（GDPR第15條），要求更正（第16條）、刪除（第17條）或限制處理（第18條），並以可攜的格式取得這些資料（第20條）。如果您從未寫信給我們，我們很可能沒有任何能與您連結的資料。
+privacy.rights.free: 您沒有義務提供我們任何資料。這裡不會由機器對您做出任何決定。
+privacy.rights.complain: 您可以向您居住地或我們所在地的資料保護主管機關申訴。我們所在地的主管機關是：Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59-61, 10555 Berlin, 德國，{authority}。
+
+privacy.object: 您的反對權
+privacy.object.text: 如果我們以正當利益為依據，您可以隨時基於自身情況提出反對（GDPR第21條）。之後我們會停止處理，除非我們有更重大且令人信服的理由，或需要這些資料用於法律上的請求。寄電子郵件到{mail}即可。
+
+privacy.children: 兒童
+privacy.children.text: 本遊戲不向任何人蒐集任何資料，因此也不向兒童蒐集。
+
+privacy.changes: 變更
+privacy.changes.text: 如果本遊戲或本網站開始以其他方式處理資料，會先更改本頁。上方的日期說明本頁是哪一天的版本。

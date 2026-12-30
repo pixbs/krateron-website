@@ -41,6 +41,8 @@ imprint.address: Alamat
 imprint.mail: Email
 imprint.marks: Merek dagang
 imprint.marks.text: App Store, iPhone, dan iPad adalah merek dagang Apple Inc. Google Play dan Android adalah merek dagang Google LLC.
+imprint.letters: Huruf
+imprint.letters.text: Huruf Jepang, Korea, dan Tionghoa dibuat dari Fusion Pixel Font karya TakWolf, dengan lisensi [SIL Open Font License 1.1]({licence}).
 
 privacy.title: Kebijakan privasi Krateron
 privacy.description: Krateron tidak mengumpulkan data tentang Anda: tanpa akun, iklan, statistik, atau pelacakan. Apa yang disimpan game, siapa yang mengirimkannya, dan hak Anda.

@@ -24,6 +24,7 @@ const places = (language) => ({
   apple: `https://www.apple.com/legal/privacy/data/${APPLE[language] ?? written(language).toLowerCase()}/app-store/`,
   google: `https://policies.google.com/privacy?hl=${written(language)}`,
   cloudflare: 'https://www.cloudflare.com/privacypolicy/',
+  licence: 'https://github.com/pixbs/krateron-website/blob/main/LICENSE-LETTERS',
   github: 'https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement',
 });
 
@@ -55,7 +56,9 @@ function page(name, language) {
       other === language ? ' aria-current="true"' : ''}>${words(other).language}</a>`).join(''),
   };
   const say = (words) => words
-    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;').replace(/~/g, '&shy;')
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;')
+    // Where a word may break: with a hyphen, but in the scripts without blanks only there, and with none.
+    .replace(...(/^(ja|zh)/.test(language) ? [/^.*~.*$/, (line) => `<span class="whole">${line.replaceAll('~', '<wbr>')}</span>`] : [/~/g, '&shy;']))
     .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">$1</a>')
     .replace(/\{([a-z]+)\}/g, (_, place) => open[place] ?? assert(`${language}: nothing for {${place}}`));
   Object.assign(given, { title: say(text[`${key}.title`]), description: say(text[`${key}.description`]), size: size(text[`${key}.name`] ?? '') });

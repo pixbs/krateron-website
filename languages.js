@@ -13,6 +13,10 @@ const ALL = {
   id: { locale: 'id_ID' },
   uk: { locale: 'uk_UA' },
   ru: { locale: 'ru_RU' },
+  ja: { locale: 'ja_JP' },
+  ko: { locale: 'ko_KR' },
+  'zh-Hans': { locale: 'zh_CN' },
+  'zh-Hant': { locale: 'zh_TW' },
 };
 export const LANGUAGES = Object.keys(ALL), ENGLISH = LANGUAGES[0];
 export const PAGES = ['/', '/privacy', '/imprint', '/support'];

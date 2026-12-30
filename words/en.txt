@@ -1,6 +1,7 @@
 # The words of krateron.com. A name, a colon, a blank, the text. The name is never translated.
 # [text](address) is a link. {mail}, {address} and what else stands in curly brackets is put in by the build.
-# ~ stands where a long word may break: a word in a heading has 14 letters at most in one piece.
+# ~ stands where a long word may break: a word in a heading has 14 letters at most in one piece. In Japanese and Chinese a
+# line with ~ breaks only there.
 # How a language is written: docs/words.md of the game, from version 1.4.0, https://github.com/pixbs/krateron-strategy.
 
 # How the language calls itself.
@@ -50,6 +51,8 @@ imprint.address: Address
 imprint.mail: Mail
 imprint.marks: Trade marks
 imprint.marks.text: App Store, iPhone and iPad are trade marks of Apple Inc. Google Play and Android are trade marks of Google LLC.
+imprint.letters: Letters
+imprint.letters.text: The Japanese, Korean and Chinese letters are made from Fusion Pixel Font by TakWolf, under the [SIL Open Font License 1.1]({licence}).
 
 # The privacy policy. It has to say exactly this in every language, no more and no less. Articles of the GDPR are cited as
 # the language does it. Google wants the words "privacy policy" in title and name.

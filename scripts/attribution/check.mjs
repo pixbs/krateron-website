@@ -42,7 +42,6 @@ export function strip(text, patterns) {
 }
 
 const title = /^(feat|fix|chore|docs|refactor|test|ci|build|perf|revert)(\([a-z0-9-]+\))?!?: [^A-Z\s]\S*( \S+)*$/;
-const version = /^\d+\.\d+\.\d+( |$)/;
 const closes = /\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?) +#(\d+)\b/i;
 
 // What is wrong with one commit, as the API describes it.
@@ -66,13 +65,10 @@ export function judgeCommit(commit, patterns) {
 export function judgePullRequest(pull, commits, issue, patterns) {
   const problems = [];
   if (!title.test(pull.title)) {
-    problems.push('title: not a Conventional Commit, for example "feat: a unit moves" (type, colon, lower-case subject)');
+    problems.push('title: not a Conventional Commit, for example "feat: a badge for the App Store" (type, colon, lower-case subject)');
   }
   if (!closes.test(pull.body ?? '')) problems.push('description: no linked issue, write "Closes #n"');
   else if (!issue || issue.pull_request) problems.push('description: the linked number is not an issue of this repository');
-  else if (issue.milestone?.state !== 'open' || !version.test(issue.milestone.title)) {
-    problems.push('issue: no open milestone that begins with a version, such as "1.2.0 Home planets"');
-  }
   for (const [where, text] of [['title', pull.title], ['description', pull.body]]) {
     for (const line of attributed(text, patterns)) problems.push(`${where}: attribution: ${JSON.stringify(line)}`);
   }

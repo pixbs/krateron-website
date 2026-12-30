@@ -1,0 +1,51 @@
+{{parts/head}}
+<script type="module" src="/assets/home.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": ["VideoGame", "MobileApplication"],
+  "name": "Krateron",
+  "url": "{{url}}",
+  "image": "https://krateron.com/assets/share.png",
+  "description": "{{home.about}}",
+  "genre": "{{home.genre}}",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "iOS, iPadOS, Android, web browser",
+  "gamePlatform": ["iPhone", "iPad", "Android", "Web"],
+  "playMode": "SinglePlayer",
+  "inLanguage": "{{lang}}",
+  "offers": { "@type": "Offer", "price": 0, "priceCurrency": "EUR" },
+  "author": { "@type": "Person", "name": "Dimm Kyselov", "url": "https://dimm.co" }
+}
+</script>
+</head>
+<body class="home">
+<canvas aria-hidden="true" hidden></canvas>
+<main>
+<h1 aria-label="Krateron"><span>K</span><span>R</span><span>A</span><span>T</span><span>E</span><span>R</span><span>O</span><span>N</span></h1>
+<div class="words">
+<p>{{home.line}}</p>
+<p>{{home.short}}</p>
+</div>
+<div class="room"></div>
+<div class="badges">
+<!-- Not in the stores yet. With the release a badge becomes: <a class="badge" href="...">, second line "iPhone and iPad", "Android". -->
+<div class="badge"><span>
+<svg aria-hidden="true" viewBox="0 0 20 20" fill-rule="evenodd"><path d="M5 0h10v1h1v18h-1v1H5v-1H4V1h1zM8 2v2h4V2zM7 17v1h6v-1z"/></svg>
+<span><b>App Store</b><i>{{badge.soon}}</i></span>
+</span></div>
+<div class="badge"><span>
+<svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 0h1v1h2v1h1v1h2v1h2v1h1v1h2v1h2v1h1v1h2v2h-2v1h-1v1h-2v1h-2v1h-1v1H9v1H7v1H6v1H4v1H3z"/></svg>
+<span><b>Google Play</b><i>{{badge.soon}}</i></span>
+</span></div>
+<a class="badge" href="/play/"><span>
+<svg class="star" aria-hidden="true" viewBox="0 0 20 20"><path d="M9 0h2v6h1v1h1v1h1v1h6v2h-6v1h-1v1h-1v1h-1v6H9v-6H8v-1H7v-1H6v-1H0V9h6V8h1V7h1V6h1z"/></svg>
+<span><b>Web</b><i>{{badge.web}}</i></span>
+</span></a>
+</div>
+</main>
+<footer>
+{{parts/links}}
+</footer>
+</body>
+</html>

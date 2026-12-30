@@ -1,0 +1,109 @@
+# The words of krateron.com. A name, a colon, a blank, the text. The name is never translated.
+# [text](address) is a link. {mail}, {address} and what else stands in curly brackets is put in by the build.
+
+# For screen readers: the list of links, and what the picture for sharing shows.
+nav.legal: Legal
+share.picture: The name Krateron in pixel letters over a planet of ice with red and blue squads.
+
+# In search results and shared links. Titles 60 letters at most, descriptions 70 to 160.
+home.title: Krateron: turn-based strategy on a small planet
+home.description: Every match is one small planet, and all of it is land to take. Turn-based strategy for iPhone, iPad, Android and the web. No ads, no account.
+home.about: Every match is one small planet, and all of it is land to take. Turn-based strategy with six galaxies, 21 planets and six races.
+home.genre: Turn-based strategy
+
+# The first page. The first line is large, two rows of 20 letters are best, three are the most.
+home.line: Turn-based strategy on a small planet.
+home.short: Claim land, drill ore, take their bases.
+# The second row of a badge, below App Store, Google Play and Web. 17 letters at most.
+badge.soon: Soon
+badge.web: Latest version
+
+# Links in the footer, one word each if the language has it.
+link.privacy: Privacy
+link.imprint: Imprint
+link.support: Support
+
+missing.title: No such page: Krateron
+missing.description: This page does not exist.
+missing.name: Lost in space
+missing.text: There is no page here. Back to [Krateron]({home}).
+
+support.title: Support for Krateron
+support.description: Something in Krateron is wrong or unclear? Write us a mail or open an issue on GitHub. What to say, and where your progress is.
+support.name: Support
+support.write: Something is wrong or unclear? Write to {mail}. Say which device you play on.
+support.issue: You can also open an issue on [GitHub]({issues}). It is public.
+support.progress: Your progress
+support.progress.text: It is saved on your device only. We cannot see it or bring it back.
+
+imprint.title: Imprint of Krateron
+imprint.description: Who is responsible for the game Krateron and for krateron.com, with address and mail. Information under § 5 of the German Digital Services Act.
+imprint.name: Imprint
+imprint.law: Information under § 5 DDG, for the game Krateron and for krateron.com.
+imprint.responsible: Responsible
+imprint.address: Address
+imprint.mail: Mail
+imprint.marks: Trade marks
+imprint.marks.text: App Store, iPhone and iPad are trade marks of Apple Inc. Google Play and Android are trade marks of Google LLC.
+
+# The privacy policy. It has to say exactly this in every language, no more and no less. Articles of the GDPR are cited as
+# the language does it. Google wants the words "privacy policy" in title and name.
+privacy.title: Privacy policy of Krateron
+privacy.description: Krateron collects no data about you: no account, no ads, no statistics, no tracking. What the game saves, who delivers it, and your rights.
+privacy.name: Privacy policy
+privacy.date: As of 30 December 2026. For the game Krateron on iPhone, iPad, Android and the web, and for this website, krateron.com.
+privacy.short: The game collects no data about you. No account, no ads, no purchases, no statistics, no tracking.
+
+privacy.who: Who is responsible
+
+privacy.saves: What the game saves
+privacy.saves.text: Your progress and your settings. They stay on your device. We never get them and cannot see them.
+privacy.saves.apple: iPhone and iPad
+privacy.saves.apple.text: In the storage of the app. If you back up your device, the backup holds them too. Only you and Apple have it.
+privacy.saves.android: Android
+privacy.saves.android.text: In the storage of the app. If backup is on, your Google account keeps a copy. Only you and Google have it.
+privacy.saves.web: Web
+privacy.saves.web.text: In the storage of your browser, with a copy of the game, so that it starts without internet.
+privacy.saves.delete: How to delete
+privacy.saves.delete.text: Delete the app, or clear the data of krateron.com in your browser. You delete a backup in the settings of your Apple or Google account.
+privacy.saves.law: Without this the game would forget your progress, so the law asks for no consent (§ 25 (2) no. 2 of the German TDDDG).
+privacy.saves.offline: The apps never go online by themselves. The only permission the Android app has is to make the phone buzz. The iPhone app asks for none.
+
+privacy.stores: App Store and Google Play
+privacy.stores.text: You get the apps from Apple or Google. What they learn about you there is their own responsibility:
+privacy.stores.apple: [App Store & Privacy]({apple})
+privacy.stores.google: [Google Privacy Policy]({google})
+privacy.stores.show: They show us how many people download the game. If you allowed your device to share such data with developers, they also show us crash reports and how often the game is used. They do not tell us who you are. We use it only to mend and improve the game, which is our legitimate interest (Art. 6 (1) (f) GDPR). We keep no copies. It stays with Apple and Google for as long as they keep it.
+privacy.stores.review: A review you write is public, under the name you chose there.
+
+privacy.site: This website and the web game
+privacy.site.text: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA, delivers them for us. With each request your browser sends:
+privacy.site.what: What
+privacy.site.what.text: Your IP address, the time, the address of the page or file, the page you came from, and the kind of browser and system. If the site cannot be reached, your browser may report that error to Cloudflare.
+privacy.site.why: What for
+privacy.site.why.text: To deliver the site and to keep attacks away. That is our legitimate interest (Art. 6 (1) (f) GDPR).
+privacy.site.long: How long
+privacy.site.long.text: We keep no logs. Cloudflare deletes its own when it no longer needs them for this.
+privacy.site.usa: USA
+privacy.site.usa.text: Cloudflare works for us under a contract (Art. 28 GDPR) and is certified under the EU-US Data Privacy Framework (Art. 45 GDPR). Standard contractual clauses stand behind it (Art. 46 GDPR).
+privacy.site.cookies: We set no cookies and load nothing from other sites. Only if Cloudflare takes a visit for an attack, it may ask for a check and set a cookie that remembers the result. More: [privacy policy of Cloudflare]({cloudflare}).
+
+privacy.write: If you write to us
+privacy.write.mail: Mail
+privacy.write.mail.text: We use your address and your message only to answer. That is our legitimate interest and yours (Art. 6 (1) (f) GDPR). Our mailbox is run by Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. Google may also process mail in the USA and is certified under the Data Privacy Framework. We delete your message when the matter is closed, unless the law makes us keep it.
+privacy.write.github: GitHub
+privacy.write.github.text: An issue you write there is public. GitHub, Inc. is responsible for its site: [privacy statement of GitHub]({github}).
+
+privacy.rights: Your rights
+privacy.rights.text: Write to {mail}. You can ask for the data we have about you (Art. 15 GDPR), have it corrected (Art. 16), deleted (Art. 17) or limited (Art. 18), and get it in a form you can take along (Art. 20). If you never wrote to us, we most likely have nothing we could link to you.
+privacy.rights.free: You do not have to give us any data. Nothing here is decided about you by a machine.
+privacy.rights.complain: You can complain to a data protection authority, where you live or where we are: Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59-61, 10555 Berlin, Germany, {authority}.
+
+privacy.object: Your right to object
+privacy.object.text: Where we rely on a legitimate interest, you can object at any time, for reasons that come from your own situation (Art. 21 GDPR). We then stop, unless we have compelling reasons that weigh more or need the data for legal claims. A mail to {mail} is enough.
+
+privacy.children: Children
+privacy.children.text: The game collects nothing from anybody, so nothing from children either.
+
+privacy.changes: Changes
+privacy.changes.text: If the game or this site begins to handle data in another way, this page changes first. The date above says from when it is.

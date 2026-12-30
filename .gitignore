@@ -2,6 +2,9 @@
 .env*
 .dev.vars*
 
+# Made by scripts/build.mjs
+/dist/
+
 # Local tool state
 .claude/settings.local.json
 .claude/worktrees/

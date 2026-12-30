@@ -1,0 +1,78 @@
+# The required check "ci", and the only thing that runs on a push: tests, Lighthouse, then the site goes online.
+#   Pull request: a preview. The row "Preview" in the checks opens it.
+#   main: https://krateron.com, and a look whether it really stands there.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+env:
+  WRANGLER: wrangler@4.177.0
+  ONLINE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }} # without the token nothing goes online, and nothing fails
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      statuses: write # the row "Preview"
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Test
+        run: node --test
+
+      # The repository is public, so the address is a secret and gets in only here.
+      - name: Fill in the address
+        env:
+          ADDRESS: ${{ secrets.ADDRESS }}
+        run: |
+          [ -n "$ADDRESS" ] || { echo "::error::The secret ADDRESS is missing"; exit 1; }
+          sed -i "s/{{ADDRESS}}/$ADDRESS/" public/imprint.html public/privacy.html
+
+      - name: Lighthouse
+        run: |
+          npx --yes "$WRANGLER" dev --port 8787 &
+          curl --silent --output /dev/null --retry 30 --retry-delay 1 --retry-connrefused http://localhost:8787/
+          node scripts/lighthouse.mjs http://localhost:8787
+
+      # Red means that the site is broken. A hiccup of a preview is only a warning.
+      - name: Preview
+        if: env.ONLINE == 'true' && github.event_name == 'pull_request'
+        continue-on-error: true
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+          NAME: pr-${{ github.event.pull_request.number }}
+        run: |
+          url="$(npx --yes "$WRANGLER" preview --name "$NAME" --json | jq -er '.preview.urls[0]')"
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$SHA" --silent \
+            -f state=success -f context=Preview -f description="Open the site" -f target_url="$url"
+
+      - name: Live
+        if: env.ONLINE == 'true' && github.event_name == 'push'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          npx --yes "$WRANGLER" deploy
+          node scripts/live.mjs https://krateron.com

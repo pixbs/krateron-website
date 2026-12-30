@@ -1,0 +1,17 @@
+{
+  // .github/workflows/ci.yml uploads it.
+  "name": "krateron-website",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "krateron.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/play", "/play/*"],
+  },
+  "services": [{ "binding": "GAME", "service": "krateron" }],
+  "previews": { "services": [{ "binding": "GAME", "service": "krateron" }] },
+}

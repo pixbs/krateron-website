@@ -1,0 +1,6 @@
+# One line ending everywhere, so the scripts run on every machine.
+* text=auto eol=lf
+
+*.png binary
+*.wasm binary
+*.woff2 binary

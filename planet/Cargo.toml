@@ -1,0 +1,12 @@
+[package]
+name = "hero"
+version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+game.workspace = true

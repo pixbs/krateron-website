@@ -1,0 +1,10 @@
+# Secrets. Nothing that starts with .env is committed.
+.env*
+.dev.vars*
+
+# Local tool state
+.claude/settings.local.json
+.claude/worktrees/
+.wrangler/
+
+.DS_Store

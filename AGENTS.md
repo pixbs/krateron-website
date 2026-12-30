@@ -31,7 +31,7 @@ Branch `<type>/<issue>-<slug>` from `main`. Build only what the issue lists. Loo
 | Security headers | `public/_headers`. Scripts, styles and pictures come from this site only, inline styles are refused |
 | The game under `/play` | `worker.js` hands it to the Worker `krateron`, which [krateron-strategy](https://github.com/pixbs/krateron-strategy) deploys. Its version is that of the last release |
 | The planets | `public/assets/planet.wasm`, cut out of the game by `planet/build.sh` |
-| The letters | made from those of the game by `planet/font.py` |
+| The letters | made from those of the game by `letters/font.py`. Its head says from what |
 | The postal address | The build variable `ADDRESS` at Cloudflare. On any other computer the pages say `(address)`. It never goes into a file, an issue or a pull request |
 | How it goes online | Cloudflare, Worker `krateron-website`, Settings, Builds. No build command. Deploy: `npx --yes wrangler@4.177.0 deploy && node scripts/live.mjs https://krateron.com`. Preview: `npx --yes wrangler@4.177.0 preview` |
 | Set by hand for the domain at Cloudflare | Redirect rule from www to krateron.com, with a record for www. "Always Use HTTPS" is on. Web Analytics must stay off: the privacy policy says there are no statistics |

@@ -16,6 +16,8 @@ const one = (html, pattern) => {
   return found[0][1];
 };
 const meta = (html, name) => one(html, new RegExp(`<meta (?:name|property)="${name}" content="(.*)">`, 'g'));
+// What each font can write, by letters/font.py.
+const fonts = Object.fromEntries(readFileSync(new URL('../letters/can.txt', import.meta.url), 'utf8').trimEnd().split('\n').map((line) => [line.slice(0, line.indexOf(' ')), line.slice(line.indexOf(' ') + 1)]));
 const names = Object.keys(words(LANGUAGES[0]));
 const open = (text) => (text.match(/\{[a-z]+\}/g) ?? []).sort().join();
 
@@ -24,6 +26,18 @@ for (const language of LANGUAGES) {
     const own = words(language), english = words(LANGUAGES[0]);
     assert.deepEqual(Object.keys(own), names);
     for (const name of names) assert.equal(open(own[name]), open(english[name]), name);
+  });
+
+  test(`${language}: each character has a drawing`, () => {
+    const can = (font) => fonts[font] ?? '', own = (big) => new Set(can(`krateron-${big}${language}`) + can(`krateron${big && '-big'}`));
+    const [small, big] = [own(''), own('big-')], missing = (text, drawn) => [...text].filter((c) => !drawn.has(c)).join('');
+    for (const [name, text] of Object.entries(words(language))) {
+      assert.equal(missing(text.replace(/\]\([^)]+\)|\{[a-z]+\}/g, ''), small), '', name);
+    }
+    for (const [, head] of PAGES.map((name) => read(`.${root(language)}/${name}.html`)).join('').matchAll(/<(?:h1|h2)[^>]*>([^<]+)<|<div class="words">\n<p>([^<]+)</g)) {
+      if (head) assert.equal(missing(head, big), '', head);
+    }
+    assert.equal(missing(words(language)['home.line'], big), '');
   });
 
   for (const name of PAGES) test(`${language}/${name}: head, one h1, links that lead somewhere`, () => {

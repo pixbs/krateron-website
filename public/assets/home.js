@@ -24,7 +24,7 @@ function lay() {
   Object.assign(sky.style, { width: `${sky.width * k}px`, height: `${sky.height * k}px` });
   game.lay(sky.width, sky.height, ...middle);
   game.words(0, 0, 0, 0);
-  for (const words of document.querySelectorAll('.words p, .badges, footer nav')) {
+  for (const words of document.querySelectorAll('.words p, .badges, .links')) {
     const { left, top, right, bottom } = words.getBoundingClientRect(), at = (v, from, more) => Math.round((v - from) / k) + more;
     game.words(at(left, page.left, -5), at(top, page.top, -5), at(right, page.left, 5), at(bottom, page.top, 5));
   }

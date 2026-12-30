@@ -1,8 +1,13 @@
 # The words of krateron.com. A name, a colon, a blank, the text. The name is never translated.
 # [text](address) is a link. {mail}, {address} and what else stands in curly brackets is put in by the build.
+# ~ stands where a long word may break: a word in a heading has 14 letters at most in one piece.
+# How a language is written: docs/words.md of the game, from version 1.4.0, https://github.com/pixbs/krateron-strategy.
 
-# For screen readers: the list of links, and what the picture for sharing shows.
+# How the language calls itself.
+language: English
+# For screen readers: the two lists of links, and what the picture for sharing shows.
 nav.legal: Legal
+nav.languages: Languages
 share.picture: The name Krateron in pixel letters over a planet of ice with red and blue squads.
 
 # In search results and shared links. Titles 60 letters at most, descriptions 70 to 160.
@@ -79,9 +84,9 @@ privacy.stores.review: A review you write is public, under the name you chose th
 privacy.site: This website and the web game
 privacy.site.text: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA, delivers them for us. With each request your browser sends:
 privacy.site.what: What
-privacy.site.what.text: Your IP address, the time, the address of the page or file, the page you came from, and the kind of browser and system. If the site cannot be reached, your browser may report that error to Cloudflare.
+privacy.site.what.text: Your IP address, the time, the address of the page or file, the page you came from, the languages you prefer, and the kind of browser and system. If the site cannot be reached, your browser may report that error to Cloudflare.
 privacy.site.why: What for
-privacy.site.why.text: To deliver the site and to keep attacks away. That is our legitimate interest (Art. 6 (1) (f) GDPR).
+privacy.site.why.text: To deliver the site, to open it in your language and to keep attacks away. That is our legitimate interest (Art. 6 (1) (f) GDPR).
 privacy.site.long: How long
 privacy.site.long.text: We keep no logs. Cloudflare deletes its own when it no longer needs them for this.
 privacy.site.usa: USA

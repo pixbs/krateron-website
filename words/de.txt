@@ -1,0 +1,103 @@
+# The words of krateron.com in German.
+
+language: Deutsch
+nav.legal: Rechtliches
+nav.languages: Sprachen
+share.picture: Der Name Krateron in Pixelbuchstaben über einem Planeten aus Eis mit roten und blauen Einheiten.
+
+home.title: Krateron: Rundenstrategie auf einem kleinen Planeten
+home.description: Jede Partie ist ein kleiner Planet, und alles darauf ist Land, das du nehmen kannst. Rundenstrategie für iPhone, iPad, Android und Web. Ohne Werbung und Konto.
+home.about: Jede Partie ist ein kleiner Planet, und alles darauf ist Land, das du nehmen kannst. Rundenstrategie mit sechs Galaxien, 21 Planeten und sechs Völkern.
+home.genre: Rundenstrategie
+
+home.line: Rundenstrategie auf einem kleinen Planeten.
+home.short: Nimm Land, bohr nach Erz, hol dir die Basen der Gegner.
+badge.soon: Bald
+badge.web: Neueste Version
+
+link.privacy: Datenschutz
+link.imprint: Impressum
+link.support: Support
+
+missing.title: Seite nicht gefunden: Krateron
+missing.description: Diese Seite gibt es nicht.
+missing.name: Verloren im All
+missing.text: Hier ist keine Seite. Zurück zu [Krateron]({home}).
+
+support.title: Support für Krateron
+support.description: In Krateron stimmt etwas nicht oder ist unklar? Schreib uns eine E-Mail oder eröffne ein Issue auf GitHub. Was hineingehört und wo dein Spielstand liegt.
+support.name: Support
+support.write: Etwas stimmt nicht oder ist unklar? Schreib an {mail}. Sag dazu, auf welchem Gerät du spielst.
+support.issue: Du kannst auch ein Issue auf [GitHub]({issues}) eröffnen. Es ist öffentlich.
+support.progress: Dein Spielstand
+support.progress.text: Er ist nur auf deinem Gerät gespeichert. Wir können ihn weder sehen noch wiederherstellen.
+
+imprint.title: Impressum von Krateron
+imprint.description: Wer für das Spiel Krateron und für krateron.com verantwortlich ist, mit Anschrift und E-Mail. Angaben gemäß § 5 des deutschen Digitale-Dienste-Gesetzes.
+imprint.name: Impressum
+imprint.law: Angaben gemäß § 5 DDG für das Spiel Krateron und für krateron.com.
+imprint.responsible: Verantwortlich
+imprint.address: Anschrift
+imprint.mail: E-Mail
+imprint.marks: Marken
+imprint.marks.text: App Store, iPhone und iPad sind Marken der Apple Inc. Google Play und Android sind Marken der Google LLC.
+
+privacy.title: Datenschutzerklärung von Krateron
+privacy.description: Krateron erhebt keine Daten über Sie: kein Konto, keine Werbung, keine Statistik, kein Tracking. Was das Spiel speichert, wer es ausliefert und Ihre Rechte.
+privacy.name: Datenschutz~erklärung
+privacy.date: Stand: 30. Dezember 2026. Für das Spiel Krateron auf iPhone, iPad, Android und im Web sowie für diese Website, krateron.com.
+privacy.short: Das Spiel erhebt keine Daten über Sie. Kein Konto, keine Werbung, keine Käufe, keine Statistik, kein Tracking.
+
+privacy.who: Verantwort~licher
+
+privacy.saves: Was das Spiel speichert
+privacy.saves.text: Ihren Spielstand und Ihre Einstellungen. Beides bleibt auf Ihrem Gerät. Wir erhalten es nie und können es nicht einsehen.
+privacy.saves.apple: iPhone und iPad
+privacy.saves.apple.text: Im Speicher der App. Wenn Sie Ihr Gerät sichern, enthält auch das Backup diese Daten. Nur Sie und Apple haben es.
+privacy.saves.android: Android
+privacy.saves.android.text: Im Speicher der App. Ist das Backup eingeschaltet, bewahrt Ihr Google-Konto eine Kopie auf. Nur Sie und Google haben sie.
+privacy.saves.web: Web
+privacy.saves.web.text: Im Speicher Ihres Browsers, zusammen mit einer Kopie des Spiels, damit es ohne Internet startet.
+privacy.saves.delete: Löschen
+privacy.saves.delete.text: Löschen Sie die App oder in Ihrem Browser die Daten von krateron.com. Ein Backup löschen Sie in den Einstellungen Ihres Apple- oder Google-Kontos.
+privacy.saves.law: Ohne diese Speicherung würde das Spiel Ihren Spielstand vergessen. Deshalb verlangt das Gesetz keine Einwilligung (§ 25 Abs. 2 Nr. 2 des deutschen TDDDG).
+privacy.saves.offline: Die Apps gehen nie von selbst online. Die Android-App hat nur eine einzige Berechtigung: Sie darf das Telefon vibrieren lassen. Die iPhone-App verlangt keine.
+
+privacy.stores: App Store und Google Play
+privacy.stores.text: Die Apps erhalten Sie von Apple oder Google. Für das, was diese Unternehmen dort über Sie erfahren, sind sie selbst verantwortlich:
+privacy.stores.apple: [App Store & Datenschutz]({apple})
+privacy.stores.google: [Datenschutzerklärung von Google]({google})
+privacy.stores.show: Beide zeigen uns, wie viele Personen das Spiel herunterladen. Haben Sie Ihrem Gerät erlaubt, solche Daten mit Entwicklern zu teilen, zeigen sie uns auch Absturzberichte und wie oft das Spiel genutzt wird. Wer Sie sind, teilen sie uns nicht mit. Wir verwenden das nur, um Fehler im Spiel zu beheben und es zu verbessern. Das ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Wir bewahren keine Kopien auf. Die Daten bleiben bei Apple und Google, solange diese sie aufbewahren.
+privacy.stores.review: Eine Rezension, die Sie schreiben, ist öffentlich und steht unter dem Namen, den Sie dort gewählt haben.
+
+privacy.site: Diese Website und das Spiel im Web
+privacy.site.text: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA, liefert beides für uns aus. Mit jeder Anfrage sendet Ihr Browser:
+privacy.site.what: Was
+privacy.site.what.text: Ihre IP-Adresse, den Zeitpunkt, die Adresse der Seite oder Datei, die Seite, von der Sie kommen, die Sprachen, die Sie bevorzugen, und die Art des Browsers und des Systems. Ist die Website nicht erreichbar, kann Ihr Browser diesen Fehler an Cloudflare melden.
+privacy.site.why: Wozu
+privacy.site.why.text: Um die Website auszuliefern, sie in Ihrer Sprache zu öffnen und Angriffe abzuwehren. Das ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).
+privacy.site.long: Wie lange
+privacy.site.long.text: Wir führen keine Protokolle. Cloudflare löscht die eigenen, wenn sie dafür nicht mehr gebraucht werden.
+privacy.site.usa: USA
+privacy.site.usa.text: Cloudflare arbeitet für uns auf Grundlage eines Vertrags (Art. 28 DSGVO) und ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Zusätzlich abgesichert ist das durch Standardvertragsklauseln (Art. 46 DSGVO).
+privacy.site.cookies: Wir setzen keine Cookies und laden nichts von anderen Websites. Nur wenn Cloudflare einen Besuch für einen Angriff hält, kann es eine Prüfung verlangen und ein Cookie setzen, das sich das Ergebnis merkt. Mehr dazu: [Datenschutzerklärung von Cloudflare]({cloudflare}).
+
+privacy.write: Wenn Sie uns schreiben
+privacy.write.mail: E-Mail
+privacy.write.mail.text: Wir verwenden Ihre Adresse und Ihre Nachricht nur, um zu antworten. Das ist unser berechtigtes Interesse und auch Ihres (Art. 6 Abs. 1 lit. f DSGVO). Unser Postfach betreibt Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Google kann E-Mails auch in den USA verarbeiten und ist nach dem Data Privacy Framework zertifiziert. Wir löschen Ihre Nachricht, wenn die Sache erledigt ist, es sei denn, das Gesetz verpflichtet uns, sie aufzubewahren.
+privacy.write.github: GitHub
+privacy.write.github.text: Ein Issue, das Sie dort schreiben, ist öffentlich. Für die eigene Website ist GitHub, Inc. verantwortlich: [Datenschutzerklärung von GitHub]({github}).
+
+privacy.rights: Ihre Rechte
+privacy.rights.text: Schreiben Sie an {mail}. Sie können Auskunft über die Daten verlangen, die wir über Sie haben (Art. 15 DSGVO), sie berichtigen (Art. 16) oder löschen lassen (Art. 17), ihre Verarbeitung einschränken lassen (Art. 18) und sie in einer Form erhalten, die Sie mitnehmen können (Art. 20). Wenn Sie uns nie geschrieben haben, haben wir höchstwahrscheinlich nichts, was wir Ihnen zuordnen könnten.
+privacy.rights.free: Sie müssen uns keine Daten geben. Keine Maschine trifft hier Entscheidungen über Sie.
+privacy.rights.complain: Sie können sich bei einer Datenschutzbehörde beschweren, an Ihrem Wohnort oder an unserem Sitz: Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59-61, 10555 Berlin, Deutschland, {authority}.
+
+privacy.object: Ihr Widerspruchs~recht
+privacy.object.text: Soweit wir uns auf ein berechtigtes Interesse stützen, können Sie jederzeit Widerspruch einlegen, aus Gründen, die sich aus Ihrer besonderen Situation ergeben (Art. 21 DSGVO). Wir hören dann damit auf, es sei denn, wir haben zwingende Gründe, die überwiegen, oder brauchen die Daten für Rechtsansprüche. Eine E-Mail an {mail} genügt.
+
+privacy.children: Kinder
+privacy.children.text: Das Spiel erhebt von niemandem Daten, also auch nicht von Kindern.
+
+privacy.changes: Änderungen
+privacy.changes.text: Wenn das Spiel oder diese Website beginnt, anders mit Daten umzugehen, ändert sich zuerst diese Seite. Das Datum oben sagt, von wann sie ist.

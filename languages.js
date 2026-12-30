@@ -1,3 +1,31 @@
-// The languages of the site: their files in `words`. The first one stands at the root, each other one under its name.
-export const LANGUAGES = ['en'];
-export const root = (language) => (language === LANGUAGES[0] ? '' : `/${language.toLowerCase()}`);
+// The languages of the site, those of the game: their files in `words`. English stands at the root, each other one under
+// its name. `locale` is for shared links, `written` for the browser where it is more than the name.
+const ALL = {
+  en: { locale: 'en_US' },
+  de: { locale: 'de_DE' },
+  fr: { locale: 'fr_FR' },
+  es: { locale: 'es_ES' },
+  pt: { locale: 'pt_BR', written: 'pt-BR' },
+  it: { locale: 'it_IT' },
+  pl: { locale: 'pl_PL' },
+  tr: { locale: 'tr_TR' },
+  id: { locale: 'id_ID' },
+  uk: { locale: 'uk_UA' },
+  ru: { locale: 'ru_RU' },
+};
+export const LANGUAGES = Object.keys(ALL), ENGLISH = LANGUAGES[0];
+export const root = (language) => (language === ENGLISH ? '' : `/${language.toLowerCase()}`);
+export const locale = (language) => ALL[language].locale;
+export const written = (language) => ALL[language].written ?? language;
+
+/** The first language a browser asks for that the site has, else English. `header`: its Accept-Language. */
+export function chosen(header) {
+  const asked = (header ?? '').toLowerCase().split(',').map((part) => part.trim().split(/\s*;\s*q=/));
+  const best = asked.map(([tag, weight = 1]) => ({ tag, weight: Number(weight) })).filter(({ weight }) => weight > 0);
+  for (const { tag } of best.sort((a, b) => b.weight - a.weight)) {
+    const [name] = tag.split('-');
+    const own = name !== 'zh' ? name : /hant|tw|hk|mo/.test(tag) ? 'zh-Hant' : 'zh-Hans';
+    if (LANGUAGES.includes(own)) return own;
+  }
+  return ENGLISH;
+}

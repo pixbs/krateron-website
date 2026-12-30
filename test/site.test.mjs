@@ -1,13 +1,19 @@
 // What each page must have, in each language, read from the files the build writes. `node --test` runs it, with nothing
 // to install.
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
-import { test } from 'node:test';
+import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { after, test } from 'node:test';
+import { pathToFileURL } from 'node:url';
 import { LANGUAGES, root } from '../languages.js';
-import { words } from '../scripts/build.mjs';
+import { build, words } from '../scripts/build.mjs';
 
 const PAGES = ['index', 'privacy', 'imprint', 'support', '404'], SEEN = PAGES.slice(0, 4);
-const file = (path) => new URL(`../dist/${path}`, import.meta.url);
+const folder = mkdtempSync(join(tmpdir(), 'krateron-')), site = pathToFileURL(`${folder}/`);
+build(site);
+after(() => rmSync(folder, { recursive: true }));
+const file = (path) => new URL(path, site);
 const read = (path) => readFileSync(file(path), 'utf8');
 const address = (name, language) => `https://krateron.com${root(language)}/${name === 'index' ? '' : name}`;
 const one = (html, pattern) => {
@@ -35,9 +41,15 @@ for (const language of LANGUAGES) {
       assert.equal(missing(text.replace(/\]\([^)]+\)|\{[a-z]+\}/g, ''), small), '', name);
     }
     for (const [, head] of PAGES.map((name) => read(`.${root(language)}/${name}.html`)).join('').matchAll(/<(?:h1|h2)[^>]*>([^<]+)<|<div class="words">\n<p>([^<]+)</g)) {
-      if (head) assert.equal(missing(head, big), '', head);
+      if (head) assert.equal(missing(head.replaceAll('&shy;', '').replaceAll('&amp;', '&'), big), '', head);
     }
     assert.equal(missing(words(language)['home.line'], big), '');
+  });
+
+  test(`${language}: no word of a heading is wider than a phone`, () => {
+    for (const [, head] of PAGES.map((name) => read(`.${root(language)}/${name}.html`)).join('').matchAll(/<h[12][^>]*>([^<]+)</g)) {
+      for (const piece of head.split(/ |&shy;/)) assert.ok(/[\u2e80-\uffff]/.test(piece) || piece.length <= 14, `${piece}: put a ~ where it may break`);
+    }
   });
 
   for (const name of PAGES) test(`${language}/${name}: head, one h1, links that lead somewhere`, () => {

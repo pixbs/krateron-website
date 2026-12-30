@@ -31,6 +31,7 @@ Branch `<type>/<issue>-<slug>` from `main`. Build only what the issue lists. Loo
 | The letters | made from those of the game by `planet/font.py` |
 | The postal address | The build variable `ADDRESS` at Cloudflare. In the files stands `{{ADDRESS}}`, `scripts/address.sh` fills it in. It never goes into a file, an issue or a pull request |
 | How it goes online | Cloudflare, Worker `krateron-website`, Settings, Builds. Build: `sh scripts/address.sh`. Deploy: `npx --yes wrangler@4.177.0 deploy && node scripts/live.mjs https://krateron.com`. Preview: `npx --yes wrangler@4.177.0 preview` |
+| Set by hand for the domain at Cloudflare | Redirect rule from www to krateron.com, with a record for www. "Always Use HTTPS" is on. Web Analytics must stay off: the privacy policy says there are no statistics |
 
 A badge that leads nowhere yet is a `div`. With the release it becomes a link: the comment in `index.html` says how.
 

@@ -1,5 +1,5 @@
 {
-  // .github/workflows/ci.yml uploads it.
+  // Cloudflare builds from this repository: main goes live, a pull request gets a preview.
   "name": "krateron-website",
   "main": "worker.js",
   "compatibility_date": "2026-12-01",

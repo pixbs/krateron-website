@@ -14,7 +14,7 @@ Once for each clone: `git config core.hooksPath .githooks`.
 
 ## From issue to merge
 
-Branch `<type>/<issue>-<slug>` from `main`. Build only what the issue lists. Look at it at phone, tablet and desktop size. Open one pull request, then `gh pr merge <n> --squash --auto`. A merge puts the site online by itself.
+Branch `<type>/<issue>-<slug>` from `main`. Build only what the issue lists. Look at it at phone, tablet and desktop size. Open one pull request, then `gh pr merge <n> --squash --auto`. A merge puts the site online by itself. The check `Workers Builds` on `main` says whether it worked.
 
 ## The privacy policy tells the truth
 
@@ -29,7 +29,8 @@ Branch `<type>/<issue>-<slug>` from `main`. Build only what the issue lists. Loo
 | The game under `/play` | `worker.js` hands it to the Worker `krateron`, which [krateron-strategy](https://github.com/pixbs/krateron-strategy) deploys. Its version is that of the last release |
 | The planets | `public/assets/planet.wasm`, cut out of the game by `planet/build.sh` |
 | The letters | made from those of the game by `planet/font.py` |
-| The postal address | The secret `ADDRESS`. In the files stands `{{ADDRESS}}`, `ci` fills it in. It never goes into a file, an issue or a pull request |
+| The postal address | The build variable `ADDRESS` at Cloudflare. In the files stands `{{ADDRESS}}`, `scripts/address.sh` fills it in. It never goes into a file, an issue or a pull request |
+| How it goes online | Cloudflare, Worker `krateron-website`, Settings, Builds. Build: `sh scripts/address.sh`. Deploy: `npx --yes wrangler@4.177.0 deploy && node scripts/live.mjs https://krateron.com`. Preview: `npx --yes wrangler@4.177.0 preview` |
 
 A badge that leads nowhere yet is a `div`. With the release it becomes a link: the comment in `index.html` says how.
 

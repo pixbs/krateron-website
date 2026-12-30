@@ -1,0 +1,105 @@
+# The words of krateron.com in Japanese.
+
+language: 日本語
+nav.legal: 法的情報
+nav.languages: 言語
+share.picture: ドット文字のKrateronの名前。その下に氷の星と、赤と青のユニット。
+
+home.title: Krateron：小さな星で戦うターン制戦略ゲーム
+home.description: 対戦の舞台は、小さな星ひとつ。そのすべてが取れる土地。iPhone、iPad、Android、ウェブで遊べるターン制戦略ゲーム。広告なし、アカウント不要。
+home.about: 対戦の舞台は、小さな星ひとつ。そのすべてが取れる土地。6つの銀河、21の星、6つの種族が登場するターン制戦略ゲーム。
+home.genre: ターン制戦略ゲーム
+
+home.line: 小さな星で戦う、~ターン制の~戦略ゲーム。
+home.short: 土地を取り、鉱石を掘り、敵の基地を奪う。
+badge.soon: 近日公開
+badge.web: 最新版
+
+link.privacy: プライバシー
+link.imprint: 運営者情報
+link.support: サポート
+
+missing.title: ページが見つかりません：Krateron
+missing.description: このページは存在しません。
+missing.name: 宇宙で迷子
+missing.text: ここにページはありません。[Krateron]({home})に戻る。
+
+support.title: Krateronのサポート
+support.description: Krateronの不具合や分からないことは、メールかGitHubのIssueでお知らせください。書いてほしいことと、進行状況の保存先もここにあります。
+support.name: サポート
+support.write: 不具合や分からないことがあれば、{mail}までお知らせください。遊んでいる端末の種類も書いてください。
+support.issue: [GitHub]({issues})でIssueを立てることもできます。内容は公開されます。
+support.progress: ゲームの~進行状況
+support.progress.text: お使いの端末にだけ保存されます。こちらから見ることも、元に戻すこともできません。
+
+imprint.title: Krateronの運営者情報
+imprint.description: ゲームKrateronとkrateron.comの責任者、住所、メールアドレス。ドイツのデジタルサービス法（DDG）第5条に基づく表示です。
+imprint.name: 運営者情報
+imprint.law: ゲームKrateronとkrateron.comについての、ドイツのデジタルサービス法（DDG）第5条に基づく表示です。
+imprint.responsible: 責任者
+imprint.address: 住所
+imprint.mail: メール
+imprint.marks: 商標
+imprint.marks.text: App Store、iPhone、iPadはApple Inc.の商標です。Google PlayとAndroidはGoogle LLCの商標です。
+imprint.letters: 文字
+imprint.letters.text: 日本語、韓国語、中国語の文字は、TakWolfのFusion Pixel Fontをもとに作りました。ライセンスは[SIL Open Font License 1.1]({licence})です。
+
+privacy.title: Krateronのプライバシーポリシー
+privacy.description: Krateronはお客様のデータを収集しません。アカウント、広告、統計、トラッキングはありません。ゲームが保存するもの、配信元、お客様の権利について。
+privacy.name: プライバシー~ポリシー
+privacy.date: 2026年12月30日現在。iPhone、iPad、Android、ウェブ版のゲームKrateronと、このウェブサイトkrateron.comに適用されます。
+privacy.short: このゲームは、お客様のデータを収集しません。アカウント、広告、課金、統計、トラッキングはありません。
+
+privacy.who: 責任者
+
+privacy.saves: ゲームが~保存するもの
+privacy.saves.text: 進行状況と設定です。お客様の端末に残ります。当方が受け取ることはなく、見ることもできません。
+privacy.saves.apple: iPhoneとiPad
+privacy.saves.apple.text: アプリのストレージに保存されます。端末をバックアップすると、バックアップにも含まれます。バックアップを持つのは、お客様とAppleだけです。
+privacy.saves.android: Android
+privacy.saves.android.text: アプリのストレージに保存されます。バックアップがオンの場合は、お客様のGoogleアカウントにコピーが保管されます。コピーを持つのは、お客様とGoogleだけです。
+privacy.saves.web: ウェブ
+privacy.saves.web.text: ブラウザのストレージに保存されます。インターネットなしでも起動できるように、ゲームのコピーも保存されます。
+privacy.saves.delete: 削除の方法
+privacy.saves.delete.text: アプリを削除するか、ブラウザでkrateron.comのデータを消去してください。バックアップは、AppleまたはGoogleのアカウントの設定で削除できます。
+privacy.saves.law: この保存がなければ、ゲームは進行状況を忘れてしまいます。そのため、法律上、同意は必要ありません（ドイツのTDDDG第25条第2項第2号）。
+privacy.saves.offline: アプリが自分からインターネットに接続することはありません。Androidアプリが持つ権限は、端末を振動させる権限だけです。iPhoneアプリは権限を求めません。
+
+privacy.stores: App Storeと~Google Play
+privacy.stores.text: アプリはAppleまたはGoogleから入手します。そこで両社が得るお客様の情報については、両社がそれぞれ責任を負います。
+privacy.stores.apple: [App Storeとプライバシー]({apple})
+privacy.stores.google: [Googleのプライバシーポリシー]({google})
+privacy.stores.show: 両社は、ゲームをダウンロードした人の数を当方に示します。お客様が端末でこうしたデータを開発者と共有することを許可している場合は、クラッシュレポートと、ゲームが使われる頻度も示します。お客様が誰であるかを、両社が当方に伝えることはありません。当方はこれらの情報を、ゲームの修正と改善のためにだけ使います。これは当方の正当な利益です（GDPR第6条第1項(f)）。当方はコピーを保管しません。情報は、AppleとGoogleが保管する間、両社のもとに残ります。
+privacy.stores.review: お客様が書いたレビューは、ストアで選んだ名前とともに公開されます。
+
+privacy.site: このウェブサイトと~ウェブ版のゲーム
+privacy.site.text: どちらも、Cloudflare, Inc.（101 Townsend Street, San Francisco, CA 94107, 米国）が当方のために配信しています。リクエストのたびに、お客様のブラウザは次の情報を送ります。
+privacy.site.what: 情報の内容
+privacy.site.what.text: IPアドレス、時刻、ページまたはファイルのアドレス、参照元のページ、優先する言語、ブラウザとシステムの種類。サイトに接続できない場合、ブラウザがそのエラーをCloudflareに報告することがあります。
+privacy.site.why: 目的
+privacy.site.why.text: サイトを配信し、お客様の言語で開き、攻撃を防ぐためです。これは当方の正当な利益です（GDPR第6条第1項(f)）。
+privacy.site.long: 保管期間
+privacy.site.long.text: 当方はログを保管しません。Cloudflareは、この目的に必要がなくなった時点で、自社のログを削除します。
+privacy.site.usa: 米国
+privacy.site.usa.text: Cloudflareは、契約に基づいて当方のために業務を行い（GDPR第28条）、EU-米国データプライバシーフレームワークの認証を受けています（GDPR第45条）。その裏付けとして、標準契約条項があります（GDPR第46条）。
+privacy.site.cookies: 当方はCookieを設定せず、ほかのサイトから何も読み込みません。Cloudflareがアクセスを攻撃と見なした場合にのみ、確認を求め、その結果を記憶するCookieを設定することがあります。詳しくは[Cloudflareのプライバシーポリシー]({cloudflare})をご覧ください。
+
+privacy.write: 当方に~連絡する場合
+privacy.write.mail: メール
+privacy.write.mail.text: お客様のメールアドレスとメッセージは、返信のためにだけ使います。これは当方とお客様の正当な利益です（GDPR第6条第1項(f)）。当方のメールボックスは、Google Ireland Limited（Gordon House, Barrow Street, Dublin 4, アイルランド）が運営しています。Googleは米国でもメールを処理することがあり、データプライバシーフレームワークの認証を受けています。用件が済んだら、法律で保管が義務づけられている場合を除き、メッセージを削除します。
+privacy.write.github: GitHub
+privacy.write.github.text: GitHubに書いたIssueは公開されます。そのサイトの責任者はGitHub, Inc.です（[GitHubのプライバシーステートメント]({github})）。
+
+privacy.rights: お客様の権利
+privacy.rights.text: {mail}までご連絡ください。当方が持つお客様のデータについて、開示（GDPR第15条）、訂正（第16条）、削除（第17条）、処理の制限（第18条）を求めることができます。また、持ち運べる形式で受け取ることができます（第20条）。当方に連絡したことがなければ、お客様に結びつけられるデータは、おそらく何もありません。
+privacy.rights.free: お客様が当方にデータを提供する義務はありません。ここでは、機械がお客様について何かを決定することはありません。
+privacy.rights.complain: お客様は、お住まいの地域または当方の所在地のデータ保護機関に、苦情を申し立てることができます。当方の所在地の機関：Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59-61, 10555 Berlin, ドイツ、{authority}。
+
+privacy.object: 異議を~申し立てる権利
+privacy.object.text: 当方が正当な利益を根拠とする場合、お客様は、ご自身の状況に関する理由から、いつでも異議を申し立てることができます（GDPR第21条）。その場合、当方は処理をやめます。ただし、お客様の理由を上回るやむを得ない理由が当方にある場合、または法的請求のためにデータが必要な場合を除きます。{mail}へのメールで十分です。
+
+privacy.children: 子ども
+privacy.children.text: このゲームは誰からも何も収集しません。子どもからも収集しません。
+
+privacy.changes: 変更
+privacy.changes.text: ゲームまたはこのサイトがデータの扱い方を変えるときは、先にこのページを変更します。上の日付は、このページがいつのものかを示します。

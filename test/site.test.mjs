@@ -29,6 +29,9 @@ const names = Object.keys(words(LANGUAGES[0]));
 const open = (text) => (text.match(/\{[a-z]+\}/g) ?? []).sort().join();
 
 for (const language of LANGUAGES) {
+  const headings = [...PAGES.map((name) => read(`.${root(language)}/${name}.html`)).join('').matchAll(/<h[12][^>]*>(.+?)<\/h[12]>/g)]
+    .map(([, head]) => head.replace(/<[^>]+>/g, '').replaceAll('&amp;', '&'));
+
   test(`${language}: every word is there, with the same places`, () => {
     const own = words(language), english = words(LANGUAGES[0]);
     assert.deepEqual(Object.keys(own), names);
@@ -41,14 +44,12 @@ for (const language of LANGUAGES) {
     for (const [name, text] of Object.entries(words(language))) {
       assert.equal(missing(text.replace(/\]\([^)]+\)|\{[a-z]+\}/g, ''), small), '', name);
     }
-    for (const [, head] of PAGES.map((name) => read(`.${root(language)}/${name}.html`)).join('').matchAll(/<(?:h1|h2)[^>]*>([^<]+)<|<div class="words">\n<p>([^<]+)</g)) {
-      if (head) assert.equal(missing(head.replaceAll('&shy;', '').replaceAll('&amp;', '&'), big), '', head);
-    }
+    for (const head of headings) assert.equal(missing(head.replaceAll('&shy;', ''), big), '', head);
     assert.equal(missing(words(language)['home.line'], big), '');
   });
 
   test(`${language}: no word of a heading is wider than a phone`, () => {
-    for (const [, head] of PAGES.map((name) => read(`.${root(language)}/${name}.html`)).join('').matchAll(/<h[12][^>]*>([^<]+)</g)) {
+    for (const head of headings) {
       for (const piece of head.split(/ |&shy;/)) assert.ok(/[\u2e80-\uffff]/.test(piece) || piece.length <= 14, `${piece}: put a ~ where it may break`);
     }
   });

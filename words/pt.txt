@@ -41,6 +41,8 @@ imprint.address: Endereço
 imprint.mail: E-mail
 imprint.marks: Marcas
 imprint.marks.text: App Store, iPhone e iPad são marcas da Apple Inc. Google Play e Android são marcas da Google LLC.
+imprint.letters: Caracteres
+imprint.letters.text: Os caracteres japoneses, coreanos e chineses são feitos a partir da Fusion Pixel Font, de TakWolf, sob a [SIL Open Font License 1.1]({licence}).
 
 privacy.title: Política de privacidade do Krateron
 privacy.description: O Krateron não coleta dados sobre você: sem conta, anúncios, estatísticas nem rastreamento. O que o jogo salva, quem o distribui e quais são os seus direitos.

@@ -20,7 +20,7 @@ function lay() {
   scale = k;
   middle = [x, y, r].map((v) => Math.round(v / k));
   if (!game) return;
-  Object.assign(sky, { width: Math.ceil(W / k), height: Math.ceil(home.clientHeight / k) });
+  Object.assign(sky, { width: Math.ceil(W / k), height: Math.ceil(home.clientHeight / k) }); // this wipes it black
   Object.assign(sky.style, { width: `${sky.width * k}px`, height: `${sky.height * k}px` });
   game.lay(sky.width, sky.height, ...middle);
   game.words(0, 0, 0, 0);
@@ -28,11 +28,11 @@ function lay() {
     const { left, top, right, bottom } = words.getBoundingClientRect(), at = (v, from, more) => Math.round((v - from) / k) + more;
     game.words(at(left, page.left, -5), at(top, page.top, -5), at(right, page.left, 5), at(bottom, page.top, 5));
   }
-  fresh = true;
+  paint(0);
 }
 
-function draw(now) {
-  requestAnimationFrame(draw);
+function go(now) {
+  requestAnimationFrame(go);
   const seconds = Math.min(0.1, (now - last) / 1000);
   if (!fresh && (calm.matches ? !held : !game.moves() && seconds < 0.04)) return;
   [last, fresh] = [now, false];
@@ -42,9 +42,13 @@ function draw(now) {
     if (now - rest > 3000 && ready !== next) game.prepare(ready = next);
     if (now - rest > STAYS) { game.go(next); rest = now; }
   }
+  paint(seconds);
+}
+
+function paint(seconds) {
   const { width, height } = sky, from = game.frame(seconds);
   brush.putImageData(new ImageData(new Uint8ClampedArray(game.memory.buffer, from, width * height * 4), width, height), 0, 0);
-  sky.hidden = false; // an empty one would be a black box
+  sky.hidden = false;
   colour();
 }
 
@@ -95,4 +99,4 @@ calm.addEventListener('change', still);
 still();
 lay();
 last = rest = performance.now();
-draw(last);
+requestAnimationFrame(go);

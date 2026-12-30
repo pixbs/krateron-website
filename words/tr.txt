@@ -1,0 +1,103 @@
+# The words of krateron.com in Turkish.
+
+language: Türkçe
+nav.legal: Yasal bilgiler
+nav.languages: Diller
+share.picture: Kırmızı ve mavi birimlerin durduğu buzdan bir gezegenin üzerinde piksel harflerle Krateron adı.
+
+home.title: Krateron: küçük bir gezegende sıra tabanlı strateji
+home.description: Her maç küçük bir gezegende geçer, gezegenin her karışı alınacak topraktır. iPhone, iPad, Android ve web için sıra tabanlı strateji. Reklam yok, hesap yok.
+home.about: Her maç küçük bir gezegende geçer, gezegenin her karışı alınacak topraktır. Altı galaksi, 21 gezegen ve altı ırkla sıra tabanlı strateji.
+home.genre: Sıra tabanlı strateji
+
+home.line: Küçük bir gezegende sıra tabanlı strateji.
+home.short: Toprak al, cevher çıkar, rakiplerin üslerini ele geçir.
+badge.soon: Yakında
+badge.web: En son sürüm
+
+link.privacy: Gizlilik
+link.imprint: Künye
+link.support: Destek
+
+missing.title: Böyle bir sayfa yok: Krateron
+missing.description: Böyle bir sayfa yok.
+missing.name: Uzayda kayboldun
+missing.text: Burada sayfa yok. [Krateron]({home}) ana sayfasına dön.
+
+support.title: Krateron için destek
+support.description: Krateron'da yanlış ya da anlaşılmayan bir şey mi var? Bize e-posta yaz veya GitHub'da bildir. Ne yazman gerektiği ve ilerlemenin nerede durduğu burada.
+support.name: Destek
+support.write: Yanlış ya da anlaşılmayan bir şey mi var? {mail} adresine yaz. Hangi cihazda oynadığını da belirt.
+support.issue: İstersen [GitHub]({issues}) üzerinde de bildirebilirsin. Orada yazdıkların herkese açıktır.
+support.progress: İlerlemen
+support.progress.text: Yalnızca senin cihazında kayıtlıdır. Biz onu göremeyiz, geri de getiremeyiz.
+
+imprint.title: Krateron künyesi
+imprint.description: Krateron oyunundan ve krateron.com sitesinden kimin sorumlu olduğu, adresi ve e-postası. Alman Dijital Hizmetler Yasası § 5 uyarınca bilgiler.
+imprint.name: Künye
+imprint.law: Krateron oyunu ve krateron.com için Alman Dijital Hizmetler Yasası (DDG) § 5 uyarınca bilgiler.
+imprint.responsible: Sorumlu
+imprint.address: Adres
+imprint.mail: E-posta
+imprint.marks: Ticari markalar
+imprint.marks.text: App Store, iPhone ve iPad, Apple Inc. şirketinin ticari markalarıdır. Google Play ve Android, Google LLC şirketinin ticari markalarıdır.
+
+privacy.title: Krateron gizlilik politikası
+privacy.description: Krateron hakkınızda veri toplamaz: hesap, reklam, istatistik, izleme yok. Oyunun neyi kaydettiği, onu kimin ulaştırdığı ve haklarınız.
+privacy.name: Gizlilik politikası
+privacy.date: 30 Aralık 2026 itibarıyla. iPhone, iPad, Android ve web'deki Krateron oyunu ve bu web sitesi (krateron.com) için.
+privacy.short: Oyun hakkınızda veri toplamaz. Hesap yok, reklam yok, satın alma yok, istatistik yok, izleme yok.
+
+privacy.who: Veri sorumlusu
+
+privacy.saves: Oyunun kaydettikleri
+privacy.saves.text: İlerlemeniz ve ayarlarınız. Bunlar cihazınızda kalır. Bize hiçbir zaman ulaşmaz ve biz bunları göremeyiz.
+privacy.saves.apple: iPhone ve iPad
+privacy.saves.apple.text: Uygulamanın depolama alanında. Cihazınızı yedeklerseniz yedekte de bulunurlar. Yedek yalnızca sizde ve Apple'dadır.
+privacy.saves.android: Android
+privacy.saves.android.text: Uygulamanın depolama alanında. Yedekleme açıksa Google hesabınız bir kopya tutar. Kopya yalnızca sizde ve Google'dadır.
+privacy.saves.web: Web
+privacy.saves.web.text: Tarayıcınızın depolama alanında, oyunun bir kopyasıyla birlikte. Böylece oyun internet olmadan da açılır.
+privacy.saves.delete: Nasıl silinir
+privacy.saves.delete.text: Uygulamayı silin ya da tarayıcınızda krateron.com verilerini temizleyin. Yedeği, Apple veya Google hesabınızın ayarlarından silersiniz.
+privacy.saves.law: Bu kayıt olmasa oyun ilerlemenizi unuturdu. Bu yüzden yasa rıza aramaz (Alman TDDDG yasası, § 25 fıkra 2 no. 2).
+privacy.saves.offline: Uygulamalar hiçbir zaman kendiliğinden internete bağlanmaz. Android uygulamasının tek izni telefonu titreştirmektir. iPhone uygulaması hiç izin istemez.
+
+privacy.stores: App Store ve Google Play
+privacy.stores.text: Uygulamaları Apple'dan veya Google'dan alırsınız. Orada hakkınızda öğrendikleri kendi sorumluluklarındadır:
+privacy.stores.apple: [App Store ve Gizlilik]({apple})
+privacy.stores.google: [Google Gizlilik Politikası]({google})
+privacy.stores.show: Bize oyunu kaç kişinin indirdiğini gösterirler. Cihazınızın bu tür verileri geliştiricilerle paylaşmasına izin verdiyseniz çökme raporlarını ve oyunun ne sıklıkla kullanıldığını da gösterirler. Kim olduğunuzu bize söylemezler. Bu bilgileri yalnızca oyunu düzeltmek ve iyileştirmek için kullanırız. Bu bizim meşru menfaatimizdir (GDPR madde 6(1)(f)). Kopya saklamayız. Bilgiler, Apple ve Google onları sakladığı sürece onlarda kalır.
+privacy.stores.review: Yazdığınız yorum, orada seçtiğiniz adla herkese açıktır.
+
+privacy.site: Bu web sitesi ve web oyunu
+privacy.site.text: Bunları bizim için Cloudflare, Inc. (101 Townsend Street, San Francisco, CA 94107, ABD) ulaştırır. Tarayıcınız her istekte şunları gönderir:
+privacy.site.what: Neler
+privacy.site.what.text: IP adresiniz, zaman, sayfanın veya dosyanın adresi, geldiğiniz sayfa, tercih ettiğiniz diller, tarayıcınızın ve sisteminizin türü. Siteye ulaşılamazsa tarayıcınız bu hatayı Cloudflare'e bildirebilir.
+privacy.site.why: Ne için
+privacy.site.why.text: Siteyi ulaştırmak, sizin dilinizde açmak ve saldırıları uzak tutmak için. Bu bizim meşru menfaatimizdir (GDPR madde 6(1)(f)).
+privacy.site.long: Ne kadar süre
+privacy.site.long.text: Biz günlük kaydı tutmayız. Cloudflare kendi kayıtlarını, bu amaç için artık gerekmediğinde siler.
+privacy.site.usa: ABD
+privacy.site.usa.text: Cloudflare bizim için bir sözleşme kapsamında çalışır (GDPR madde 28) ve AB-ABD Veri Gizliliği Çerçevesi sertifikasına sahiptir (GDPR madde 45). Bunu standart sözleşme maddeleri destekler (GDPR madde 46).
+privacy.site.cookies: Çerez yerleştirmeyiz ve başka sitelerden hiçbir şey yüklemeyiz. Cloudflare ancak bir ziyareti saldırı sayarsa doğrulama isteyebilir ve sonucu hatırlayan bir çerez yerleştirebilir. Daha fazlası: [Cloudflare gizlilik politikası]({cloudflare}).
+
+privacy.write: Bize yazarsanız
+privacy.write.mail: E-posta
+privacy.write.mail.text: Adresinizi ve mesajınızı yalnızca yanıt vermek için kullanırız. Bu hem bizim hem sizin meşru menfaatinizdir (GDPR madde 6(1)(f)). Posta kutumuzu Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, İrlanda) işletir. Google, e-postaları ABD'de de işleyebilir ve Veri Gizliliği Çerçevesi sertifikasına sahiptir. Yasa saklamamızı zorunlu kılmadıkça, konu kapandığında mesajınızı sileriz.
+privacy.write.github: GitHub
+privacy.write.github.text: Orada açtığınız kayıt herkese açıktır. Kendi sitesinden GitHub, Inc. sorumludur: [GitHub gizlilik bildirimi]({github}).
+
+privacy.rights: Haklarınız
+privacy.rights.text: {mail} adresine yazın. Hakkınızda elimizde bulunan verileri isteyebilir (GDPR madde 15), bunların düzeltilmesini (madde 16), silinmesini (madde 17) veya işlenmesinin kısıtlanmasını (madde 18) talep edebilir ve verileri yanınızda götürebileceğiniz bir biçimde alabilirsiniz (madde 20). Bize hiç yazmadıysanız büyük olasılıkla elimizde sizinle ilişkilendirebileceğimiz bir şey yoktur.
+privacy.rights.free: Bize veri vermek zorunda değilsiniz. Burada hakkınızda makine tarafından karar verilmez.
+privacy.rights.complain: Yaşadığınız yerdeki veya bizim bulunduğumuz yerdeki veri koruma kurumuna şikâyette bulunabilirsiniz. Bizim bulunduğumuz yerdeki kurum: Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59-61, 10555 Berlin, Almanya, {authority}.
+
+privacy.object: İtiraz hakkınız
+privacy.object.text: Meşru menfaate dayandığımız durumlarda, kendi durumunuzdan kaynaklanan nedenlerle istediğiniz zaman itiraz edebilirsiniz (GDPR madde 21). Bunun üzerine, daha ağır basan zorlayıcı nedenlerimiz yoksa ve verilere hukuki talepler için ihtiyacımız da yoksa, işlemeyi durdururuz. {mail} adresine bir e-posta yeterlidir.
+
+privacy.children: Çocuklar
+privacy.children.text: Oyun kimseden bir şey toplamaz, dolayısıyla çocuklardan da toplamaz.
+
+privacy.changes: Değişiklikler
+privacy.changes.text: Oyun veya bu site verileri başka bir şekilde işlemeye başlarsa önce bu sayfa değişir. Yukarıdaki tarih, sayfanın ne zamana ait olduğunu gösterir.

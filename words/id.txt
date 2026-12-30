@@ -1,0 +1,103 @@
+# The words of krateron.com in Indonesian.
+
+language: Bahasa Indonesia
+nav.legal: Informasi hukum
+nav.languages: Bahasa
+share.picture: Nama Krateron dalam huruf piksel di atas planet es dengan unit merah dan biru.
+
+home.title: Krateron: strategi bergiliran di planet kecil
+home.description: Setiap permainan adalah satu planet kecil, dan semua lahannya bisa direbut. Strategi bergiliran untuk iPhone, iPad, Android, dan web. Tanpa iklan, tanpa akun.
+home.about: Setiap permainan adalah satu planet kecil, dan semua lahannya bisa direbut. Strategi bergiliran dengan enam galaksi, 21 planet, dan enam ras.
+home.genre: Strategi bergiliran
+
+home.line: Strategi bergiliran di sebuah planet kecil.
+home.short: Kuasai lahan, gali bijih, rebut markas lawan.
+badge.soon: Segera
+badge.web: Versi terbaru
+
+link.privacy: Privasi
+link.imprint: Impresum
+link.support: Bantuan
+
+missing.title: Halaman tidak ada: Krateron
+missing.description: Halaman ini tidak ada.
+missing.name: Tersesat di luar angkasa
+missing.text: Tidak ada halaman di sini. Kembali ke [Krateron]({home}).
+
+support.title: Bantuan untuk Krateron
+support.description: Ada yang salah atau kurang jelas di Krateron? Kirim email atau buat laporan di GitHub. Apa yang perlu ditulis, dan di mana progresmu disimpan.
+support.name: Bantuan
+support.write: Ada yang salah atau kurang jelas? Tulis ke {mail}. Sebutkan juga perangkat yang kamu pakai untuk bermain.
+support.issue: Kamu juga bisa membuat laporan di [GitHub]({issues}). Laporan itu terbuka untuk umum.
+support.progress: Progresmu
+support.progress.text: Progresmu hanya tersimpan di perangkatmu. Kami tidak bisa melihatnya atau mengembalikannya.
+
+imprint.title: Impresum Krateron
+imprint.description: Siapa yang bertanggung jawab atas game Krateron dan krateron.com, dengan alamat dan email. Informasi menurut § 5 Undang-Undang Layanan Digital Jerman.
+imprint.name: Impresum
+imprint.law: Informasi menurut § 5 Undang-Undang Layanan Digital Jerman (DDG), untuk game Krateron dan krateron.com.
+imprint.responsible: Penanggung jawab
+imprint.address: Alamat
+imprint.mail: Email
+imprint.marks: Merek dagang
+imprint.marks.text: App Store, iPhone, dan iPad adalah merek dagang Apple Inc. Google Play dan Android adalah merek dagang Google LLC.
+
+privacy.title: Kebijakan privasi Krateron
+privacy.description: Krateron tidak mengumpulkan data tentang Anda: tanpa akun, iklan, statistik, atau pelacakan. Apa yang disimpan game, siapa yang mengirimkannya, dan hak Anda.
+privacy.name: Kebijakan privasi
+privacy.date: Per 30 Desember 2026. Untuk game Krateron di iPhone, iPad, Android, dan web, serta untuk situs web ini, krateron.com.
+privacy.short: Game ini tidak mengumpulkan data tentang Anda. Tanpa akun, tanpa iklan, tanpa pembelian, tanpa statistik, tanpa pelacakan.
+
+privacy.who: Pengendali data
+
+privacy.saves: Apa yang disimpan game
+privacy.saves.text: Progres dan pengaturan Anda. Semuanya tetap di perangkat Anda. Kami tidak pernah menerimanya dan tidak bisa melihatnya.
+privacy.saves.apple: iPhone dan iPad
+privacy.saves.apple.text: Di penyimpanan aplikasi. Jika Anda mencadangkan perangkat, data itu ikut masuk ke cadangan. Hanya Anda dan Apple yang memilikinya.
+privacy.saves.android: Android
+privacy.saves.android.text: Di penyimpanan aplikasi. Jika pencadangan aktif, akun Google Anda menyimpan salinannya. Hanya Anda dan Google yang memilikinya.
+privacy.saves.web: Web
+privacy.saves.web.text: Di penyimpanan browser Anda, bersama salinan game, sehingga game bisa dibuka tanpa internet.
+privacy.saves.delete: Cara menghapus
+privacy.saves.delete.text: Hapus aplikasinya, atau hapus data krateron.com di browser Anda. Cadangan dihapus di pengaturan akun Apple atau Google Anda.
+privacy.saves.law: Tanpa ini, game akan melupakan progres Anda. Karena itu, undang-undang tidak mensyaratkan persetujuan (§ 25 ayat (2) nomor 2 TDDDG, undang-undang Jerman).
+privacy.saves.offline: Aplikasi tidak pernah terhubung ke internet dengan sendirinya. Satu-satunya izin yang dimiliki aplikasi Android adalah untuk menggetarkan ponsel. Aplikasi iPhone tidak meminta izin apa pun.
+
+privacy.stores: App Store dan Google Play
+privacy.stores.text: Anda mendapatkan aplikasi dari Apple atau Google. Apa yang mereka ketahui tentang Anda di sana adalah tanggung jawab mereka sendiri:
+privacy.stores.apple: [App Store & Privasi]({apple})
+privacy.stores.google: [Kebijakan Privasi Google]({google})
+privacy.stores.show: Mereka menunjukkan kepada kami berapa banyak orang yang mengunduh game ini. Jika Anda mengizinkan perangkat Anda membagikan data semacam itu kepada pengembang, mereka juga menunjukkan laporan crash dan seberapa sering game ini dipakai. Mereka tidak memberi tahu kami siapa Anda. Kami memakainya hanya untuk memperbaiki dan menyempurnakan game ini. Itu adalah kepentingan sah kami (Pasal 6 ayat (1) huruf f GDPR). Kami tidak menyimpan salinan. Data itu tetap berada di Apple dan Google selama mereka menyimpannya.
+privacy.stores.review: Ulasan yang Anda tulis terbuka untuk umum, dengan nama yang Anda pilih di sana.
+
+privacy.site: Situs web ini dan game di web
+privacy.site.text: Keduanya dikirimkan untuk kami oleh Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, Amerika Serikat. Pada setiap permintaan, browser Anda mengirim:
+privacy.site.what: Apa saja
+privacy.site.what.text: Alamat IP Anda, waktu, alamat halaman atau file, halaman asal Anda, bahasa pilihan Anda, serta jenis browser dan sistem. Jika situs tidak bisa dijangkau, browser Anda mungkin melaporkan kesalahan itu ke Cloudflare.
+privacy.site.why: Untuk apa
+privacy.site.why.text: Untuk mengirimkan situs ini, membukanya dalam bahasa Anda, dan menangkal serangan. Itu adalah kepentingan sah kami (Pasal 6 ayat (1) huruf f GDPR).
+privacy.site.long: Berapa lama
+privacy.site.long.text: Kami tidak menyimpan log. Cloudflare menghapus lognya sendiri ketika tidak lagi membutuhkannya untuk tujuan ini.
+privacy.site.usa: Amerika Serikat
+privacy.site.usa.text: Cloudflare bekerja untuk kami berdasarkan kontrak (Pasal 28 GDPR) dan tersertifikasi dalam Kerangka Kerja Privasi Data UE-AS (Pasal 45 GDPR). Hal ini ditopang oleh klausul kontrak standar (Pasal 46 GDPR).
+privacy.site.cookies: Kami tidak memasang cookie dan tidak memuat apa pun dari situs lain. Hanya jika Cloudflare menganggap suatu kunjungan sebagai serangan, Cloudflare dapat meminta pemeriksaan dan memasang cookie yang mengingat hasilnya. Selengkapnya: [kebijakan privasi Cloudflare]({cloudflare}).
+
+privacy.write: Jika Anda menulis kepada kami
+privacy.write.mail: Email
+privacy.write.mail.text: Kami memakai alamat dan pesan Anda hanya untuk menjawab. Itu adalah kepentingan sah kami dan Anda (Pasal 6 ayat (1) huruf f GDPR). Kotak email kami dikelola oleh Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlandia. Google juga dapat memproses email di Amerika Serikat dan tersertifikasi dalam Kerangka Kerja Privasi Data. Kami menghapus pesan Anda setelah urusannya selesai, kecuali jika undang-undang mewajibkan kami menyimpannya.
+privacy.write.github: GitHub
+privacy.write.github.text: Laporan yang Anda tulis di sana terbuka untuk umum. GitHub, Inc. bertanggung jawab atas situsnya: [pernyataan privasi GitHub]({github}).
+
+privacy.rights: Hak Anda
+privacy.rights.text: Tulis ke {mail}. Anda dapat meminta data tentang Anda yang ada pada kami (Pasal 15 GDPR), meminta agar data itu diperbaiki (Pasal 16), dihapus (Pasal 17), atau dibatasi pemrosesannya (Pasal 18), dan menerimanya dalam bentuk yang bisa Anda bawa (Pasal 20). Jika Anda tidak pernah menulis kepada kami, kemungkinan besar kami tidak punya apa pun yang bisa kami kaitkan dengan Anda.
+privacy.rights.free: Anda tidak wajib memberi kami data apa pun. Di sini tidak ada keputusan tentang Anda yang dibuat oleh mesin.
+privacy.rights.complain: Anda dapat mengajukan pengaduan ke otoritas perlindungan data, di tempat tinggal Anda atau di tempat kami: Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59-61, 10555 Berlin, Jerman, {authority}.
+
+privacy.object: Hak Anda untuk mengajukan keberatan
+privacy.object.text: Jika kami mendasarkan pemrosesan pada kepentingan sah, Anda dapat mengajukan keberatan kapan saja, dengan alasan yang timbul dari situasi Anda sendiri (Pasal 21 GDPR). Kami lalu berhenti, kecuali jika kami punya alasan memaksa yang lebih berat bobotnya atau membutuhkan data itu untuk tuntutan hukum. Satu email ke {mail} sudah cukup.
+
+privacy.children: Anak-anak
+privacy.children.text: Game ini tidak mengumpulkan apa pun dari siapa pun, jadi dari anak-anak pun tidak.
+
+privacy.changes: Perubahan
+privacy.changes.text: Jika game atau situs ini mulai menangani data dengan cara lain, halaman ini diubah lebih dulu. Tanggal di atas adalah tanggal versi halaman ini.

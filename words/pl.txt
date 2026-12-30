@@ -1,0 +1,103 @@
+# The words of krateron.com in Polish.
+
+language: Polski
+nav.legal: Informacje prawne
+nav.languages: Języki
+share.picture: Nazwa Krateron pikselowymi literami nad lodową planetą z czerwonymi i niebieskimi oddziałami.
+
+home.title: Krateron: strategia turowa na małej planecie
+home.description: Każda rozgrywka to jedna mała planeta, a całą jej ziemię można zająć. Strategia turowa na iPhonie, iPadzie, Androidzie i w przeglądarce. Bez reklam i bez konta.
+home.about: Każda rozgrywka to jedna mała planeta, a całą jej ziemię można zająć. Strategia turowa: sześć galaktyk, 21 planet i sześć ras.
+home.genre: Strategia turowa
+
+home.line: Strategia turowa na małej planecie.
+home.short: Zajmuj ziemię, wydobywaj rudę, zabieraj rywalom bazy.
+badge.soon: Wkrótce
+badge.web: Najnowsza wersja
+
+link.privacy: Prywatność
+link.imprint: Impressum
+link.support: Pomoc
+
+missing.title: Nie ma takiej strony: Krateron
+missing.description: Ta strona nie istnieje.
+missing.name: Zagubieni w kosmosie
+missing.text: Tu nie ma żadnej strony. Wróć do [Krateron]({home}).
+
+support.title: Pomoc do gry Krateron
+support.description: W grze Krateron coś jest nie tak albo coś jest niejasne? Napisz do nas e-mail lub otwórz zgłoszenie w serwisie GitHub. Co napisać i gdzie są twoje postępy.
+support.name: Pomoc
+support.write: Coś jest nie tak albo coś jest niejasne? Napisz na {mail}. Podaj, na jakim urządzeniu grasz.
+support.issue: Możesz też otworzyć zgłoszenie w serwisie [GitHub]({issues}). Jest publiczne.
+support.progress: Twoje postępy
+support.progress.text: Są zapisane tylko na twoim urządzeniu. Nie możemy ich zobaczyć ani przywrócić.
+
+imprint.title: Impressum gry Krateron
+imprint.description: Kto odpowiada za grę Krateron i za krateron.com, z adresem i e-mailem. Informacje zgodnie z § 5 niemieckiej ustawy o usługach cyfrowych.
+imprint.name: Impressum
+imprint.law: Informacje zgodnie z § 5 niemieckiej ustawy o usługach cyfrowych (DDG), dla gry Krateron i dla krateron.com.
+imprint.responsible: Osoba odpowiedzialna
+imprint.address: Adres
+imprint.mail: E-mail
+imprint.marks: Znaki towarowe
+imprint.marks.text: App Store, iPhone i iPad są znakami towarowymi Apple Inc. Google Play i Android są znakami towarowymi Google LLC.
+
+privacy.title: Polityka prywatności gry Krateron
+privacy.description: Krateron nie zbiera danych o Państwu: bez konta, reklam, statystyk i śledzenia. Co zapisuje gra, kto ją dostarcza i jakie mają Państwo prawa.
+privacy.name: Polityka prywatności
+privacy.date: Stan na 30 grudnia 2026 r. Dotyczy gry Krateron na iPhonie, iPadzie, Androidzie i w przeglądarce oraz tej witryny, krateron.com.
+privacy.short: Gra nie zbiera danych o Państwu. Bez konta, reklam, zakupów, statystyk i śledzenia.
+
+privacy.who: Administrator danych
+
+privacy.saves: Co zapisuje gra
+privacy.saves.text: Państwa postępy i ustawienia. Zostają na Państwa urządzeniu. Nigdy ich nie otrzymujemy i nie możemy ich zobaczyć.
+privacy.saves.apple: iPhone i iPad
+privacy.saves.apple.text: W pamięci aplikacji. Jeśli tworzą Państwo kopię zapasową urządzenia, zawiera ona także te dane. Kopię mają tylko Państwo i Apple.
+privacy.saves.android: Android
+privacy.saves.android.text: W pamięci aplikacji. Jeśli kopia zapasowa jest włączona, przechowuje ją Państwa konto Google. Mają ją tylko Państwo i Google.
+privacy.saves.web: Przeglądarka
+privacy.saves.web.text: W pamięci Państwa przeglądarki, razem z kopią gry, żeby uruchamiała się bez internetu.
+privacy.saves.delete: Jak usunąć
+privacy.saves.delete.text: Wystarczy usunąć aplikację albo wyczyścić dane krateron.com w przeglądarce. Kopię zapasową usuwa się w ustawieniach konta Apple lub Google.
+privacy.saves.law: Bez tego gra nie pamiętałaby Państwa postępów, dlatego prawo nie wymaga zgody (§ 25 ust. 2 pkt 2 niemieckiej ustawy TDDDG).
+privacy.saves.offline: Aplikacje nigdy same nie łączą się z internetem. Aplikacja na Androidzie ma tylko jedno uprawnienie: do wibracji telefonu. Aplikacja na iPhonie nie prosi o żadne.
+
+privacy.stores: App Store i Google Play
+privacy.stores.text: Aplikacje otrzymują Państwo od Apple lub Google. Za to, czego te firmy się tam o Państwu dowiadują, odpowiadają same:
+privacy.stores.apple: [App Store i prywatność]({apple})
+privacy.stores.google: [Polityka prywatności Google]({google})
+privacy.stores.show: Pokazują nam, ile osób pobiera grę. Jeśli zezwolili Państwo swojemu urządzeniu na udostępnianie takich danych deweloperom, pokazują nam też raporty o awariach i to, jak często gra jest używana. Nie mówią nam, kim Państwo są. Używamy tego tylko do naprawiania i ulepszania gry, co jest naszym prawnie uzasadnionym interesem (art. 6 ust. 1 lit. f RODO). Nie przechowujemy kopii. Dane pozostają w firmach Apple i Google tak długo, jak te firmy je przechowują.
+privacy.stores.review: Recenzja, którą Państwo napiszą, jest publiczna i widoczna pod nazwą, którą Państwo tam wybrali.
+
+privacy.site: Ta witryna i gra w przeglądarce
+privacy.site.text: Dostarcza je dla nas Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. Z każdym zapytaniem Państwa przeglądarka wysyła:
+privacy.site.what: Co
+privacy.site.what.text: Państwa adres IP, czas, adres strony lub pliku, stronę, z której Państwo przyszli, języki, które Państwo preferują, oraz rodzaj przeglądarki i systemu. Jeśli witryna jest nieosiągalna, Państwa przeglądarka może zgłosić ten błąd do Cloudflare.
+privacy.site.why: Po co
+privacy.site.why.text: Aby dostarczyć witrynę, otworzyć ją w Państwa języku i chronić ją przed atakami. To nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).
+privacy.site.long: Jak długo
+privacy.site.long.text: Nie prowadzimy logów. Cloudflare usuwa swoje, gdy nie są już do tego potrzebne.
+privacy.site.usa: USA
+privacy.site.usa.text: Cloudflare pracuje dla nas na podstawie umowy (art. 28 RODO) i ma certyfikat programu EU-US Data Privacy Framework (art. 45 RODO). Dodatkowym zabezpieczeniem są standardowe klauzule umowne (art. 46 RODO).
+privacy.site.cookies: Nie ustawiamy plików cookie i nie wczytujemy niczego z innych witryn. Tylko jeśli Cloudflare uzna wizytę za atak, może poprosić o weryfikację i ustawić plik cookie, który zapamięta jej wynik. Więcej: [polityka prywatności Cloudflare]({cloudflare}).
+
+privacy.write: Jeśli Państwo do nas piszą
+privacy.write.mail: E-mail
+privacy.write.mail.text: Państwa adresu i wiadomości używamy tylko po to, by odpowiedzieć. To prawnie uzasadniony interes, nasz i Państwa (art. 6 ust. 1 lit. f RODO). Naszą skrzynkę prowadzi Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlandia. Google może przetwarzać pocztę także w USA i ma certyfikat programu Data Privacy Framework. Usuwamy Państwa wiadomość, gdy sprawa jest zamknięta, chyba że prawo nakazuje nam ją zachować.
+privacy.write.github: GitHub
+privacy.write.github.text: Zgłoszenie, które Państwo tam napiszą, jest publiczne. Za swoją witrynę odpowiada GitHub, Inc.: [oświadczenie o ochronie prywatności GitHub]({github}).
+
+privacy.rights: Państwa prawa
+privacy.rights.text: Prosimy pisać na {mail}. Mogą Państwo zażądać dostępu do danych, które o Państwu mamy (art. 15 RODO), ich sprostowania (art. 16), usunięcia (art. 17) lub ograniczenia ich przetwarzania (art. 18), a także otrzymać je w formie, którą można zabrać ze sobą (art. 20). Jeśli nigdy Państwo do nas nie pisali, najprawdopodobniej nie mamy niczego, co moglibyśmy z Państwem powiązać.
+privacy.rights.free: Nie muszą Państwo podawać nam żadnych danych. Żadna maszyna nie podejmuje tu decyzji o Państwu.
+privacy.rights.complain: Mogą Państwo wnieść skargę do organu ochrony danych tam, gdzie Państwo mieszkają, albo tam, gdzie my mamy siedzibę: Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59-61, 10555 Berlin, Niemcy, {authority}.
+
+privacy.object: Państwa prawo do sprzeciwu
+privacy.object.text: Tam, gdzie opieramy się na prawnie uzasadnionym interesie, mogą Państwo w dowolnym momencie wnieść sprzeciw z przyczyn związanych z Państwa szczególną sytuacją (art. 21 RODO). Wtedy przestajemy to robić, chyba że mamy ważne podstawy, które są nadrzędne, lub potrzebujemy danych w związku z roszczeniami prawnymi. Wystarczy e-mail na {mail}.
+
+privacy.children: Dzieci
+privacy.children.text: Gra nie zbiera niczego od nikogo, więc od dzieci też nie.
+
+privacy.changes: Zmiany
+privacy.changes.text: Jeśli gra lub ta witryna zaczną obchodzić się z danymi inaczej, najpierw zmieni się ta strona. Data u góry mówi, z kiedy pochodzi.

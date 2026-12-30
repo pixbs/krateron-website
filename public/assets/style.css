@@ -20,9 +20,22 @@ body { margin: 0; background: var(--night); color: var(--snow); font: var(--smal
 h1, h2, p, dl, dd { margin: 0; }
 a { color: inherit; text-underline-offset: calc(2 * var(--k)); text-decoration-thickness: var(--k); }
 a:focus-visible { outline: var(--k) solid currentColor; outline-offset: calc(2 * var(--k)); }
-nav a { min-height: 44px; display: flex; align-items: center; text-decoration: none; }
-.links { display: flex; gap: calc(16 * var(--k)); color: var(--quiet); }
-.links a:hover, .links a:focus-visible, .links [aria-current] { color: var(--snow); }
+.links, .links > nav { display: flex; flex-wrap: wrap; column-gap: calc(16 * var(--k)); }
+.links { color: var(--quiet); }
+.links a, summary { min-height: 44px; display: flex; align-items: center; text-decoration: none; }
+.links > nav a:hover, .links > nav a:focus-visible, .links > nav [aria-current], summary:hover, summary:focus-visible, [open] > summary { color: var(--snow); }
+
+/* The languages, on a plate */
+.links { position: relative; }
+summary { gap: calc(4 * var(--k)); cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: ""; width: calc(5 * var(--k)); height: calc(3 * var(--k)); background: currentColor;
+  clip-path: polygon(0 0, 100% 0, 100% 33.4%, 80% 33.4%, 80% 66.7%, 60% 66.7%, 60% 100%, 40% 100%, 40% 66.7%, 20% 66.7%, 20% 33.4%, 0 33.4%); }
+details nav { position: absolute; z-index: 1; right: 0; top: 100%; box-sizing: border-box; width: max-content; padding: calc(6 * var(--k)) calc(12 * var(--k)); display: grid; grid-template-columns: repeat(3, auto); column-gap: calc(16 * var(--k)); border: var(--k) solid var(--night); background: var(--snow); color: var(--shade); text-shadow: none; }
+details nav a { min-height: max(40px, calc(17 * var(--k))); white-space: nowrap; }
+details nav a:hover, details nav a:focus-visible, details nav [aria-current] { color: var(--night); }
+details nav a:hover { text-decoration: underline; }
+@media (max-width: 759px) { details nav { left: 0; right: auto; grid-template-columns: repeat(2, auto); } }
 
 /* The first page */
 .home { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; display: flex; flex-direction: column; }
@@ -30,7 +43,10 @@ nav a { min-height: 44px; display: flex; align-items: center; text-decoration: n
 .home main, .home footer { position: relative; pointer-events: none; padding: 0 var(--m); }
 .home main { flex: 1; display: flex; flex-direction: column; padding-top: calc(22 * var(--k)); }
 .home footer { padding-block: calc(12 * var(--k)); }
-.home nav { pointer-events: auto; width: fit-content; text-shadow: var(--rim); }
+.home .links { pointer-events: auto; width: fit-content; text-shadow: var(--rim); }
+/* There it opens upwards, for it stands at the foot. */
+.home details nav { left: 0; right: auto; top: auto; bottom: 100%; }
+.home summary::after { transform: scaleY(-1); }
 .home h1 { white-space: nowrap; font: calc(26 * var(--p)) / calc(18 * var(--p)) "Krateron Big", monospace; text-shadow: var(--rim); }
 .home h1 span { display: inline-block; animation: fall .42s steps(8) calc(var(--i) * 70ms) backwards; }
 .home h1 :nth-child(1) { --i: 0; } .home h1 :nth-child(2) { --i: 1; } .home h1 :nth-child(3) { --i: 2; } .home h1 :nth-child(4) { --i: 3; }
@@ -40,12 +56,13 @@ nav a { min-height: 44px; display: flex; align-items: center; text-decoration: n
 .words :first-child { font: var(--big); }
 .words :last-child { color: var(--quiet); }
 .low .words :first-child { font: var(--small); }
+.low .words p { max-width: calc(340 * var(--k)); }
 .room { display: none; }
-.badges { pointer-events: auto; width: calc(162 * var(--k)); margin-top: calc(18 * var(--k)); display: flex; flex-direction: column; gap: calc(6 * var(--k)); }
+.badges { pointer-events: auto; width: max-content; min-width: calc(162 * var(--k)); margin-top: calc(18 * var(--k)); display: flex; flex-direction: column; gap: calc(6 * var(--k)); }
 
 /* A badge that leads somewhere is snow, one that does not yet is night. */
 .badge { display: block; padding: var(--k); background: var(--snow); color: var(--night); text-decoration: none; }
-.badge > span { display: flex; align-items: center; gap: calc(11 * var(--k)); height: calc(34 * var(--k)); padding-left: calc(12 * var(--k)); background: var(--snow); }
+.badge > span { display: flex; align-items: center; gap: calc(11 * var(--k)); height: calc(34 * var(--k)); padding: 0 calc(12 * var(--k)); background: var(--snow); }
 .badge svg { width: calc(20 * var(--k)); height: calc(20 * var(--k)); fill: currentColor; shape-rendering: crispEdges; }
 .badge b, .badge i { display: block; font: calc(13 * var(--k)) / calc(13 * var(--k)) Krateron, monospace; }
 .badge i { color: var(--shade); }
@@ -58,7 +75,7 @@ a.badge:hover i, a.badge:focus-visible i { color: var(--quiet); }
 a.badge:active { transform: scale(.95); }
 a.badge .star { animation: beat 4s steps(2) infinite; }
 /* Corners cut in steps of three pixels. */
-.badge, .badge > span {
+.badge, .badge > span, details nav {
   --a: var(--k); --b: calc(2 * var(--k)); --c: calc(3 * var(--k)); --x: calc(100% - var(--a)); --y: calc(100% - var(--b)); --z: calc(100% - var(--c));
   clip-path: polygon(0 var(--c), var(--a) var(--c), var(--a) var(--b), var(--b) var(--b), var(--b) var(--a), var(--c) var(--a), var(--c) 0,
     var(--z) 0, var(--z) var(--a), var(--y) var(--a), var(--y) var(--b), var(--x) var(--b), var(--x) var(--c), 100% var(--c),
@@ -85,6 +102,7 @@ a.badge .star { animation: beat 4s steps(2) infinite; }
 .text main { margin-top: calc(18 * var(--k)); box-sizing: border-box; padding: calc(27 * var(--k)) calc(20 * var(--k)) calc(32 * var(--k)); display: flex; flex-direction: column; gap: calc(12 * var(--k)); color: var(--night);
   background: repeating-linear-gradient(90deg, var(--snow) 0 calc(3 * var(--k)), transparent 0 calc(6 * var(--k))) 0 0 / 100% calc(3 * var(--k)) no-repeat, linear-gradient(var(--snow) 0 0) 0 calc(3 * var(--k)) / 100% calc(100% - 3 * var(--k)) no-repeat; }
 .text h1 { margin-bottom: calc(4 * var(--k)); font: calc(52 * var(--k)) / calc(48 * var(--k)) "Krateron Big", monospace; }
+.text h1.long { font: var(--big); }
 .text h2 { margin-top: calc(12 * var(--k)); padding-top: calc(14 * var(--k)); border-top: var(--k) solid; font: var(--big); }
 .text dl { display: flex; flex-direction: column; gap: calc(12 * var(--k)); }
 .text dl div { display: grid; grid-template-columns: calc(100 * var(--k)) minmax(0, 1fr); column-gap: calc(12 * var(--k)); }
@@ -93,6 +111,7 @@ a.badge .star { animation: beat 4s steps(2) infinite; }
 .text { --big: calc(26 * var(--k)) / calc(28 * var(--k)) "Krateron Big", monospace; }
 @media (max-width: 599px) {
   .text { --k: 1.5px; }
+  .text h1.wide { font: var(--big); }
   .text main { padding-inline: calc(16 * var(--k)); }
   .text dl div { grid-template-columns: minmax(0, 1fr); }
 }

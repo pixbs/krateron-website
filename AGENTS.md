@@ -25,11 +25,12 @@ Branch `<type>/<issue>-<slug>` from `main`. Build only what the issue lists. Loo
 | What | Where |
 |---|---|
 | Pages | `pages`, one template each, shared parts in `pages/parts` |
-| All texts | `words/en.txt`: a name, a colon, a blank, the text, as in the game |
+| All texts | `words`, one file for each language: a name, a colon, a blank, the text, as in the game. English is the source, a missing line stops the build |
+| The languages | `languages.js` |
 | What makes them | `scripts/build.mjs` writes `dist`. `wrangler` runs it by itself |
 | Style, script of the first page, pictures, letters | `public/assets` |
 | Security headers | `public/_headers`. Scripts, styles and pictures come from this site only, inline styles are refused |
-| The game under `/play` | `worker.js` hands it to the Worker `krateron`, which [krateron-strategy](https://github.com/pixbs/krateron-strategy) deploys. Its version is that of the last release |
+| Addresses that only choose a language, and the game under `/play` | `worker.js`. The game is the Worker `krateron`, which [krateron-strategy](https://github.com/pixbs/krateron-strategy) deploys. Its version is that of the last release |
 | The planets | `public/assets/planet.wasm`, cut out of the game by `planet/build.sh` |
 | The letters | made from those of the game by `letters/font.py`. Its head says from what |
 | The postal address | The build variable `ADDRESS` at Cloudflare. On any other computer the pages say `(address)`. It never goes into a file, an issue or a pull request |
@@ -37,6 +38,15 @@ Branch `<type>/<issue>-<slug>` from `main`. Build only what the issue lists. Loo
 | Set by hand for the domain at Cloudflare | Redirect rule from www to krateron.com, with a record for www. "Always Use HTTPS" is on. Web Analytics must stay off: the privacy policy says there are no statistics |
 
 A badge that leads nowhere yet is a `div`. With the release it becomes a link: the comment in `pages/index.html` says how.
+
+## Languages
+
+Those of the game, https://github.com/pixbs/krateron-strategy, `docs/words.md`.
+
+- Every language has its own addresses, English too: `/en/`, `/de/privacy`. One address, one language, always. `/`, `/privacy`, `/imprint` and `/support` only lead on, by the languages of the browser, and keep nothing. For the stores and in the game these are the ones to link.
+- Each page names all its languages and the address that chooses (`hreflang`, `x-default`), and says its own in `lang` and in the header `Content-Language`.
+- A text changes: in all files of `words`, in the same pull request. The policy says the same in every language, no more and no less.
+- A new language: its file in `words`, a line in `languages.js`, then `letters/font.py` if it is written in characters. Somebody who did not write it reads it once.
 
 ## Commands
 

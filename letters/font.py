@@ -26,8 +26,9 @@ CHARACTERS = {'ja': 'ja', 'ko': 'ko', 'zh-Hans': 'zh_hans', 'zh-Hant': 'zh_tw'}
 # These have a drawing of the game too, but among characters without blanks they are as wide as those.
 WIDE = '…—“”‘’·'
 SIDE = 11
-# The game has no §, the legal pages need one.
-SECTION = '....../.nnnn./nn..nn/nn..../.nnnn./nn..nn/nn..nn/nn..nn/.nnnn./....nn/nn..nn/.nnnn./......'.split('/')
+# The game has none of these, the legal pages need them.
+SIGNS = {'§': '....../.nnnn./nn..nn/nn..../.nnnn./nn..nn/nn..nn/nn..nn/.nnnn./....nn/nn..nn/.nnnn./......'.split('/'),
+         **dict.fromkeys('º°', '..../..../.nn./n..n/n..n/.nn./..../..../..../..../..../..../....'.split('/'))}
 
 
 def letters(file):
@@ -186,7 +187,7 @@ def build(family, drawn, closer, scale, out):
     font.font.flavor = 'woff2'
     font.save(ROOT / f'public/assets/{out}.woff2')
     print(f'{out}: {len(drawn)} letters, {(ROOT / f"public/assets/{out}.woff2").stat().st_size} bytes')
-    return f'{out} {"".join(sorted(drawn))}\n'
+    return f'{out} {"".join(sorted(drawn))}{chr(0xA0) * (" " in drawn)}\n'
 
 
 game, folder = map(Path, sys.argv[1:3])
@@ -199,7 +200,7 @@ for language in spoken:
     own = re.search(r'^language: (.+)$', (ROOT / f'words/{language}.txt').read_text('utf8'), re.M)[1]
     names |= fusion(bdf(language), set(own))
 # For the test: what each font can write.
-can = build('Krateron', letters(game / 'letters.txt') | {'§': SECTION} | names, small, 1, 'krateron')
+can = build('Krateron', letters(game / 'letters.txt') | SIGNS | names, small, 1, 'krateron')
 can += build('Krateron Big', letters(game / 'letters-big.txt'), big, 2, 'krateron-big')
 for language in spoken:
     own = dict(sorted(fusion(bdf(language), used(language)).items()))

@@ -11,7 +11,7 @@
     "directory": "./dist",
     "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/play", "/play/*"],
+    "run_worker_first": ["/", "/privacy", "/imprint", "/support", "/play", "/play/*"],
   },
   "services": [{ "binding": "GAME", "service": "krateron" }],
   "previews": { "services": [{ "binding": "GAME", "service": "krateron" }] },

@@ -68,7 +68,7 @@ privacy.saves.offline: 在1.4版及更早的版本中，应用从不自行联网
 privacy.connect: Game Center、~iCloud~和Play 游戏
 privacy.connect.text: 从1.5版起，应用可以使用Apple和Google的这些服务。网页版游戏和从GitHub获取的应用不使用其中任何一项。游戏向这些服务发送的内容不会传到我们这里。
 privacy.connect.center: Game Center
-privacy.connect.center.text: 适用于iPhone和iPad。只有当您在游戏中点按“成就”、“排行榜”或Game Center开关，或者从Apple的Apple Games应用进入“每周星球”之后，游戏才会连接。从那时起，游戏每次启动都会连接。它会向Apple发送您达成的成就、您的得分，以及您在“每周星球”上的每次结果，这些结果也会计入挑战。Apple还会知道您在什么时候玩游戏。
+privacy.connect.center.text: 适用于iPhone和iPad。只有当您在游戏中点按“成就”、“排行榜”或Game Center开关，或者从Apple Games应用进入“每周星球”之后，游戏才会连接。从那时起，游戏每次启动都会连接。它会向Apple发送您达成的成就、您的得分，以及您在“每周星球”上的每次结果，这些结果也会计入挑战。Apple还会知道您在什么时候玩游戏。
 privacy.connect.cloud: iCloud
 privacy.connect.cloud.text: 适用于iPhone和iPad。如果iCloud已开启，游戏会自动在其中存放一份进度副本并保持更新，让您所有设备上的进度一致。一同存放的还有每台设备的一个随机编号，以及在您连接过之后，您的Game Center ID。只有您和Apple持有这些内容。
 privacy.connect.play: Play 游戏
@@ -80,7 +80,7 @@ privacy.connect.seen.text: 在排行榜中，其他玩家可以看到您的名�
 privacy.connect.end: 如何停用
 privacy.connect.end.text: Game Center和Play 游戏：使用游戏设置中的开关。从那时起，游戏不再向其发送任何内容，下次启动时也不会连接。在Android上，关闭应用后，Google的程序库会完全停止运行。iCloud：在您设备的设置中停用。
 privacy.connect.delete: 如何删除
-privacy.connect.delete.text: Play 游戏：您可以删除单个游戏的数据或整个个人资料，方法见[Google的说明]({delete})。Game Center：只要您还拥有Apple Account，Apple就会保留这些数据。您的进度副本：请在已连接的状态下，在游戏的设置中选择从头开始游戏。届时出现的提问会说明这是否适用于您的所有设备。成就和得分会保留。
+privacy.connect.delete.text: Play 游戏：您可以删除单个游戏的数据或整个个人资料，方法见[Google的说明]({delete})。Game Center：只要您还拥有Apple账户，Apple就会保留这些数据。您的进度副本：请在已连接的状态下，在游戏的设置中选择从头开始游戏。届时出现的提问会说明这是否适用于您的所有设备。成就和得分会保留。
 privacy.connect.law: 使用Game Center和Play 游戏需要征得您的同意。您点按即表示同意（TDDDG第25条第1款，GDPR第6条第1款a项）。您可以随时用开关撤回同意。撤回之前发送的内容仍属合法（GDPR第7条第3款）。如果您未满16岁，须经父母一方同意（GDPR第8条）。有些国家规定的年龄更低。
 privacy.connect.law.cloud: iCloud中的副本可防止您的进度丢失，并把进度带到您的其他设备上。这是我们和您的正当利益（GDPR第6条第1款f项）。法律不要求为此征得同意（TDDDG第25条第2款第2项）。
 privacy.connect.who: Apple和Google如何处理这些数据，由它们自行负责。在欧洲经济区，负责的公司是Apple Distribution International Limited（爱尔兰）和Google Ireland Limited（Gordon House, Barrow Street, Dublin 4, 爱尔兰）。它们也可能在其他国家处理这些数据，例如美国：

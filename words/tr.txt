@@ -30,7 +30,7 @@ support.name: Destek
 support.write: Yanlış ya da anlaşılmayan bir şey mi var? {mail} adresine yaz. Hangi cihazda oynadığını da belirt.
 support.issue: İstersen [GitHub]({issues}) üzerinde de bildirebilirsin. Orada yazdıkların herkese açıktır.
 support.progress: İlerlemen
-support.progress.text: Cihazında kayıtlıdır. 1.5 sürümünden itibaren iCloud'unda veya bağlarsan Play Games'te de bulunur. Biz onu göremeyiz, geri de getiremeyiz.
+support.progress.text: Cihazında kayıtlıdır. 1.5 sürümünden itibaren iCloud'unda veya, oyunu bağlarsan, Play Games'te de bulunur. Biz onu göremeyiz, geri de getiremeyiz.
 
 imprint.title: Krateron künyesi
 imprint.description: Krateron oyunundan ve krateron.com sitesinden kimin sorumlu olduğu, adresi ve e-postası. Alman Dijital Hizmetler Yasası § 5 uyarınca bilgiler.
@@ -80,7 +80,7 @@ privacy.connect.seen.text: Skor tablolarında diğer oyuncular adınızı, resmi
 privacy.connect.end: Nasıl sonlandırılır
 privacy.connect.end.text: Game Center ve Play Games: oyunun ayarlarındaki anahtarla. O andan itibaren oyun oraya artık hiçbir şey göndermez ve bir sonraki açılışta bağlanmaz. Android'de Google'ın kitaplığı, uygulamayı kapattığınızda tamamen durur. iCloud: cihazınızın ayarlarından.
 privacy.connect.delete: Nasıl silinir
-privacy.connect.delete.text: Play Games: tek bir oyunun verilerini veya profilinizin tamamını, [Google'ın açıkladığı gibi]({delete}) silersiniz. Game Center: Apple, Apple Account'unuz olduğu sürece verileri saklar. İlerlemenizin kopyası: bağlıyken, oyunun ayarlarından oyunu baştan başlatın. Oradaki soru, bunun tüm cihazlarınız için geçerli olup olmadığını söyler. Başarılar ve puanlar kalır.
+privacy.connect.delete.text: Play Games: tek bir oyunun verilerini veya profilinizin tamamını, [Google'ın açıkladığı gibi]({delete}) silersiniz. Game Center: Apple, Apple hesabınız olduğu sürece verileri saklar. İlerlemenizin kopyası: bağlıyken, oyunun ayarlarından oyunu baştan başlatın. Oradaki soru, bunun tüm cihazlarınız için geçerli olup olmadığını söyler. Başarılar ve puanlar kalır.
 privacy.connect.law: Game Center ve Play Games için rızanıza ihtiyacımız var. Dokunarak rıza vermiş olursunuz (TDDDG § 25 fıkra 1, GDPR madde 6(1)(a)). Rızanızı anahtarla istediğiniz zaman geri çekebilirsiniz. Ondan önce gönderilenler hukuka uygun kalır (GDPR madde 7(3)). 16 yaşından küçükseniz bir ebeveynin onay vermesi gerekir (GDPR madde 8). Bazı ülkeler daha düşük bir yaş belirler.
 privacy.connect.law.cloud: iCloud'daki kopya ilerlemenizin kaybolmasını önler ve onu diğer cihazlarınıza taşır. Bu hem bizim hem sizin meşru menfaatinizdir (GDPR madde 6(1)(f)). Yasa bunun için rıza aramaz (TDDDG § 25 fıkra 2 no. 2).
 privacy.connect.who: Apple'ın ve Google'ın verilerle ne yaptığı kendi sorumluluklarındadır. Avrupa Ekonomik Alanı'nda bunlar Apple Distribution International Limited (İrlanda) ve Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, İrlanda) şirketleridir. Verileri ABD gibi başka ülkelerde de işleyebilirler:

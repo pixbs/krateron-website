@@ -45,7 +45,7 @@ imprint.letters: Huruf
 imprint.letters.text: Huruf Jepang, Korea, dan Tionghoa dibuat dari Fusion Pixel Font karya TakWolf, dengan lisensi [SIL Open Font License 1.1]({licence}).
 
 privacy.title: Kebijakan privasi Krateron
-privacy.description: Krateron tidak mengirimi kami data tentang Anda: tanpa akun pada kami, iklan, atau pelacakan. Yang disimpan game, yang diterima Apple dan Google, dan hak Anda.
+privacy.description: Krateron tidak mengirimi kami data tentang Anda: tanpa iklan, pelacakan, atau akun pada kami. Yang disimpan game, yang diterima Apple dan Google, dan hak Anda.
 privacy.name: Kebijakan privasi
 privacy.date: Per 31 Desember 2026. Untuk game Krateron di iPhone, iPad, Android, dan web, serta untuk situs web ini, krateron.com.
 privacy.short: Game ini tidak mengirimi kami data tentang Anda. Tanpa akun pada kami, tanpa iklan, tanpa pembelian, tanpa statistik dari kami, tanpa pelacakan. Mulai versi 1.5, game ini dapat terhubung ke Game Center atau Play Game, jika Anda menginginkannya.
@@ -80,8 +80,8 @@ privacy.connect.seen.text: Di papan peringkat, pemain lain dapat melihat nama, g
 privacy.connect.end: Cara mengakhiri
 privacy.connect.end.text: Game Center dan Play Game: dengan tombol alih di setelan game. Sejak saat itu, game tidak lagi mengirim apa pun ke sana, dan tidak terhubung saat dibuka berikutnya. Di Android, pustaka Google berhenti sepenuhnya ketika Anda menutup aplikasi. iCloud: di pengaturan perangkat Anda.
 privacy.connect.delete: Cara menghapus
-privacy.connect.delete.text: Play Game: data satu game atau seluruh profil Anda, seperti [dijelaskan Google]({delete}). Game Center: Apple menyimpan data selama Anda memiliki Apple Account. Salinan progres Anda: mulai game dari awal di setelannya saat Anda terhubung. Pertanyaan di sana menyebutkan apakah ini berlaku untuk semua perangkat Anda. Pencapaian dan skor tetap ada.
-privacy.connect.law: Untuk Game Center dan Play Game, kami memerlukan persetujuan Anda. Ketukan Anda memberikannya (§ 25 ayat (1) TDDDG, Pasal 6 ayat (1) huruf a GDPR). Anda dapat menariknya kembali kapan saja dengan tombol alih itu. Apa yang dikirim sebelumnya tetap sah (Pasal 7 ayat (3) GDPR). Jika Anda berusia di bawah 16 tahun, orang tua harus menyetujui (Pasal 8 GDPR). Beberapa negara menetapkan usia yang lebih rendah.
+privacy.connect.delete.text: Play Game: data satu game atau seluruh profil Anda, seperti [dijelaskan Google]({delete}). Game Center: Apple menyimpan data selama Anda memiliki akun Apple. Salinan progres Anda: mulai game dari awal di setelannya saat Anda terhubung. Pertanyaan di sana menyebutkan apakah ini berlaku untuk semua perangkat Anda. Pencapaian dan skor tetap ada.
+privacy.connect.law: Untuk Game Center dan Play Game, kami memerlukan persetujuan Anda. Anda memberikannya dengan mengetuk (§ 25 ayat (1) TDDDG, Pasal 6 ayat (1) huruf a GDPR). Anda dapat menariknya kembali kapan saja dengan tombol alih itu. Apa yang dikirim sebelumnya tetap sah (Pasal 7 ayat (3) GDPR). Jika Anda berusia di bawah 16 tahun, orang tua harus menyetujui (Pasal 8 GDPR). Beberapa negara menetapkan usia yang lebih rendah.
 privacy.connect.law.cloud: Salinan di iCloud menjaga agar progres Anda tidak hilang dan membawanya ke perangkat Anda yang lain. Itu adalah kepentingan sah kami dan Anda (Pasal 6 ayat (1) huruf f GDPR). Undang-undang tidak mensyaratkan persetujuan untuk itu (§ 25 ayat (2) nomor 2 TDDDG).
 privacy.connect.who: Apa yang dilakukan Apple dan Google dengan data itu adalah tanggung jawab mereka sendiri. Di Wilayah Ekonomi Eropa, mereka adalah Apple Distribution International Limited, Irlandia, dan Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlandia. Mereka juga dapat memproses data itu di negara lain, seperti Amerika Serikat:
 privacy.connect.apple: [Game Center & Privasi]({center}), [Kebijakan Privasi Apple]({policy})

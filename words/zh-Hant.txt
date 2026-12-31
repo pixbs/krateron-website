@@ -30,7 +30,7 @@ support.name: 技術支援
 support.write: 遇到問題，或是哪裡不清楚嗎？請寫信到{mail}，並告訴我們你用什麼裝置玩。
 support.issue: 你也可以在[GitHub]({issues})上回報問題，內容是公開的。
 support.progress: 你的進度
-support.progress.text: 進度會存在你的裝置上。從1.5版開始，也會存到你的iCloud；如果你連接了Play Games，則會存到Play Games。我們看不到，也無法復原。
+support.progress.text: 進度會存在你的裝置上。從1.5版開始，也可能存到你的iCloud；如果你連接了Play Games，則會存到Play Games。我們看不到，也無法復原。
 
 imprint.title: Krateron營運者資訊
 imprint.description: 遊戲Krateron與網站krateron.com由誰負責，附地址和電子郵件。依德國《數位服務法》（DDG）第5條提供的資訊。
@@ -72,7 +72,7 @@ privacy.connect.center.text: 適用於iPhone和iPad。您在遊戲中點一下�
 privacy.connect.cloud: iCloud
 privacy.connect.cloud.text: 適用於iPhone和iPad。如果iCloud已開啟，遊戲會自動在那裡存放一份進度副本，並保持最新，讓您的所有裝置都有相同的進度。一併存放的還有每台裝置各自的隨機號碼，以及在您連線過之後，您的Game Center ID。只有您和Apple持有這些資料。
 privacy.connect.play: Play Games
-privacy.connect.play.text: 適用於Android，而且僅限從Google Play取得的應用程式。您在遊戲中點一下「成就」、「排行榜」或Play Games的開關之後，遊戲才會連線。從那時起，遊戲每次啟動都會連線。遊戲會把您達成的成就、您的分數、您在「每週星球」的每一次結果，以及一份進度副本傳送給Google；副本附有一行文字說明您玩到哪裡，還有您的遊戲時間和一張螢幕畫面。應用程式裡的Google程式庫也會自行傳送它的使用情形，以及它發生了哪些錯誤。Google會用這些資料改進自家產品。
+privacy.connect.play.text: 適用於Android，而且僅限從Google Play取得的應用程式。您在遊戲中點一下「成就」、「排行榜」或Play Games的開關之後，遊戲才會連線。從那時起，遊戲每次啟動都會連線。遊戲會把您達成的成就、您的分數、您在「每週星球」的每一次結果，以及一份進度副本傳送給Google；副本附有一行文字說明您玩到哪裡，還有您的遊戲時間和一張螢幕畫面。從那時起，應用程式裡的Google程式庫也會自行傳送它的使用情形，以及它發生了哪些錯誤。Google會用這些資料改進自家產品。
 privacy.connect.device: 在您的裝置上
 privacy.connect.device.text: 遊戲會記住第一位連線玩家的ID，以及還沒能送出的結果。這樣一來，其他人的進度就不會和您的進度混在一起。
 privacy.connect.seen: 誰看得到
@@ -80,7 +80,7 @@ privacy.connect.seen.text: 其他玩家可以在排行榜上看到您的名稱�
 privacy.connect.end: 如何停用
 privacy.connect.end.text: Game Center和Play Games：用遊戲設定裡的開關停用。從那時起，遊戲不會再傳送任何資料到那裡，下次啟動時也不會連線。在Android上，您關閉應用程式後，Google的程式庫就會完全停止。iCloud：在您裝置的設定中停用。
 privacy.connect.delete: 如何刪除
-privacy.connect.delete.text: Play Games：您可以刪除單一遊戲的資料或整份個人資料，做法請見[Google的說明]({delete})。Game Center：只要您仍擁有Apple帳號，Apple就會保留這些資料。您的進度副本：請在連線狀態下，到遊戲的設定裡從頭開始遊戲。那裡出現的問題會說明這是否適用於您的所有裝置。成就和分數會保留。
+privacy.connect.delete.text: Play Games：您可以刪除單一遊戲的資料或整份個人資料，做法請見[Google的說明]({delete})。Game Center：只要您仍擁有Apple帳號，Apple就會保留這些資料。即使您刪除應用程式，iCloud或Play Games裡的進度副本仍會保留。要清空它，請在iCloud已開啟或Play Games已連線的狀態下，到遊戲的設定裡從頭開始遊戲。那裡出現的問題會說明這是否適用於您的所有裝置。成就和分數會保留。
 privacy.connect.law: 使用Game Center和Play Games需要您的同意。您點一下，就是表示同意（TDDDG第25條第1項、GDPR第6條第1項第a款）。您可以隨時用開關撤回同意。在撤回之前傳送的資料仍屬合法（GDPR第7條第3項）。如果您未滿16歲，必須由父母其中一方同意（GDPR第8條）。有些國家訂定的年齡較低。
 privacy.connect.law.cloud: iCloud裡的副本能避免您的進度遺失，並將進度帶到您的其他裝置。這是我們和您的正當利益（GDPR第6條第1項第f款）。法律不要求為此取得同意（TDDDG第25條第2項第2款）。
 privacy.connect.who: Apple和Google如何處理這些資料，由它們自行負責。在歐洲經濟區，負責的公司是Apple Distribution International Limited（愛爾蘭）和Google Ireland Limited（Gordon House, Barrow Street, Dublin 4, 愛爾蘭）。它們也可能在其他國家處理這些資料，例如美國：

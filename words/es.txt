@@ -30,7 +30,7 @@ support.name: Soporte
 support.write: ¿Algo falla o no queda claro? Escribe a {mail}. Dinos en qué dispositivo juegas.
 support.issue: También puedes abrir una incidencia en [GitHub]({issues}). Es pública.
 support.progress: Tu progreso
-support.progress.text: Se guarda en tu dispositivo. A partir de la versión 1.5 también está en tu iCloud o, si lo conectas, en Play Juegos. No podemos verlo ni recuperarlo.
+support.progress.text: Se guarda en tu dispositivo. A partir de la versión 1.5 también puede estar en tu iCloud o, si lo conectas, en Play Juegos. No podemos verlo ni recuperarlo.
 
 imprint.title: Aviso legal de Krateron
 imprint.description: Quién es responsable del juego Krateron y de krateron.com, con dirección y correo. Información según el § 5 de la ley alemana de servicios digitales.
@@ -72,7 +72,7 @@ privacy.connect.center.text: En iPhone y iPad. Solo después de que usted toque 
 privacy.connect.cloud: iCloud
 privacy.connect.cloud.text: En iPhone y iPad. Si iCloud está activado, el juego guarda allí por sí mismo una copia de su progreso y la mantiene al día, para que todos sus dispositivos tengan el mismo. La acompañan un número aleatorio para cada dispositivo y, una vez que usted se haya conectado, su identificador en Game Center. Solo la tienen usted y Apple.
 privacy.connect.play: Play Juegos
-privacy.connect.play.text: En Android, solo en la app obtenida en Google Play. Solo después de que usted toque en el juego Logros, Clasificaciones o el interruptor de Play Juegos. A partir de ese momento, el juego se conecta en cada inicio. Envía a Google lo que usted ha logrado, sus puntos, cada resultado en el Planeta semanal y una copia de su progreso, con una línea que dice hasta dónde ha llegado, el tiempo que ha jugado y una imagen de la pantalla. La biblioteca de Google incluida en la app también envía por sí misma datos sobre cómo se usa y qué errores tiene. Google lo utiliza para mejorar sus productos.
+privacy.connect.play.text: En Android, solo en la app obtenida en Google Play. Solo después de que usted toque en el juego Logros, Clasificaciones o el interruptor de Play Juegos. A partir de ese momento, el juego se conecta en cada inicio. Envía a Google lo que usted ha logrado, sus puntos, cada resultado en el Planeta semanal y una copia de su progreso, con una línea que dice hasta dónde ha llegado, el tiempo que ha jugado y una imagen de la pantalla. Desde entonces, la biblioteca de Google incluida en la app también envía por sí misma datos sobre cómo se usa y qué errores tiene. Google lo utiliza para mejorar sus productos.
 privacy.connect.device: En su dispositivo
 privacy.connect.device.text: El juego recuerda el identificador de la primera persona que se conectó y los resultados que aún no se han podido enviar. Así, el progreso de otra persona no se mezcla con el suyo.
 privacy.connect.seen: Quién lo ve
@@ -80,7 +80,7 @@ privacy.connect.seen.text: En las clasificaciones, otros jugadores pueden ver su
 privacy.connect.end: Cómo ponerle fin
 privacy.connect.end.text: Game Center y Play Juegos: con el interruptor de los Ajustes del juego. A partir de ese momento, el juego ya no envía nada allí y no se conecta en el siguiente inicio. En Android, la biblioteca de Google se detiene por completo cuando usted cierra la app. iCloud: en los ajustes de su dispositivo.
 privacy.connect.delete: Cómo borrarlo
-privacy.connect.delete.text: Play Juegos: los datos de un solo juego o todo su perfil, como [explica Google]({delete}). Game Center: Apple conserva los datos mientras usted tenga su cuenta de Apple. La copia de su progreso: empiece de cero en los Ajustes del juego mientras la conexión está activa. La pregunta que aparece allí dice si esto vale para todos sus dispositivos. Los logros y los puntos se conservan.
+privacy.connect.delete.text: Play Juegos: los datos de un solo juego o todo su perfil, como [explica Google]({delete}). Game Center: Apple conserva los datos mientras usted tenga su cuenta de Apple. La copia de su progreso en iCloud o en Play Juegos se conserva aunque borre la app. Para vaciarla, empiece de cero en los Ajustes del juego mientras iCloud está activado o Play Juegos está conectado. La pregunta que aparece allí dice si esto vale para todos sus dispositivos. Los logros y los puntos se conservan.
 privacy.connect.law: Para Game Center y Play Juegos necesitamos su consentimiento. Usted lo da al tocar (§ 25, apdo. 1, de la TDDDG, art. 6.1.a del RGPD). Puede retirarlo en cualquier momento con el interruptor. Lo que se envió antes sigue siendo lícito (art. 7.3 del RGPD). Si tiene menos de 16 años, el padre o la madre debe autorizarlo (art. 8 del RGPD). Algunos países fijan una edad inferior.
 privacy.connect.law.cloud: La copia en iCloud evita que su progreso se pierda y lo lleva a sus otros dispositivos. Ese es nuestro interés legítimo y el suyo (art. 6.1.f del RGPD). La ley no exige consentimiento para ello (§ 25, apdo. 2, n.º 2, de la TDDDG).
 privacy.connect.who: Lo que Apple y Google hacen con los datos es responsabilidad de ellos. En el Espacio Económico Europeo se trata de Apple Distribution International Limited, Irlanda, y Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanda. También pueden tratarlos en otros países, como EE. UU.:

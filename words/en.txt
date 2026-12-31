@@ -40,7 +40,7 @@ support.name: Support
 support.write: Something is wrong or unclear? Write to {mail}. Say which device you play on.
 support.issue: You can also open an issue on [GitHub]({issues}). It is public.
 support.progress: Your progress
-support.progress.text: It is saved on your device. From version 1.5 on it is also in your iCloud or, if you connect it, in Play Games. We cannot see it or bring it back.
+support.progress.text: It is saved on your device. From version 1.5 on it can also be in your iCloud or, if you connect it, in Play Games. We cannot see it or bring it back.
 
 imprint.title: Imprint of Krateron
 imprint.description: Who is responsible for the game Krateron and for krateron.com, with address and mail. Information under § 5 of the German Digital Services Act.
@@ -80,11 +80,11 @@ privacy.saves.offline: Up to version 1.4 the apps never go online by themselves.
 privacy.connect: Game Center, iCloud and Play Games
 privacy.connect.text: From version 1.5 on the apps can use these services of Apple and Google. The web game and the app from GitHub use none of them. What the game sends there does not come to us.
 privacy.connect.center: Game Center
-privacy.connect.center.text: On iPhone and iPad. Only after you tap Achievements, Leaderboards or the switch for Game Center in the game, or come from Apple’s Games app to the weekly planet. From then on the game connects at each start. It sends Apple what you have achieved, your scores and each result on the weekly planet, which counts for challenges too. Apple also learns when you play.
+privacy.connect.center.text: On iPhone and iPad. Only after you tap Achievements, Leaderboards or the switch for Game Center in the game, or come from the Apple Games app to the weekly planet. From then on the game connects at each start. It sends Apple what you have achieved, your scores and each result on the weekly planet, which counts for challenges too. Apple also learns when you play.
 privacy.connect.cloud: iCloud
 privacy.connect.cloud.text: On iPhone and iPad. If iCloud is on, the game puts a copy of your progress there by itself and keeps it up to date, so that all your devices have the same. With it go a random number for each device and, once you have connected, your ID in Game Center. Only you and Apple have it.
 privacy.connect.play: Play Games
-privacy.connect.play.text: On Android, only in the app from Google Play. Only after you tap Achievements, Leaderboards or the switch for Play Games in the game. From then on the game connects at each start. It sends Google what you have achieved, your scores, each result on the weekly planet and a copy of your progress, with a line on how far you are, the time you have played and a picture of the screen. Google’s library in the app also sends by itself how it is used and which errors it has. Google uses that to improve its products.
+privacy.connect.play.text: On Android, only in the app from Google Play. Only after you tap Achievements, Leaderboards or the switch for Play Games in the game. From then on the game connects at each start. It sends Google what you have achieved, your scores, each result on the weekly planet and a copy of your progress, with a line on how far you are, the time you have played and a picture of the screen. From then on Google’s library in the app also sends by itself how it is used and which errors it has. Google uses that to improve its products.
 privacy.connect.device: On your device
 privacy.connect.device.text: The game remembers the ID of the player who connected first and the results that could not be sent yet. So nobody else’s progress is mixed with yours.
 privacy.connect.seen: Who sees it
@@ -92,7 +92,7 @@ privacy.connect.seen.text: In the leaderboards other players can see your name, 
 privacy.connect.end: How to end it
 privacy.connect.end.text: Game Center and Play Games: with the switch in the settings of the game. From then on it sends nothing more there, and does not connect at the next start. On Android Google’s library stops completely when you close the app. iCloud: in the settings of your device.
 privacy.connect.delete: How to delete
-privacy.connect.delete.text: Play Games: the data of one game or your whole profile, as [Google explains]({delete}). Game Center: Apple keeps the data for as long as you have your Apple Account. The copy of your progress: start the game anew in its settings while you are connected. The question there says whether this holds for all your devices. Achievements and scores stay.
+privacy.connect.delete.text: Play Games: the data of one game or your whole profile, as [Google explains]({delete}). Game Center: Apple keeps the data for as long as you have your Apple Account. The copy of your progress in iCloud or Play Games stays when you delete the app. To empty it, start the game anew in its settings while iCloud is on or Play Games is connected. The question there says whether this holds for all your devices. Achievements and scores stay.
 privacy.connect.law: For Game Center and Play Games we need your consent. Your tap gives it (§ 25 (1) TDDDG, Art. 6 (1) (a) GDPR). You can withdraw it at any time with the switch. What was sent before that stays lawful (Art. 7 (3) GDPR). If you are under 16, a parent has to agree (Art. 8 GDPR). Some countries set a lower age.
 privacy.connect.law.cloud: The copy in iCloud keeps your progress from being lost and brings it to your other devices. That is our legitimate interest and yours (Art. 6 (1) (f) GDPR). The law asks for no consent to it (§ 25 (2) no. 2 TDDDG).
 privacy.connect.who: What Apple and Google do with the data is their own responsibility. In the European Economic Area these are Apple Distribution International Limited, Ireland, and Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland. They may also process it in other countries, such as the USA:

@@ -30,7 +30,7 @@ support.name: Destek
 support.write: Yanlış ya da anlaşılmayan bir şey mi var? {mail} adresine yaz. Hangi cihazda oynadığını da belirt.
 support.issue: İstersen [GitHub]({issues}) üzerinde de bildirebilirsin. Orada yazdıkların herkese açıktır.
 support.progress: İlerlemen
-support.progress.text: Cihazında kayıtlıdır. 1.5 sürümünden itibaren iCloud'unda veya, oyunu bağlarsan, Play Games'te de bulunur. Biz onu göremeyiz, geri de getiremeyiz.
+support.progress.text: Cihazında kayıtlıdır. 1.5 sürümünden itibaren iCloud'unda veya, oyunu bağlarsan, Play Games'te de bulunabilir. Biz onu göremeyiz, geri de getiremeyiz.
 
 imprint.title: Krateron künyesi
 imprint.description: Krateron oyunundan ve krateron.com sitesinden kimin sorumlu olduğu, adresi ve e-postası. Alman Dijital Hizmetler Yasası § 5 uyarınca bilgiler.
@@ -68,11 +68,11 @@ privacy.saves.offline: 1.4 sürümüne kadar (1.4 dahil) uygulamalar hiçbir zam
 privacy.connect: Game Center, iCloud ve Play Games
 privacy.connect.text: 1.5 sürümünden itibaren uygulamalar Apple'ın ve Google'ın bu hizmetlerini kullanabilir. Web oyunu ve GitHub'dan alınan uygulama bunların hiçbirini kullanmaz. Oyunun oraya gönderdikleri bize ulaşmaz.
 privacy.connect.center: Game Center
-privacy.connect.center.text: iPhone ve iPad'de. Yalnızca oyunda Başarılar'a, Skor tabloları'na veya Game Center anahtarına dokunduktan ya da Apple'ın Games uygulamasından haftalık gezegene geldikten sonra. O andan itibaren oyun her açılışta bağlanır. Apple'a neleri başardığınızı, puanlarınızı ve haftalık gezegendeki her sonucu gönderir. Bu sonuçlar meydan okumalar için de sayılır. Apple ayrıca ne zaman oynadığınızı öğrenir.
+privacy.connect.center.text: iPhone ve iPad'de. Yalnızca oyunda Başarılar'a, Skor tabloları'na veya Game Center anahtarına dokunduktan ya da Apple Games uygulamasından haftalık gezegene geldikten sonra. O andan itibaren oyun her açılışta bağlanır. Apple'a neleri başardığınızı, puanlarınızı ve haftalık gezegendeki her sonucu gönderir. Bu sonuçlar meydan okumalar için de sayılır. Apple ayrıca ne zaman oynadığınızı öğrenir.
 privacy.connect.cloud: iCloud
 privacy.connect.cloud.text: iPhone ve iPad'de. iCloud açıksa oyun, ilerlemenizin bir kopyasını kendiliğinden oraya koyar ve güncel tutar. Böylece tüm cihazlarınızda aynı ilerleme bulunur. Kopyayla birlikte her cihaz için rastgele bir numara ve, bir kez bağlandıysanız, Game Center kimliğiniz de gider. Bunlar yalnızca sizde ve Apple'dadır.
 privacy.connect.play: Play Games
-privacy.connect.play.text: Android'de, yalnızca Google Play'den alınan uygulamada. Yalnızca oyunda Başarılar'a, Skor tabloları'na veya Play Games anahtarına dokunduktan sonra. O andan itibaren oyun her açılışta bağlanır. Google'a neleri başardığınızı, puanlarınızı, haftalık gezegendeki her sonucu ve ilerlemenizin bir kopyasını gönderir. Kopyanın yanında ne kadar ilerlediğinizi belirten bir satır, oynadığınız süre ve ekranın bir görüntüsü bulunur. Google'ın uygulamadaki kitaplığı da nasıl kullanıldığını ve hangi hataları verdiğini kendiliğinden gönderir. Google bunu ürünlerini iyileştirmek için kullanır.
+privacy.connect.play.text: Android'de, yalnızca Google Play'den alınan uygulamada. Yalnızca oyunda Başarılar'a, Skor tabloları'na veya Play Games anahtarına dokunduktan sonra. O andan itibaren oyun her açılışta bağlanır. Google'a neleri başardığınızı, puanlarınızı, haftalık gezegendeki her sonucu ve ilerlemenizin bir kopyasını gönderir. Kopyanın yanında ne kadar ilerlediğinizi belirten bir satır, oynadığınız süre ve ekranın bir görüntüsü bulunur. O andan itibaren Google'ın uygulamadaki kitaplığı da nasıl kullanıldığını ve hangi hataları verdiğini kendiliğinden gönderir. Google bunu ürünlerini iyileştirmek için kullanır.
 privacy.connect.device: Cihazınızda
 privacy.connect.device.text: Oyun, ilk bağlanan oyuncunun kimliğini ve henüz gönderilemeyen sonuçları hatırlar. Böylece başka kimsenin ilerlemesi sizinkiyle karışmaz.
 privacy.connect.seen: Kimler görür
@@ -80,7 +80,7 @@ privacy.connect.seen.text: Skor tablolarında diğer oyuncular adınızı, resmi
 privacy.connect.end: Nasıl sonlandırılır
 privacy.connect.end.text: Game Center ve Play Games: oyunun ayarlarındaki anahtarla. O andan itibaren oyun oraya artık hiçbir şey göndermez ve bir sonraki açılışta bağlanmaz. Android'de Google'ın kitaplığı, uygulamayı kapattığınızda tamamen durur. iCloud: cihazınızın ayarlarından.
 privacy.connect.delete: Nasıl silinir
-privacy.connect.delete.text: Play Games: tek bir oyunun verilerini veya profilinizin tamamını, [Google'ın açıkladığı gibi]({delete}) silersiniz. Game Center: Apple, Apple hesabınız olduğu sürece verileri saklar. İlerlemenizin kopyası: bağlıyken, oyunun ayarlarından oyunu baştan başlatın. Oradaki soru, bunun tüm cihazlarınız için geçerli olup olmadığını söyler. Başarılar ve puanlar kalır.
+privacy.connect.delete.text: Play Games: tek bir oyunun verilerini veya profilinizin tamamını, [Google'ın açıkladığı gibi]({delete}) silersiniz. Game Center: Apple, Apple hesabınız olduğu sürece verileri saklar. İlerlemenizin iCloud'daki veya Play Games'teki kopyası, uygulamayı silseniz de kalır. Kopyayı boşaltmak için, iCloud açıkken veya Play Games bağlıyken, oyunun ayarlarından oyunu baştan başlatın. Oradaki soru, bunun tüm cihazlarınız için geçerli olup olmadığını söyler. Başarılar ve puanlar kalır.
 privacy.connect.law: Game Center ve Play Games için rızanıza ihtiyacımız var. Dokunarak rıza vermiş olursunuz (TDDDG § 25 fıkra 1, GDPR madde 6(1)(a)). Rızanızı anahtarla istediğiniz zaman geri çekebilirsiniz. Ondan önce gönderilenler hukuka uygun kalır (GDPR madde 7(3)). 16 yaşından küçükseniz bir ebeveynin onay vermesi gerekir (GDPR madde 8). Bazı ülkeler daha düşük bir yaş belirler.
 privacy.connect.law.cloud: iCloud'daki kopya ilerlemenizin kaybolmasını önler ve onu diğer cihazlarınıza taşır. Bu hem bizim hem sizin meşru menfaatinizdir (GDPR madde 6(1)(f)). Yasa bunun için rıza aramaz (TDDDG § 25 fıkra 2 no. 2).
 privacy.connect.who: Apple'ın ve Google'ın verilerle ne yaptığı kendi sorumluluklarındadır. Avrupa Ekonomik Alanı'nda bunlar Apple Distribution International Limited (İrlanda) ve Google Ireland Limited (Gordon House, Barrow Street, Dublin 4, İrlanda) şirketleridir. Verileri ABD gibi başka ülkelerde de işleyebilirler:

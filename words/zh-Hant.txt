@@ -30,7 +30,7 @@ support.name: 技術支援
 support.write: 遇到問題，或是哪裡不清楚嗎？請寫信到{mail}，並告訴我們你用什麼裝置玩。
 support.issue: 你也可以在[GitHub]({issues})上回報問題，內容是公開的。
 support.progress: 你的進度
-support.progress.text: 進度只存在你的裝置上。我們看不到，也無法復原。
+support.progress.text: 進度會存在你的裝置上。從1.5版開始，也可能存到你的iCloud；如果你連接了Play Games，則會存到Play Games。我們看不到，也無法復原。
 
 imprint.title: Krateron營運者資訊
 imprint.description: 遊戲Krateron與網站krateron.com由誰負責，附地址和電子郵件。依德國《數位服務法》（DDG）第5條提供的資訊。
@@ -45,15 +45,15 @@ imprint.letters: 字型
 imprint.letters.text: 日文、韓文和中文字以TakWolf的Fusion Pixel Font製作而成，該字型採用[SIL Open Font License 1.1]({licence})授權。
 
 privacy.title: Krateron隱私權政策
-privacy.description: Krateron不蒐集您的資料：沒有帳號，沒有廣告，沒有統計，沒有追蹤。本頁說明遊戲會儲存什麼、由誰傳送，以及您的權利。
+privacy.description: Krateron不會把您的資料傳給我們：不必向我們註冊帳號，沒有廣告，沒有追蹤。本頁說明遊戲會儲存什麼、Apple和Google會取得什麼，以及您的權利。
 privacy.name: 隱私權政策
-privacy.date: 版本日期：2026年12月30日。適用於iPhone、iPad、Android和網頁上的遊戲Krateron，以及本網站krateron.com。
-privacy.short: 本遊戲不蒐集您的資料。沒有帳號，沒有廣告，沒有內購，沒有統計，沒有追蹤。
+privacy.date: 版本日期：2026年12月31日。適用於iPhone、iPad、Android和網頁上的遊戲Krateron，以及本網站krateron.com。
+privacy.short: 本遊戲不會把您的資料傳給我們。不必向我們註冊帳號，沒有廣告，沒有內購，我們不做統計，沒有追蹤。從1.5版開始（包括其測試版），只要您願意，遊戲就可以連線到Game Center或Play Games。
 
 privacy.who: 由誰負責
 
 privacy.saves: 遊戲會儲存什麼
-privacy.saves.text: 您的遊戲進度和設定。這些資料留在您的裝置上。我們不會收到，也無法看到。
+privacy.saves.text: 您的遊戲進度和設定。這些資料存在您的裝置上。從1.5版開始，您的iCloud或Play Games裡也可能有一份進度副本，請見下文。我們完全不會收到這些資料，也無法看到。
 privacy.saves.apple: iPhone和iPad
 privacy.saves.apple.text: 存放在應用程式的儲存空間。如果您備份裝置，備份裡也會有這些資料。只有您和Apple持有備份。
 privacy.saves.android: Android
@@ -63,13 +63,36 @@ privacy.saves.web.text: 存放在瀏覽器的儲存空間，並附有一份遊�
 privacy.saves.delete: 如何刪除
 privacy.saves.delete.text: 刪除應用程式，或在瀏覽器中清除krateron.com的資料。備份可以在您的Apple或Google帳號設定中刪除。
 privacy.saves.law: 不儲存這些資料，遊戲就會忘記您的進度，因此法律不要求取得同意（德國TDDDG第25條第2項第2款）。
-privacy.saves.offline: 應用程式絕不會自行連上網路。Android應用程式唯一的權限是讓手機震動。iPhone應用程式不要求任何權限。
+privacy.saves.offline: 到1.4版為止，應用程式絕不會自行連上網路。從1.5版開始，應用程式只會為了Game Center、iCloud和Play Games自行連上網路。Android應用程式唯一的權限是讓手機震動。iPhone應用程式不要求任何權限。
+
+privacy.connect: Game Center、~iCloud~和Play Games
+privacy.connect.text: 從1.5版開始（包括其測試版），應用程式可以使用Apple和Google的這些服務。網頁版遊戲和從GitHub取得的應用程式完全不使用這些服務。遊戲傳送到那裡的資料，不會傳到我們這裡。
+privacy.connect.center: Game Center
+privacy.connect.center.text: 適用於iPhone和iPad。您在遊戲中點一下「成就」、「排行榜」或「連結」之後，遊戲才會連線。在此之前，遊戲會簡短告訴您哪些資料會傳送給Apple。從Apple Games應用程式進入時，遊戲也會先詢問您。從您點下時起，遊戲每次啟動都會連線。遊戲會把您達成的成就、您的分數，以及您在「每週星球」的每一次結果傳送給Apple，這些結果也會計入挑戰。Apple也會得知您何時玩遊戲。
+privacy.connect.cloud: iCloud
+privacy.connect.cloud.text: 適用於iPhone和iPad。如果iCloud已開啟，這會自動開始，遊戲不會詢問您：它會在那裡存放一份進度副本，並保持最新，讓您的所有裝置都有相同的進度。您可以將它關閉，請見下文。一併存放的還有每台裝置各自的隨機號碼，以及在您連線過之後，您的Game Center ID。只有您和Apple持有這些資料。
+privacy.connect.play: Play Games
+privacy.connect.play.text: 適用於Android，而且僅限從Google Play取得的應用程式。您在遊戲中點一下「成就」、「排行榜」或「連結」之後，遊戲才會連線。在此之前，遊戲會簡短告訴您哪些資料會傳送給Google。從您點下時起，遊戲每次啟動都會連線。遊戲會把您達成的成就、您的分數、您在「每週星球」的每一次結果，以及一份進度副本傳送給Google；副本附有一行文字說明您玩到哪裡，還有您的遊戲時間和一張螢幕畫面。從那時起，應用程式裡的Google程式庫也會自行傳送它的使用情形，以及它發生了哪些錯誤。Google會用這些資料改進自家產品。
+privacy.connect.device: 在您的裝置上
+privacy.connect.device.text: 遊戲會記住第一位連線玩家的ID，以及還沒能送出的結果。這樣一來，其他人的進度就不會和您的進度混在一起。
+privacy.connect.seen: 誰看得到
+privacy.connect.seen.text: 其他玩家可以在排行榜上看到您的名稱、圖片和分數。他們還能看到哪些資料，由您在Game Center的設定和您的Play Games個人資料設定中決定。我們在排行榜上看到的，和其他玩家看到的一樣，而且我們不保留副本。
+privacy.connect.end: 如何停用
+privacy.connect.end.text: Game Center和Play Games：用遊戲設定裡的開關停用。從那時起，遊戲不會再傳送任何資料到那裡，下次啟動時也不會連線。在Android上，您關閉應用程式後，Google的程式庫就會完全停止。iCloud：打開裝置的設定，點一下您的姓名，再點一下iCloud，然後關閉Krateron旁的開關。您可以繼續用裝置上的進度玩遊戲。
+privacy.connect.delete: 如何刪除
+privacy.connect.delete.text: Play Games：您可以刪除單一遊戲的資料或整份個人資料，做法請見[Google的說明]({delete})。Game Center：只要您仍擁有Apple帳號，Apple就會保留這些資料。即使您刪除應用程式，iCloud或Play Games裡的進度副本仍會保留。要清空它，請在iCloud已開啟或Play Games已連線的狀態下，到遊戲的設定裡從頭開始遊戲。那裡出現的問題會說明這是否適用於您的所有裝置。成就和分數會保留。
+privacy.connect.law: 使用Game Center和Play Games需要您的同意。您點一下，就是表示同意（TDDDG第25條第1項、GDPR第6條第1項第a款）。您可以隨時用開關撤回同意。在撤回之前傳送的資料仍屬合法（GDPR第7條第3項）。如果您未滿16歲，必須由父母其中一方同意（GDPR第8條）。有些國家訂定的年齡較低。
+privacy.connect.law.cloud: iCloud裡的副本能避免您的進度遺失，並將進度帶到您的其他裝置。這是我們和您的正當利益（GDPR第6條第1項第f款）。因此我們不徵求您的同意，依據的是TDDDG第25條第2項第2款。
+privacy.connect.who: Apple和Google如何處理這些資料，由它們自行負責。在歐洲經濟區，負責的公司是Apple Distribution International Limited（愛爾蘭）和Google Ireland Limited（Gordon House, Barrow Street, Dublin 4, 愛爾蘭）。它們也可能在其他國家處理這些資料，例如美國：
+privacy.connect.apple: [Game Center與隱私權]({center})、[Apple隱私權政策]({policy})
+privacy.connect.google: [Google隱私權政策]({google})
 
 privacy.stores: App Store~和Google Play
 privacy.stores.text: 您從Apple或Google取得應用程式。它們在那裡得知的關於您的資訊，由它們自行負責：
 privacy.stores.apple: [App Store與隱私權]({apple})
 privacy.stores.google: [Google隱私權政策]({google})
 privacy.stores.show: 它們會讓我們看到有多少人下載遊戲。如果您允許裝置與開發者分享這類資料，它們也會讓我們看到當機報告，以及遊戲的使用頻率。它們不會告訴我們您是誰。我們只將這些資料用於修正和改進遊戲，這是我們的正當利益（GDPR第6條第1項第f款）。我們不保留副本。這些資料留在Apple和Google，直到它們不再保存為止。
+privacy.stores.test: 如果您在發布之前試用某個版本，Apple和Google會讓我們看到更多資料。透過TestFlight，我們會看到您的裝置、您玩遊戲的頻率、當機情形，以及您在那裡寫給我們的內容。如果我們用電子郵件邀請您，我們還會看到您的姓名和電子郵件地址。如果您透過公開連結加入，只有您在那裡寫給我們時填寫了電子郵件地址，我們才會看到它。在Google Play的測試中，您的Google電子郵件地址可能在我們的測試人員名單上。我們只將這些資料用於測試，這是我們的正當利益（GDPR第6條第1項第f款）。寫信給我們，我們就會把您從名單上刪除。
 privacy.stores.review: 您撰寫的評論是公開的，並會顯示您在那裡選用的名稱。
 
 privacy.site: 本網站與~網頁版遊戲
@@ -91,7 +114,7 @@ privacy.write.github: GitHub
 privacy.write.github.text: 您在那裡回報的問題是公開的。GitHub, Inc.對其網站負責：[GitHub隱私權聲明]({github})。
 
 privacy.rights: 您的權利
-privacy.rights.text: 請寫信到{mail}。您可以要求查閱我們持有的關於您的資料（GDPR第15條），要求更正（第16條）、刪除（第17條）或限制處理（第18條），並以可攜的格式取得這些資料（第20條）。如果您從未寫信給我們，我們很可能沒有任何能與您連結的資料。
+privacy.rights.text: 請寫信到{mail}。您可以要求查閱我們持有的關於您的資料（GDPR第15條），要求更正（第16條）、刪除（第17條）或限制處理（第18條），並以可攜的格式取得這些資料（第20條）。如果您從未寫信給我們，也從未參加過測試，我們很可能沒有任何能與您連結的資料。
 privacy.rights.free: 您沒有義務提供我們任何資料。這裡不會由機器對您做出任何決定。
 privacy.rights.complain: 您可以向您居住地或我們所在地的資料保護主管機關申訴。我們所在地的主管機關是：Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59-61, 10555 Berlin, 德國，{authority}。
 
@@ -99,7 +122,7 @@ privacy.object: 您的反對權
 privacy.object.text: 如果我們以正當利益為依據，您可以隨時基於自身情況提出反對（GDPR第21條）。之後我們會停止處理，除非我們有更重大且令人信服的理由，或需要這些資料用於法律上的請求。寄電子郵件到{mail}即可。
 
 privacy.children: 兒童
-privacy.children.text: 本遊戲不向任何人蒐集任何資料，因此也不向兒童蒐集。
+privacy.children.text: 本遊戲不會把任何人的任何資料傳給我們，因此也不會傳送兒童的資料。什麼時候需要父母其中一方同意，請見上方的「Game Center、iCloud和Play Games」。
 
 privacy.changes: 變更
 privacy.changes.text: 如果本遊戲或本網站開始以其他方式處理資料，會先更改本頁。上方的日期說明本頁是哪一天的版本。

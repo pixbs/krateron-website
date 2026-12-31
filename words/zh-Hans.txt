@@ -30,7 +30,7 @@ support.name: 技术支持
 support.write: 出了问题，或者有不清楚的地方？请写信到{mail}，并说明你用什么设备玩。
 support.issue: 你也可以在[GitHub]({issues})上提交问题，内容是公开的。
 support.progress: 你的进度
-support.progress.text: 进度只保存在你的设备上。我们看不到，也无法恢复。
+support.progress.text: 进度保存在你的设备上。从1.5版起，进度还可能存入你的iCloud，或者在你连接Play 游戏后存入Play 游戏。我们看不到，也无法恢复。
 
 imprint.title: Krateron运营者信息
 imprint.description: 游戏Krateron和网站krateron.com由谁负责，附地址和邮箱。依据德国《数字服务法》（DDG）第5条提供的信息。
@@ -45,15 +45,15 @@ imprint.letters: 字体
 imprint.letters.text: 日文、韩文和中文字形根据TakWolf的Fusion Pixel Font制作，该字体采用[SIL Open Font License 1.1]({licence})许可。
 
 privacy.title: Krateron隐私政策
-privacy.description: Krateron不收集关于您的数据：没有账号，没有广告，没有统计，没有跟踪。本页说明游戏保存什么、由谁分发，以及您的权利。
+privacy.description: Krateron不向我们发送关于您的数据：无需在我们这里注册账号，没有广告，没有跟踪。本页说明游戏保存什么、Apple和Google会得到什么，以及您的权利。
 privacy.name: 隐私政策
-privacy.date: 版本日期：2026年12月30日。适用于iPhone、iPad、Android和网页上的游戏Krateron，以及本网站krateron.com。
-privacy.short: 本游戏不收集关于您的数据。没有账号，没有广告，没有内购，没有统计，没有跟踪。
+privacy.date: 版本日期：2026年12月31日。适用于iPhone、iPad、Android和网页上的游戏Krateron，以及本网站krateron.com。
+privacy.short: 本游戏不向我们发送关于您的数据。我们不设账号，没有广告，没有内购，我们不做统计，没有跟踪。从1.5版起（包括其测试版），如果您愿意，游戏可以连接Game Center或Play 游戏。
 
 privacy.who: 由谁负责
 
 privacy.saves: 游戏保存什么
-privacy.saves.text: 您的游戏进度和设置。它们留在您的设备上。我们不会收到，也无法看到。
+privacy.saves.text: 您的游戏进度和设置。它们保存在您的设备上。从1.5版起，您的iCloud或Play 游戏中也可能有一份进度副本，详见下文。这些内容我们一概不会收到，也无法看到。
 privacy.saves.apple: iPhone和iPad
 privacy.saves.apple.text: 保存在应用的存储空间中。如果您备份设备，备份中也会包含这些内容。只有您和Apple持有备份。
 privacy.saves.android: Android
@@ -63,13 +63,36 @@ privacy.saves.web.text: 保存在浏览器的存储空间中，同时存有一�
 privacy.saves.delete: 如何删除
 privacy.saves.delete.text: 删除应用，或在浏览器中清除krateron.com的数据。备份可在您的Apple或Google账号的设置中删除。
 privacy.saves.law: 不保存这些内容，游戏就会忘记您的进度，因此法律不要求征得同意（德国TDDDG第25条第2款第2项）。
-privacy.saves.offline: 应用从不自行联网。Android应用唯一的权限是让手机振动。iPhone应用不请求任何权限。
+privacy.saves.offline: 在1.4版及更早的版本中，应用从不自行联网。从1.5版起，应用只会为Game Center、iCloud和Play 游戏自行联网。Android应用唯一的权限是让手机振动。iPhone应用不请求任何权限。
+
+privacy.connect: Game Center、~iCloud~和Play 游戏
+privacy.connect.text: 从1.5版起（包括其测试版），应用可以使用Apple和Google的这些服务。网页版游戏和从GitHub获取的应用不使用其中任何一项。游戏向这些服务发送的内容不会传到我们这里。
+privacy.connect.center: Game Center
+privacy.connect.center.text: 适用于iPhone和iPad。只有当您在游戏中点按“成就”、“排行榜”或“连接”之后，游戏才会连接。在此之前，游戏会简短地告诉您哪些内容会发送给Apple。从Apple Games应用进入时，游戏也会先询问您。从您点按时起，游戏每次启动都会连接。它会向Apple发送您达成的成就、您的得分，以及您在“每周星球”上的每次结果，这些结果也会计入挑战。Apple还会知道您在什么时候玩游戏。
+privacy.connect.cloud: iCloud
+privacy.connect.cloud.text: 适用于iPhone和iPad。如果iCloud已开启，这会自动开始，游戏不会询问您：它会在其中存放一份进度副本并保持更新，让您所有设备上的进度一致。您可以将其关闭，见下文。一同存放的还有每台设备的一个随机编号，以及在您连接过之后，您的Game Center ID。只有您和Apple持有这些内容。
+privacy.connect.play: Play 游戏
+privacy.connect.play.text: 适用于Android，且仅限从Google Play获取的应用。只有当您在游戏中点按“成就”、“排行榜”或“连接”之后，游戏才会连接。在此之前，游戏会简短地告诉您哪些内容会发送给Google。从您点按时起，游戏每次启动都会连接。它会向Google发送您达成的成就、您的得分、您在“每周星球”上的每次结果，以及一份进度副本，并附上一行说明您玩到哪里的文字、您的游戏时长和一张屏幕画面。从那时起，应用中的Google程序库还会自行发送它的使用情况和出现的错误。Google用这些信息改进自己的产品。
+privacy.connect.device: 在您的设备上
+privacy.connect.device.text: 游戏会记住最先连接的玩家的ID，以及尚未能发送的结果。这样，别人的进度就不会与您的进度混在一起。
+privacy.connect.seen: 谁能看到
+privacy.connect.seen.text: 在排行榜中，其他玩家可以看到您的名称、头像和得分。他们还能看到什么，由您在Game Center的设置和您的Play 游戏个人资料的设置中决定。我们在排行榜中看到的内容与其他玩家相同，并且不保留副本。
+privacy.connect.end: 如何停用
+privacy.connect.end.text: Game Center和Play 游戏：使用游戏设置中的开关。从那时起，游戏不再向其发送任何内容，下次启动时也不会连接。在Android上，关闭应用后，Google的程序库会完全停止运行。iCloud：打开设备的设置，点按您的姓名，再点按iCloud，然后关闭Krateron对应的开关。您可以继续使用设备上的进度玩游戏。
+privacy.connect.delete: 如何删除
+privacy.connect.delete.text: Play 游戏：您可以删除单个游戏的数据或整个个人资料，方法见[Google的说明]({delete})。Game Center：只要您还拥有Apple账户，Apple就会保留这些数据。即使您删除应用，iCloud或Play 游戏中的进度副本也会保留。要清空它，请在iCloud已开启或Play 游戏已连接的状态下，在游戏的设置中选择从头开始游戏。届时出现的提问会说明这是否适用于您的所有设备。成就和得分会保留。
+privacy.connect.law: 使用Game Center和Play 游戏需要征得您的同意。您点按即表示同意（TDDDG第25条第1款，GDPR第6条第1款a项）。您可以随时用开关撤回同意。撤回之前发送的内容仍属合法（GDPR第7条第3款）。如果您未满16岁，须经父母一方同意（GDPR第8条）。有些国家规定的年龄更低。
+privacy.connect.law.cloud: iCloud中的副本可防止您的进度丢失，并把进度带到您的其他设备上。这是我们和您的正当利益（GDPR第6条第1款f项）。因此我们不征求您的同意，依据的是TDDDG第25条第2款第2项。
+privacy.connect.who: Apple和Google如何处理这些数据，由它们自行负责。在欧洲经济区，负责的公司是Apple Distribution International Limited（爱尔兰）和Google Ireland Limited（Gordon House, Barrow Street, Dublin 4, 爱尔兰）。它们也可能在其他国家处理这些数据，例如美国：
+privacy.connect.apple: [Game Center与隐私]({center})、[Apple隐私政策]({policy})
+privacy.connect.google: [Google隐私权政策]({google})
 
 privacy.stores: App Store~和Google Play
 privacy.stores.text: 您从Apple或Google获取应用。它们在那里获知的关于您的信息，由它们自行负责：
 privacy.stores.apple: [App Store与隐私]({apple})
 privacy.stores.google: [Google隐私权政策]({google})
 privacy.stores.show: 它们会让我们看到有多少人下载了游戏。如果您允许设备与开发者共享此类数据，它们也会让我们看到崩溃报告，以及游戏的使用频率。它们不会告诉我们您是谁。我们仅将这些信息用于修复和改进游戏，这是我们的正当利益（GDPR第6条第1款f项）。我们不保留副本。这些信息留在Apple和Google那里，直到它们不再保存为止。
+privacy.stores.test: 如果您在发布之前试用某个版本，Apple和Google会让我们看到更多信息。通过TestFlight，我们会看到您的设备、您玩游戏的频率、崩溃情况，以及您在那里写给我们的内容。如果我们通过邮件邀请您，我们还会看到您的姓名和邮箱地址。如果您通过公开链接加入，只有您在那里写给我们时填写了邮箱地址，我们才会看到它。在Google Play的测试中，您的Google邮箱地址可能在我们的测试人员名单上。我们仅将这些信息用于测试，这是我们的正当利益（GDPR第6条第1款f项）。写信给我们，我们就会把您从名单上删除。
 privacy.stores.review: 您撰写的评论是公开的，并显示您在那里选用的名称。
 
 privacy.site: 本网站和~网页版游戏
@@ -91,7 +114,7 @@ privacy.write.github: GitHub
 privacy.write.github.text: 您在那里提交的问题是公开的。GitHub, Inc.对其网站负责：[GitHub隐私声明]({github})。
 
 privacy.rights: 您的权利
-privacy.rights.text: 请写信到{mail}。您可以要求查阅我们持有的关于您的数据（GDPR第15条），要求更正（第16条）、删除（第17条）或限制处理（第18条），并以可携带的形式获取这些数据（第20条）。如果您从未写信给我们，我们很可能没有任何能与您关联的数据。
+privacy.rights.text: 请写信到{mail}。您可以要求查阅我们持有的关于您的数据（GDPR第15条），要求更正（第16条）、删除（第17条）或限制处理（第18条），并以可携带的形式获取这些数据（第20条）。如果您从未写信给我们，也从未参加过测试，我们很可能没有任何能与您关联的数据。
 privacy.rights.free: 您没有义务向我们提供任何数据。这里不会由机器对您作出任何决定。
 privacy.rights.complain: 您可以向您居住地或我们所在地的数据保护机构投诉。我们所在地的机构是：Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59-61, 10555 Berlin, 德国，{authority}。
 
@@ -99,7 +122,7 @@ privacy.object: 您的反对权
 privacy.object.text: 如果我们以正当利益为依据，您可以随时基于自身情况提出反对（GDPR第21条）。之后我们会停止处理，除非我们有更为重大的、令人信服的理由，或者需要这些数据用于法律主张。发邮件到{mail}即可。
 
 privacy.children: 儿童
-privacy.children.text: 本游戏不向任何人收集任何信息，因此也不向儿童收集。
+privacy.children.text: 本游戏不向我们发送关于任何人的任何信息，因此也不发送关于儿童的信息。哪些情况须经父母一方同意，请见上文“Game Center、iCloud和Play 游戏”部分。
 
 privacy.changes: 变更
 privacy.changes.text: 如果本游戏或本网站开始以其他方式处理数据，会先更改本页。上方的日期说明本页是哪一天的版本。

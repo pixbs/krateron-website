@@ -6,7 +6,7 @@ nav.languages: Bahasa
 share.picture: Nama Krateron dalam huruf piksel di atas planet es dengan unit merah dan biru.
 
 home.title: Krateron: strategi bergiliran di planet kecil
-home.description: Setiap permainan adalah satu planet kecil, dan semua lahannya bisa direbut. Strategi bergiliran untuk iPhone, iPad, Android, dan web. Tanpa iklan, tanpa akun.
+home.description: Setiap permainan adalah satu planet kecil, semua lahannya bisa direbut. Strategi bergiliran untuk iPhone, iPad, Android, dan web. Tanpa iklan, tak perlu akun.
 home.about: Setiap permainan adalah satu planet kecil, dan semua lahannya bisa direbut. Strategi bergiliran dengan enam galaksi, 21 planet, dan enam ras.
 home.genre: Strategi bergiliran
 
@@ -30,7 +30,7 @@ support.name: Bantuan
 support.write: Ada yang salah atau kurang jelas? Tulis ke {mail}. Sebutkan juga perangkat yang kamu pakai untuk bermain.
 support.issue: Kamu juga bisa membuat laporan di [GitHub]({issues}). Laporan itu terbuka untuk umum.
 support.progress: Progresmu
-support.progress.text: Progresmu hanya tersimpan di perangkatmu. Kami tidak bisa melihatnya atau mengembalikannya.
+support.progress.text: Progresmu tersimpan di perangkatmu. Mulai versi 1.5, progresmu juga bisa ada di iCloud milikmu atau, jika kamu menghubungkannya, di Play Game. Kami tidak bisa melihatnya atau mengembalikannya.
 
 imprint.title: Impresum Krateron
 imprint.description: Siapa yang bertanggung jawab atas game Krateron dan krateron.com, dengan alamat dan email. Informasi menurut § 5 Undang-Undang Layanan Digital Jerman.
@@ -45,15 +45,15 @@ imprint.letters: Huruf
 imprint.letters.text: Huruf Jepang, Korea, dan Tionghoa dibuat dari Fusion Pixel Font karya TakWolf, dengan lisensi [SIL Open Font License 1.1]({licence}).
 
 privacy.title: Kebijakan privasi Krateron
-privacy.description: Krateron tidak mengumpulkan data tentang Anda: tanpa akun, iklan, statistik, atau pelacakan. Apa yang disimpan game, siapa yang mengirimkannya, dan hak Anda.
+privacy.description: Krateron tidak mengirimi kami data tentang Anda: tanpa iklan, pelacakan, atau akun pada kami. Yang disimpan game, yang diterima Apple dan Google, dan hak Anda.
 privacy.name: Kebijakan privasi
-privacy.date: Per 30 Desember 2026. Untuk game Krateron di iPhone, iPad, Android, dan web, serta untuk situs web ini, krateron.com.
-privacy.short: Game ini tidak mengumpulkan data tentang Anda. Tanpa akun, tanpa iklan, tanpa pembelian, tanpa statistik, tanpa pelacakan.
+privacy.date: Per 31 Desember 2026. Untuk game Krateron di iPhone, iPad, Android, dan web, serta untuk situs web ini, krateron.com.
+privacy.short: Game ini tidak mengirimi kami data tentang Anda. Tanpa akun pada kami, tanpa iklan, tanpa pembelian, tanpa statistik dari kami, tanpa pelacakan. Mulai versi 1.5, termasuk versi uji cobanya, game ini dapat terhubung ke Game Center atau Play Game, jika Anda menginginkannya.
 
 privacy.who: Pengendali data
 
 privacy.saves: Apa yang disimpan game
-privacy.saves.text: Progres dan pengaturan Anda. Semuanya tetap di perangkat Anda. Kami tidak pernah menerimanya dan tidak bisa melihatnya.
+privacy.saves.text: Progres dan pengaturan Anda. Semuanya ada di perangkat Anda. Mulai versi 1.5, salinan progres Anda juga bisa berada di iCloud Anda atau di Play Game, lihat di bawah. Kami tidak pernah menerima semua itu dan tidak bisa melihatnya.
 privacy.saves.apple: iPhone dan iPad
 privacy.saves.apple.text: Di penyimpanan aplikasi. Jika Anda mencadangkan perangkat, data itu ikut masuk ke cadangan. Hanya Anda dan Apple yang memilikinya.
 privacy.saves.android: Android
@@ -63,13 +63,36 @@ privacy.saves.web.text: Di penyimpanan browser Anda, bersama salinan game, sehin
 privacy.saves.delete: Cara menghapus
 privacy.saves.delete.text: Hapus aplikasinya, atau hapus data krateron.com di browser Anda. Cadangan dihapus di pengaturan akun Apple atau Google Anda.
 privacy.saves.law: Tanpa ini, game akan melupakan progres Anda. Karena itu, undang-undang tidak mensyaratkan persetujuan (§ 25 ayat (2) nomor 2 TDDDG, undang-undang Jerman).
-privacy.saves.offline: Aplikasi tidak pernah terhubung ke internet dengan sendirinya. Satu-satunya izin yang dimiliki aplikasi Android adalah untuk menggetarkan ponsel. Aplikasi iPhone tidak meminta izin apa pun.
+privacy.saves.offline: Sampai dengan versi 1.4, aplikasi tidak pernah terhubung ke internet dengan sendirinya. Mulai versi 1.5, aplikasi melakukannya hanya untuk Game Center, iCloud, dan Play Game. Satu-satunya izin yang dimiliki aplikasi Android adalah untuk menggetarkan ponsel. Aplikasi iPhone tidak meminta izin apa pun.
+
+privacy.connect: Game Center, iCloud, dan Play Game
+privacy.connect.text: Mulai versi 1.5, termasuk versi uji cobanya, aplikasi dapat memakai layanan Apple dan Google ini. Game di web dan aplikasi dari GitHub tidak memakai satu pun. Apa yang dikirim game ke sana tidak sampai kepada kami.
+privacy.connect.center: Game Center
+privacy.connect.center.text: Di iPhone dan iPad. Hanya setelah Anda mengetuk Pencapaian, Papan peringkat, atau Hubungkan di dalam game. Sebelum itu, game memberi tahu Anda secara singkat apa yang dikirim kepada Apple. Jika Anda datang dari aplikasi Apple Games, game juga bertanya dahulu kepada Anda. Sejak Anda mengetuk, game terhubung setiap kali dibuka. Game mengirimkan kepada Apple apa yang telah Anda capai, skor Anda, dan setiap hasil di Planet pekan ini, yang juga dihitung untuk tantangan. Apple juga mengetahui kapan Anda bermain.
+privacy.connect.cloud: iCloud
+privacy.connect.cloud.text: Di iPhone dan iPad. Jika iCloud aktif, ini dimulai dengan sendirinya, dan game tidak bertanya kepada Anda: game menaruh salinan progres Anda di sana dan terus memperbaruinya, sehingga semua perangkat Anda memiliki progres yang sama. Anda dapat mematikannya, lihat di bawah. Bersama salinan itu, ikut terkirim nomor acak untuk setiap perangkat dan, setelah Anda pernah terhubung, ID Anda di Game Center. Hanya Anda dan Apple yang memilikinya.
+privacy.connect.play: Play Game
+privacy.connect.play.text: Di Android, hanya di aplikasi dari Google Play. Hanya setelah Anda mengetuk Pencapaian, Papan peringkat, atau Hubungkan di dalam game. Sebelum itu, game memberi tahu Anda secara singkat apa yang dikirim kepada Google. Sejak Anda mengetuk, game terhubung setiap kali dibuka. Game mengirimkan kepada Google apa yang telah Anda capai, skor Anda, setiap hasil di Planet pekan ini, dan salinan progres Anda, disertai satu baris tentang sejauh mana progres Anda, lama waktu Anda bermain, dan gambar layar. Sejak saat itu, pustaka Google di dalam aplikasi juga dengan sendirinya mengirimkan bagaimana pustaka itu dipakai dan kesalahan apa yang terjadi padanya. Google memakainya untuk menyempurnakan produknya.
+privacy.connect.device: Di perangkat Anda
+privacy.connect.device.text: Game mengingat ID pemain yang pertama kali terhubung dan hasil yang belum bisa dikirim. Dengan begitu, progres orang lain tidak tercampur dengan progres Anda.
+privacy.connect.seen: Siapa yang melihatnya
+privacy.connect.seen.text: Di papan peringkat, pemain lain dapat melihat nama, gambar, dan skor Anda. Apa lagi yang mereka lihat, Anda pilih di pengaturan Game Center dan profil Play Game Anda. Di papan peringkat, kami melihat apa yang dilihat pemain lain, dan tidak menyimpan salinan.
+privacy.connect.end: Cara mengakhiri
+privacy.connect.end.text: Game Center dan Play Game: dengan tombol alih di setelan game. Sejak saat itu, game tidak lagi mengirim apa pun ke sana, dan tidak terhubung saat dibuka berikutnya. Di Android, pustaka Google berhenti sepenuhnya ketika Anda menutup aplikasi. iCloud: buka pengaturan perangkat Anda, ketuk nama Anda, lalu iCloud, dan matikan untuk Krateron. Anda tetap bermain dengan progres yang ada di perangkat Anda.
+privacy.connect.delete: Cara menghapus
+privacy.connect.delete.text: Play Game: data satu game atau seluruh profil Anda, seperti [dijelaskan Google]({delete}). Game Center: Apple menyimpan data selama Anda memiliki akun Apple. Salinan progres Anda di iCloud atau Play Game tetap ada jika Anda menghapus aplikasi. Untuk mengosongkannya, mulai game dari awal di setelannya saat iCloud aktif atau Play Game terhubung. Pertanyaan di sana menyebutkan apakah ini berlaku untuk semua perangkat Anda. Pencapaian dan skor tetap ada.
+privacy.connect.law: Untuk Game Center dan Play Game, kami memerlukan persetujuan Anda. Anda memberikannya dengan mengetuk (§ 25 ayat (1) TDDDG, Pasal 6 ayat (1) huruf a GDPR). Anda dapat menariknya kembali kapan saja dengan tombol alih itu. Apa yang dikirim sebelumnya tetap sah (Pasal 7 ayat (3) GDPR). Jika Anda berusia di bawah 16 tahun, orang tua harus menyetujui (Pasal 8 GDPR). Beberapa negara menetapkan usia yang lebih rendah.
+privacy.connect.law.cloud: Salinan di iCloud menjaga agar progres Anda tidak hilang dan membawanya ke perangkat Anda yang lain. Itu adalah kepentingan sah kami dan Anda (Pasal 6 ayat (1) huruf f GDPR). Karena itu, kami tidak meminta persetujuan Anda dan mendasarkan hal ini pada § 25 ayat (2) nomor 2 TDDDG.
+privacy.connect.who: Apa yang dilakukan Apple dan Google dengan data itu adalah tanggung jawab mereka sendiri. Di Wilayah Ekonomi Eropa, mereka adalah Apple Distribution International Limited, Irlandia, dan Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlandia. Mereka juga dapat memproses data itu di negara lain, seperti Amerika Serikat:
+privacy.connect.apple: [Game Center & Privasi]({center}), [Kebijakan Privasi Apple]({policy})
+privacy.connect.google: [Kebijakan Privasi Google]({google})
 
 privacy.stores: App Store dan Google Play
 privacy.stores.text: Anda mendapatkan aplikasi dari Apple atau Google. Apa yang mereka ketahui tentang Anda di sana adalah tanggung jawab mereka sendiri:
 privacy.stores.apple: [App Store & Privasi]({apple})
 privacy.stores.google: [Kebijakan Privasi Google]({google})
 privacy.stores.show: Mereka menunjukkan kepada kami berapa banyak orang yang mengunduh game ini. Jika Anda mengizinkan perangkat Anda membagikan data semacam itu kepada pengembang, mereka juga menunjukkan laporan crash dan seberapa sering game ini dipakai. Mereka tidak memberi tahu kami siapa Anda. Kami memakainya hanya untuk memperbaiki dan menyempurnakan game ini. Itu adalah kepentingan sah kami (Pasal 6 ayat (1) huruf f GDPR). Kami tidak menyimpan salinan. Data itu tetap berada di Apple dan Google selama mereka menyimpannya.
+privacy.stores.test: Jika Anda mencoba sebuah versi sebelum dirilis, Apple dan Google menunjukkan lebih banyak kepada kami. Lewat TestFlight kami melihat perangkat Anda, seberapa sering Anda bermain, crash, dan apa yang Anda tulis kepada kami di sana. Jika kami mengundang Anda lewat email, kami juga melihat nama dan alamat email Anda. Jika Anda bergabung lewat tautan publik, kami melihat alamat email Anda hanya jika Anda mengisinya saat menulis kepada kami di sana. Untuk uji coba di Google Play, alamat akun Google Anda bisa berada di daftar penguji kami. Kami memakai semua ini hanya untuk uji coba. Itu adalah kepentingan sah kami (Pasal 6 ayat (1) huruf f GDPR). Tulislah kepada kami, dan kami akan menghapus Anda dari daftar itu.
 privacy.stores.review: Ulasan yang Anda tulis terbuka untuk umum, dengan nama yang Anda pilih di sana.
 
 privacy.site: Situs web ini dan game di web
@@ -91,7 +114,7 @@ privacy.write.github: GitHub
 privacy.write.github.text: Laporan yang Anda tulis di sana terbuka untuk umum. GitHub, Inc. bertanggung jawab atas situsnya: [pernyataan privasi GitHub]({github}).
 
 privacy.rights: Hak Anda
-privacy.rights.text: Tulis ke {mail}. Anda dapat meminta data tentang Anda yang ada pada kami (Pasal 15 GDPR), meminta agar data itu diperbaiki (Pasal 16), dihapus (Pasal 17), atau dibatasi pemrosesannya (Pasal 18), dan menerimanya dalam bentuk yang bisa Anda bawa (Pasal 20). Jika Anda tidak pernah menulis kepada kami, kemungkinan besar kami tidak punya apa pun yang bisa kami kaitkan dengan Anda.
+privacy.rights.text: Tulis ke {mail}. Anda dapat meminta data tentang Anda yang ada pada kami (Pasal 15 GDPR), meminta agar data itu diperbaiki (Pasal 16), dihapus (Pasal 17), atau dibatasi pemrosesannya (Pasal 18), dan menerimanya dalam bentuk yang bisa Anda bawa (Pasal 20). Jika Anda tidak pernah menulis kepada kami dan tidak pernah ikut uji coba, kemungkinan besar kami tidak punya apa pun yang bisa kami kaitkan dengan Anda.
 privacy.rights.free: Anda tidak wajib memberi kami data apa pun. Di sini tidak ada keputusan tentang Anda yang dibuat oleh mesin.
 privacy.rights.complain: Anda dapat mengajukan pengaduan ke otoritas perlindungan data, di tempat tinggal Anda atau di tempat kami: Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59-61, 10555 Berlin, Jerman, {authority}.
 
@@ -99,7 +122,7 @@ privacy.object: Hak Anda untuk mengajukan keberatan
 privacy.object.text: Jika kami mendasarkan pemrosesan pada kepentingan sah, Anda dapat mengajukan keberatan kapan saja, dengan alasan yang timbul dari situasi Anda sendiri (Pasal 21 GDPR). Kami lalu berhenti, kecuali jika kami punya alasan memaksa yang lebih berat bobotnya atau membutuhkan data itu untuk tuntutan hukum. Satu email ke {mail} sudah cukup.
 
 privacy.children: Anak-anak
-privacy.children.text: Game ini tidak mengumpulkan apa pun dari siapa pun, jadi dari anak-anak pun tidak.
+privacy.children.text: Game ini tidak mengirimi kami apa pun tentang siapa pun, jadi tentang anak-anak pun tidak. Kapan orang tua harus menyetujui tercantum di atas, di bagian Game Center, iCloud, dan Play Game.
 
 privacy.changes: Perubahan
 privacy.changes.text: Jika game atau situs ini mulai menangani data dengan cara lain, halaman ini diubah lebih dulu. Tanggal di atas adalah tanggal versi halaman ini.

@@ -6,7 +6,7 @@ nav.languages: Idiomas
 share.picture: El nombre Krateron en letras de píxeles sobre un planeta de hielo con unidades rojas y azules.
 
 home.title: Krateron: estrategia por turnos en un pequeño planeta
-home.description: Cada partida es un pequeño planeta, y todo su terreno se puede tomar. Estrategia por turnos para iPhone, iPad, Android y la web. Sin anuncios ni cuenta.
+home.description: Cada partida es un pequeño planeta, y todo su terreno se puede tomar. Estrategia por turnos para iPhone, iPad, Android y la web. Sin anuncios, cuenta opcional.
 home.about: Cada partida es un pequeño planeta, y todo su terreno se puede tomar. Estrategia por turnos con seis galaxias, 21 planetas y seis razas.
 home.genre: Estrategia por turnos
 
@@ -30,7 +30,7 @@ support.name: Soporte
 support.write: ¿Algo falla o no queda claro? Escribe a {mail}. Dinos en qué dispositivo juegas.
 support.issue: También puedes abrir una incidencia en [GitHub]({issues}). Es pública.
 support.progress: Tu progreso
-support.progress.text: Se guarda solo en tu dispositivo. No podemos verlo ni recuperarlo.
+support.progress.text: Se guarda en tu dispositivo. A partir de la versión 1.5 también está en tu iCloud o, si lo conectas, en Play Juegos. No podemos verlo ni recuperarlo.
 
 imprint.title: Aviso legal de Krateron
 imprint.description: Quién es responsable del juego Krateron y de krateron.com, con dirección y correo. Información según el § 5 de la ley alemana de servicios digitales.
@@ -45,15 +45,15 @@ imprint.letters: Caracteres
 imprint.letters.text: Los caracteres japoneses, coreanos y chinos están hechos a partir de Fusion Pixel Font, de TakWolf, bajo la [SIL Open Font License 1.1]({licence}).
 
 privacy.title: Política de privacidad de Krateron
-privacy.description: Krateron no recoge datos sobre usted: sin cuenta, anuncios, estadísticas ni rastreo. Qué guarda el juego, quién lo distribuye y cuáles son sus derechos.
+privacy.description: Krateron no nos envía datos sobre usted: sin cuenta con nosotros, anuncios ni rastreo. Qué guarda el juego, qué reciben Apple y Google, qué derechos tiene.
 privacy.name: Política de privacidad
-privacy.date: Versión del 30 de diciembre de 2026. Para el juego Krateron en iPhone, iPad, Android y la web, y para este sitio web, krateron.com.
-privacy.short: El juego no recoge datos sobre usted. Sin cuenta, sin anuncios, sin compras, sin estadísticas, sin rastreo.
+privacy.date: Versión del 31 de diciembre de 2026. Para el juego Krateron en iPhone, iPad, Android y la web, y para este sitio web, krateron.com.
+privacy.short: El juego no nos envía datos sobre usted. Sin cuenta con nosotros, sin anuncios, sin compras, sin estadísticas nuestras, sin rastreo. A partir de la versión 1.5 puede conectarse a Game Center o a Play Juegos, si usted lo desea.
 
 privacy.who: Responsable del tratamiento
 
 privacy.saves: Qué guarda el juego
-privacy.saves.text: Su progreso y sus ajustes. Se quedan en su dispositivo. Nunca los recibimos ni podemos verlos.
+privacy.saves.text: Su progreso y sus ajustes. Están en su dispositivo. A partir de la versión 1.5, una copia de su progreso también puede estar en su iCloud o en Play Juegos, véase más abajo. Nunca recibimos nada de ello ni podemos verlo.
 privacy.saves.apple: iPhone y iPad
 privacy.saves.apple.text: En el almacenamiento de la app. Si hace una copia de seguridad de su dispositivo, esta también los contiene. Solo la tienen usted y Apple.
 privacy.saves.android: Android
@@ -63,7 +63,29 @@ privacy.saves.web.text: En el almacenamiento de su navegador, junto con una copi
 privacy.saves.delete: Cómo borrarlo
 privacy.saves.delete.text: Elimine la app o borre los datos de krateron.com en su navegador. Las copias de seguridad se borran en los ajustes de su cuenta de Apple o de Google.
 privacy.saves.law: Sin esto, el juego olvidaría su progreso; por eso la ley no exige consentimiento (§ 25, apdo. 2, n.º 2, de la ley alemana TDDDG).
-privacy.saves.offline: Las apps nunca se conectan a internet por sí mismas. El único permiso que tiene la app de Android es el de hacer vibrar el teléfono. La app de iPhone no pide ninguno.
+privacy.saves.offline: Hasta la versión 1.4, las apps nunca se conectan a internet por sí mismas. A partir de la versión 1.5 solo lo hacen para Game Center, iCloud y Play Juegos. El único permiso que tiene la app de Android es el de hacer vibrar el teléfono. La app de iPhone no pide ninguno.
+
+privacy.connect: Game Center, iCloud y Play Juegos
+privacy.connect.text: A partir de la versión 1.5, las apps pueden usar estos servicios de Apple y Google. El juego en la web y la app obtenida en GitHub no usan ninguno. Lo que el juego envía allí no nos llega a nosotros.
+privacy.connect.center: Game Center
+privacy.connect.center.text: En iPhone y iPad. Solo después de que usted toque en el juego Logros, Clasificaciones o el interruptor de Game Center, o llegue al Planeta semanal desde la app Juegos de Apple. Desde entonces, el juego se conecta en cada inicio. Envía a Apple lo que usted ha logrado, sus puntos y cada resultado en el Planeta semanal, que también cuenta para los retos. Apple también se entera de cuándo juega usted.
+privacy.connect.cloud: iCloud
+privacy.connect.cloud.text: En iPhone y iPad. Si iCloud está activado, el juego guarda allí por sí mismo una copia de su progreso y la mantiene al día, para que todos sus dispositivos tengan el mismo. La acompañan un número aleatorio para cada dispositivo y, una vez que usted se haya conectado, su identificador en Game Center. Solo la tienen usted y Apple.
+privacy.connect.play: Play Juegos
+privacy.connect.play.text: En Android, solo en la app obtenida en Google Play. Solo después de que usted toque en el juego Logros, Clasificaciones o el interruptor de Play Juegos. Desde entonces, el juego se conecta en cada inicio. Envía a Google lo que usted ha logrado, sus puntos, cada resultado en el Planeta semanal y una copia de su progreso, con una línea que dice hasta dónde ha llegado, el tiempo que ha jugado y una imagen de la pantalla. La biblioteca de Google incluida en la app también envía por sí misma cómo se usa y qué errores tiene. Google lo utiliza para mejorar sus productos.
+privacy.connect.device: En su dispositivo
+privacy.connect.device.text: El juego recuerda el identificador de la primera persona que se conectó y los resultados que aún no se han podido enviar. Así, el progreso de nadie más se mezcla con el suyo.
+privacy.connect.seen: Quién lo ve
+privacy.connect.seen.text: En las clasificaciones, otros jugadores pueden ver su nombre, su imagen y sus puntos. Qué más ven lo elige usted en los ajustes de Game Center y de su perfil de Play Juegos. Nosotros vemos en las clasificaciones lo mismo que otros jugadores y no guardamos ninguna copia.
+privacy.connect.end: Cómo terminarlo
+privacy.connect.end.text: Game Center y Play Juegos: con el interruptor de los Ajustes del juego. Desde entonces, el juego no envía nada más allí y no se conecta en el siguiente inicio. En Android, la biblioteca de Google se detiene por completo cuando usted cierra la app. iCloud: en los ajustes de su dispositivo.
+privacy.connect.delete: Cómo borrarlo
+privacy.connect.delete.text: Play Juegos: los datos de un solo juego o todo su perfil, como [explica Google]({delete}). Game Center: Apple conserva los datos mientras usted tenga su Apple Account. La copia de su progreso: empiece de cero en los Ajustes del juego mientras la conexión está activa. La pregunta que aparece allí dice si esto vale para todos sus dispositivos. Los logros y los puntos se conservan.
+privacy.connect.law: Para Game Center y Play Juegos necesitamos su consentimiento. Usted lo da al tocar (§ 25, apdo. 1, de la TDDDG, art. 6.1.a del RGPD). Puede retirarlo en cualquier momento con el interruptor. Lo que se envió antes sigue siendo lícito (art. 7.3 del RGPD). Si tiene menos de 16 años, el padre o la madre debe autorizarlo (art. 8 del RGPD). Algunos países fijan una edad inferior.
+privacy.connect.law.cloud: La copia en iCloud evita que su progreso se pierda y lo lleva a sus otros dispositivos. Ese es nuestro interés legítimo y el suyo (art. 6.1.f del RGPD). La ley no exige consentimiento para ello (§ 25, apdo. 2, n.º 2, de la TDDDG).
+privacy.connect.who: Lo que Apple y Google hacen con los datos es responsabilidad de ellos. En el Espacio Económico Europeo se trata de Apple Distribution International Limited, Irlanda, y Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlanda. También pueden tratarlos en otros países, como EE. UU.:
+privacy.connect.apple: [Game Center y la privacidad]({center}), [Política de Privacidad de Apple]({policy})
+privacy.connect.google: [Política de Privacidad de Google]({google})
 
 privacy.stores: App Store y Google Play
 privacy.stores.text: Usted obtiene las apps de Apple o de Google. Lo que allí sepan de usted es responsabilidad de ellos:
@@ -99,7 +121,7 @@ privacy.object: Su derecho de oposición
 privacy.object.text: Cuando nos basamos en un interés legítimo, puede oponerse en cualquier momento por motivos relacionados con su situación particular (art. 21 del RGPD). Entonces dejamos de tratar los datos, salvo que tengamos motivos imperiosos que prevalezcan o los necesitemos para reclamaciones legales. Basta con un correo a {mail}.
 
 privacy.children: Menores
-privacy.children.text: El juego no recoge datos de nadie, así que tampoco de menores.
+privacy.children.text: El juego no nos envía nada sobre nadie, así que tampoco sobre menores. Cuándo debe autorizarlo el padre o la madre se indica más arriba, en Game Center, iCloud y Play Juegos.
 
 privacy.changes: Cambios
 privacy.changes.text: Si el juego o este sitio empiezan a tratar datos de otra manera, esta página cambia primero. La fecha de arriba indica de cuándo es.

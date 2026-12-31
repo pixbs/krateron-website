@@ -30,7 +30,7 @@ support.name: Support
 support.write: Etwas stimmt nicht oder ist unklar? Schreib an {mail}. Sag dazu, auf welchem Gerät du spielst.
 support.issue: Du kannst auch ein Issue auf [GitHub]({issues}) eröffnen. Es ist öffentlich.
 support.progress: Dein Spielstand
-support.progress.text: Er ist auf deinem Gerät gespeichert. Ab Version 1.5 liegt er auch in deiner iCloud oder, wenn du es verbindest, bei Play Games. Wir können ihn weder sehen noch wiederherstellen.
+support.progress.text: Er ist auf deinem Gerät gespeichert. Ab Version 1.5 liegt er auch in deiner iCloud oder, wenn du es verbindest, bei Play Spiele. Wir können ihn weder sehen noch wiederherstellen.
 
 imprint.title: Impressum von Krateron
 imprint.description: Wer für das Spiel Krateron und für krateron.com verantwortlich ist, mit Anschrift und E-Mail. Angaben gemäß § 5 des deutschen Digitale-Dienste-Gesetzes.
@@ -48,12 +48,12 @@ privacy.title: Datenschutzerklärung von Krateron
 privacy.description: Krateron sendet uns keine Daten über Sie: kein Konto bei uns, keine Werbung, kein Tracking. Was das Spiel speichert, was Apple und Google erhalten, Ihre Rechte.
 privacy.name: Datenschutz~erklärung
 privacy.date: Stand: 31. Dezember 2026. Für das Spiel Krateron auf iPhone, iPad, Android und im Web sowie für diese Website, krateron.com.
-privacy.short: Das Spiel sendet uns keine Daten über Sie. Kein Konto bei uns, keine Werbung, keine Käufe, keine Statistik von uns, kein Tracking. Ab Version 1.5 kann es sich mit Game Center oder Play Games verbinden, wenn Sie das möchten.
+privacy.short: Das Spiel sendet uns keine Daten über Sie. Kein Konto bei uns, keine Werbung, keine Käufe, keine Statistik von uns, kein Tracking. Ab Version 1.5 kann es sich mit Game Center oder Play Spiele verbinden, wenn Sie das möchten.
 
 privacy.who: Verantwort~licher
 
 privacy.saves: Was das Spiel speichert
-privacy.saves.text: Ihren Spielstand und Ihre Einstellungen. Beides liegt auf Ihrem Gerät. Ab Version 1.5 kann eine Kopie Ihres Spielstands auch in Ihrer iCloud oder bei Play Games liegen, siehe unten. Wir erhalten nichts davon und können es nicht einsehen.
+privacy.saves.text: Ihren Spielstand und Ihre Einstellungen. Beides liegt auf Ihrem Gerät. Ab Version 1.5 kann eine Kopie Ihres Spielstands auch in Ihrer iCloud oder bei Play Spiele liegen, siehe unten. Wir erhalten nichts davon und können es nicht einsehen.
 privacy.saves.apple: iPhone und iPad
 privacy.saves.apple.text: Im Speicher der App. Wenn Sie Ihr Gerät sichern, enthält auch das Backup diese Daten. Nur Sie und Apple haben es.
 privacy.saves.android: Android
@@ -63,25 +63,25 @@ privacy.saves.web.text: Im Speicher Ihres Browsers, zusammen mit einer Kopie des
 privacy.saves.delete: Löschen
 privacy.saves.delete.text: Löschen Sie die App oder in Ihrem Browser die Daten von krateron.com. Ein Backup löschen Sie in den Einstellungen Ihres Apple- oder Google-Kontos.
 privacy.saves.law: Ohne diese Speicherung würde das Spiel Ihren Spielstand vergessen. Deshalb verlangt das Gesetz keine Einwilligung (§ 25 Abs. 2 Nr. 2 des deutschen TDDDG).
-privacy.saves.offline: Bis Version 1.4 gehen die Apps nie von selbst online. Ab Version 1.5 tun sie es nur für Game Center, iCloud und Play Games. Die Android-App hat nur eine einzige Berechtigung: Sie darf das Telefon vibrieren lassen. Die iPhone-App verlangt keine.
+privacy.saves.offline: Bis Version 1.4 gehen die Apps nie von selbst online. Ab Version 1.5 tun sie es nur für Game Center, iCloud und Play Spiele. Die Android-App hat nur eine einzige Berechtigung: Sie darf das Telefon vibrieren lassen. Die iPhone-App verlangt keine.
 
-privacy.connect: Game Center, iCloud und Play Games
+privacy.connect: Game Center, iCloud und Play Spiele
 privacy.connect.text: Ab Version 1.5 können die Apps diese Dienste von Apple und Google nutzen. Das Spiel im Web und die App von GitHub nutzen keinen davon. Was das Spiel dorthin sendet, kommt nicht zu uns.
 privacy.connect.center: Game Center
 privacy.connect.center.text: Auf iPhone und iPad. Erst wenn Sie im Spiel auf Erfolge, Bestenlisten oder den Schalter für Game Center tippen oder aus Apples App „Games“ zum Wochenplaneten kommen. Von da an verbindet sich das Spiel bei jedem Start. Es sendet Apple, was Sie erreicht haben, Ihre Punkte und jedes Ergebnis auf dem Wochenplaneten, das auch für Herausforderungen zählt. Apple erfährt außerdem, wann Sie spielen.
 privacy.connect.cloud: iCloud
 privacy.connect.cloud.text: Auf iPhone und iPad. Ist iCloud eingeschaltet, legt das Spiel dort von selbst eine Kopie Ihres Spielstands ab und hält sie aktuell, damit alle Ihre Geräte denselben Stand haben. Dazu kommen eine Zufallsnummer für jedes Gerät und, sobald Sie sich verbunden haben, Ihre Kennung in Game Center. Nur Sie und Apple haben das.
-privacy.connect.play: Play Games
-privacy.connect.play.text: Auf Android, nur in der App von Google Play. Erst wenn Sie im Spiel auf Erfolge, Bestenlisten oder den Schalter für Play Games tippen. Von da an verbindet sich das Spiel bei jedem Start. Es sendet Google, was Sie erreicht haben, Ihre Punkte, jedes Ergebnis auf dem Wochenplaneten und eine Kopie Ihres Spielstands, mit einer Zeile dazu, wie weit Sie sind, Ihrer Spielzeit und einem Bild des Bildschirms. Die Bibliothek von Google in der App sendet außerdem von selbst, wie sie genutzt wird und welche Fehler sie hat. Google verbessert damit seine Produkte.
+privacy.connect.play: Play Spiele
+privacy.connect.play.text: Auf Android, nur in der App von Google Play. Erst wenn Sie im Spiel auf Erfolge, Bestenlisten oder den Schalter für Play Spiele tippen. Von da an verbindet sich das Spiel bei jedem Start. Es sendet Google, was Sie erreicht haben, Ihre Punkte, jedes Ergebnis auf dem Wochenplaneten und eine Kopie Ihres Spielstands, mit einer Zeile dazu, wie weit Sie sind, Ihrer Spielzeit und einem Bild des Bildschirms. Die Bibliothek von Google in der App sendet außerdem von selbst, wie sie genutzt wird und welche Fehler sie hat. Google verbessert damit seine Produkte.
 privacy.connect.device: Auf Ihrem Gerät
 privacy.connect.device.text: Das Spiel merkt sich die Kennung der Person, die sich zuerst verbunden hat, und Ergebnisse, die noch nicht gesendet werden konnten. So vermischt sich kein fremder Spielstand mit Ihrem.
 privacy.connect.seen: Wer es sieht
-privacy.connect.seen.text: In den Bestenlisten können andere Ihren Namen, Ihr Bild und Ihre Punkte sehen. Was sie sonst noch sehen, bestimmen Sie in den Einstellungen von Game Center und Ihres Play-Games-Profils. Wir sehen in den Bestenlisten, was auch andere sehen, und bewahren keine Kopie auf.
+privacy.connect.seen.text: In den Bestenlisten können andere Ihren Namen, Ihr Bild und Ihre Punkte sehen. Was sie sonst noch sehen, bestimmen Sie in den Einstellungen von Game Center und Ihres Profils in Play Spiele. Wir sehen in den Bestenlisten, was auch andere sehen, und bewahren keine Kopie auf.
 privacy.connect.end: Beenden
-privacy.connect.end.text: Game Center und Play Games: mit dem Schalter in den Optionen des Spiels. Von da an sendet es nichts mehr dorthin und verbindet sich beim nächsten Start nicht. Auf Android endet die Bibliothek von Google ganz, wenn Sie die App schließen. iCloud: in den Einstellungen Ihres Geräts.
+privacy.connect.end.text: Game Center und Play Spiele: mit dem Schalter in den Optionen des Spiels. Von da an sendet es nichts mehr dorthin und verbindet sich beim nächsten Start nicht. Auf Android endet die Bibliothek von Google ganz, wenn Sie die App schließen. iCloud: in den Einstellungen Ihres Geräts.
 privacy.connect.delete: Löschen
-privacy.connect.delete.text: Play Games: die Daten eines Spiels oder Ihr ganzes Profil, wie [Google es erklärt]({delete}). Game Center: Apple bewahrt die Daten auf, solange Sie Ihren Apple Account haben. Die Kopie Ihres Spielstands: Beginnen Sie das Spiel in seinen Optionen neu, während Sie verbunden sind. Die Frage dort sagt, ob das für alle Ihre Geräte gilt. Erfolge und Punkte bleiben.
-privacy.connect.law: Für Game Center und Play Games brauchen wir Ihre Einwilligung. Sie erteilen sie, indem Sie tippen (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Mit dem Schalter können Sie sie jederzeit widerrufen. Was vorher gesendet wurde, bleibt rechtmäßig (Art. 7 Abs. 3 DSGVO). Sind Sie unter 16, muss ein Elternteil zustimmen (Art. 8 DSGVO). In manchen Ländern gilt ein niedrigeres Alter.
+privacy.connect.delete.text: Play Spiele: die Daten eines Spiels oder Ihr ganzes Profil, wie [Google es erklärt]({delete}). Game Center: Apple bewahrt die Daten auf, solange Sie Ihren Apple Account haben. Die Kopie Ihres Spielstands: Beginnen Sie das Spiel in seinen Optionen neu, während Sie verbunden sind. Die Frage dort sagt, ob das für alle Ihre Geräte gilt. Erfolge und Punkte bleiben.
+privacy.connect.law: Für Game Center und Play Spiele brauchen wir Ihre Einwilligung. Sie erteilen sie, indem Sie tippen (§ 25 Abs. 1 TDDDG, Art. 6 Abs. 1 lit. a DSGVO). Mit dem Schalter können Sie sie jederzeit widerrufen. Was vorher gesendet wurde, bleibt rechtmäßig (Art. 7 Abs. 3 DSGVO). Sind Sie unter 16, muss ein Elternteil zustimmen (Art. 8 DSGVO). In manchen Ländern gilt ein niedrigeres Alter.
 privacy.connect.law.cloud: Die Kopie in iCloud schützt Ihren Spielstand vor Verlust und bringt ihn auf Ihre anderen Geräte. Das ist unser berechtigtes Interesse und auch Ihres (Art. 6 Abs. 1 lit. f DSGVO). Das Gesetz verlangt dafür keine Einwilligung (§ 25 Abs. 2 Nr. 2 TDDDG).
 privacy.connect.who: Für das, was Apple und Google mit den Daten tun, sind sie selbst verantwortlich. Im Europäischen Wirtschaftsraum sind das Apple Distribution International Limited, Irland, und Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland. Sie können sie auch in anderen Ländern verarbeiten, etwa in den USA:
 privacy.connect.apple: [Game Center & Datenschutz]({center}), [Datenschutzrichtlinie von Apple]({policy})
@@ -121,7 +121,7 @@ privacy.object: Ihr Widerspruchs~recht
 privacy.object.text: Soweit wir uns auf ein berechtigtes Interesse stützen, können Sie jederzeit Widerspruch einlegen, aus Gründen, die sich aus Ihrer besonderen Situation ergeben (Art. 21 DSGVO). Wir hören dann damit auf, es sei denn, wir haben zwingende Gründe, die überwiegen, oder brauchen die Daten für Rechtsansprüche. Eine E-Mail an {mail} genügt.
 
 privacy.children: Kinder
-privacy.children.text: Das Spiel sendet uns über niemanden Daten, also auch nicht über Kinder. Wann ein Elternteil zustimmen muss, steht oben unter Game Center, iCloud und Play Games.
+privacy.children.text: Das Spiel sendet uns über niemanden Daten, also auch nicht über Kinder. Wann ein Elternteil zustimmen muss, steht oben unter Game Center, iCloud und Play Spiele.
 
 privacy.changes: Änderungen
 privacy.changes.text: Wenn das Spiel oder diese Website beginnt, anders mit Daten umzugehen, ändert sich zuerst diese Seite. Das Datum oben sagt, von wann sie ist.

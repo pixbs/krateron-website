@@ -30,7 +30,7 @@ support.name: サポート
 support.write: 不具合や分からないことがあれば、{mail}までお知らせください。遊んでいる端末の種類も書いてください。
 support.issue: [GitHub]({issues})でIssueを立てることもできます。内容は公開されます。
 support.progress: ゲームの~進行状況
-support.progress.text: お使いの端末にだけ保存されます。こちらから見ることも、元に戻すこともできません。
+support.progress.text: お使いの端末に保存されます。バージョン1.5からは、iCloudにも、またはPlay ゲームに接続した場合はPlay ゲームにも保存されます。こちらから見ることも、元に戻すこともできません。
 
 imprint.title: Krateronの運営者情報
 imprint.description: ゲームKrateronとkrateron.comの責任者、住所、メールアドレス。ドイツのデジタルサービス法（DDG）第5条に基づく表示です。
@@ -45,15 +45,15 @@ imprint.letters: 文字
 imprint.letters.text: 日本語、韓国語、中国語の文字は、TakWolfのFusion Pixel Fontをもとに作りました。ライセンスは[SIL Open Font License 1.1]({licence})です。
 
 privacy.title: Krateronのプライバシーポリシー
-privacy.description: Krateronはお客様のデータを収集しません。アカウント、広告、統計、トラッキングはありません。ゲームが保存するもの、配信元、お客様の権利について。
+privacy.description: Krateronがお客様のデータを当方に送ることはありません。広告も、トラッキングも、当方のアカウントもありません。ゲームが保存するもの、AppleとGoogleに渡るもの、お客様の権利。
 privacy.name: プライバシー~ポリシー
-privacy.date: 2026年12月30日現在。iPhone、iPad、Android、ウェブ版のゲームKrateronと、このウェブサイトkrateron.comに適用されます。
-privacy.short: このゲームは、お客様のデータを収集しません。アカウント、広告、課金、統計、トラッキングはありません。
+privacy.date: 2026年12月31日現在。iPhone、iPad、Android、ウェブ版のゲームKrateronと、このウェブサイトkrateron.comに適用されます。
+privacy.short: このゲームが、お客様のデータを当方に送ることはありません。広告、課金、トラッキングはなく、当方のアカウントも、当方による統計もありません。バージョン1.5からは、お客様が希望する場合に、Game CenterまたはPlay ゲームに接続できます。
 
 privacy.who: 責任者
 
 privacy.saves: ゲームが~保存するもの
-privacy.saves.text: 進行状況と設定です。お客様の端末に残ります。当方が受け取ることはなく、見ることもできません。
+privacy.saves.text: 進行状況と設定です。お客様の端末にあります。バージョン1.5からは、進行状況のコピーが、お客様のiCloudまたはPlay ゲームにも保存されることがあります（下記をご覧ください）。当方がこれらを受け取ることは一切なく、見ることもできません。
 privacy.saves.apple: iPhoneとiPad
 privacy.saves.apple.text: アプリのストレージに保存されます。端末をバックアップすると、バックアップにも含まれます。バックアップを持つのは、お客様とAppleだけです。
 privacy.saves.android: Android
@@ -63,7 +63,29 @@ privacy.saves.web.text: ブラウザのストレージに保存されます。�
 privacy.saves.delete: 削除の方法
 privacy.saves.delete.text: アプリを削除するか、ブラウザでkrateron.comのデータを消去してください。バックアップは、AppleまたはGoogleのアカウントの設定で削除できます。
 privacy.saves.law: この保存がなければ、ゲームは進行状況を忘れてしまいます。そのため、法律上、同意は必要ありません（ドイツのTDDDG第25条第2項第2号）。
-privacy.saves.offline: アプリが自分からインターネットに接続することはありません。Androidアプリが持つ権限は、端末を振動させる権限だけです。iPhoneアプリは権限を求めません。
+privacy.saves.offline: バージョン1.4までは、アプリが自分からインターネットに接続することはありません。バージョン1.5からは、Game Center、iCloud、Play ゲームのためにだけ、自分から接続します。Androidアプリが持つ権限は、端末を振動させる権限だけです。iPhoneアプリは権限を求めません。
+
+privacy.connect: Game Center、~iCloud、~Play ゲーム
+privacy.connect.text: バージョン1.5から、アプリはAppleとGoogleのこれらのサービスを利用できます。ウェブ版のゲームと、GitHubから入手したアプリは、どのサービスも利用しません。ゲームがこれらのサービスに送るものは、当方には届きません。
+privacy.connect.center: Game Center
+privacy.connect.center.text: iPhoneとiPadの場合です。お客様がゲームの中で「実績」、「リーダーボード」、またはGame Centerのスイッチをタップするか、AppleのApple Gamesアプリから「日曜の星」に移動したときに、初めて接続します。その後は、ゲームを起動するたびに接続します。ゲームは、お客様が達成したこと、スコア、「日曜の星」でのそれぞれの結果をAppleに送ります。この結果は、チャレンジの成績にもなります。Appleは、お客様がいつプレイしているかも知ることになります。
+privacy.connect.cloud: iCloud
+privacy.connect.cloud.text: iPhoneとiPadの場合です。iCloudがオンの場合、ゲームは進行状況のコピーを自動でiCloudに保存し、最新の状態に保ちます。お客様のすべての端末で、進行状況を同じにするためです。コピーと一緒に、端末ごとのランダムな番号と、一度接続した後は、お客様のGame CenterのIDも保存されます。これらを持つのは、お客様とAppleだけです。
+privacy.connect.play: Play ゲーム
+privacy.connect.play.text: Androidの場合で、Google Playから入手したアプリだけです。お客様がゲームの中で「実績」、「リーダーボード」、またはPlay ゲームのスイッチをタップしたときに、初めて接続します。その後は、ゲームを起動するたびに接続します。ゲームは、お客様が達成したこと、スコア、「日曜の星」でのそれぞれの結果、進行状況のコピーをGoogleに送ります。コピーには、どこまで進んだかを示す1行の文、プレイ時間、画面の画像が付きます。また、アプリに含まれるGoogleのライブラリは、ライブラリがどのように使われているかと、ライブラリで起きたエラーを、自動で送ります。Googleは、これを自社の製品の改善に使います。
+privacy.connect.device: お客様の端末の中
+privacy.connect.device.text: ゲームは、最初に接続したプレイヤーのIDと、まだ送れていない結果を記憶します。これにより、ほかの人の進行状況がお客様の進行状況と混ざることはありません。
+privacy.connect.seen: 見ることができる人
+privacy.connect.seen.text: リーダーボードでは、ほかのプレイヤーが、お客様の名前、画像、スコアを見ることができます。そのほかに何が見えるかは、Game Centerの設定と、お客様のPlay ゲームプロフィールの設定で選べます。当方がリーダーボードで見るものは、ほかのプレイヤーが見るものと同じです。当方はコピーを保管しません。
+privacy.connect.end: やめる方法
+privacy.connect.end.text: Game CenterとPlay ゲーム：ゲームの設定にあるスイッチでやめられます。その後、ゲームはそこに何も送らず、次に起動したときも接続しません。Androidでは、アプリを終了すると、Googleのライブラリが完全に停止します。iCloud：お使いの端末の設定でやめられます。
+privacy.connect.delete: 削除の方法
+privacy.connect.delete.text: Play ゲーム：1つのゲームのデータ、またはプロフィール全体を、[Googleの説明]({delete})のとおりに削除できます。Game Center：Appleは、お客様がApple Accountを持っている間、データを保管します。進行状況のコピー：接続した状態で、ゲームの設定からゲームのデータを初期化してください。そこに出る確認の質問に、お客様のすべての端末が対象になるかどうかが書いてあります。実績とスコアは残ります。
+privacy.connect.law: Game CenterとPlay ゲームには、お客様の同意が必要です。お客様は、タップすることで同意します（TDDDG第25条第1項、GDPR第6条第1項(a)）。同意は、スイッチでいつでも撤回できます。撤回の前に送られたものは、その後も適法です（GDPR第7条第3項）。お客様が16歳未満の場合は、親の同意が必要です（GDPR第8条）。これより低い年齢を定めている国もあります。
+privacy.connect.law.cloud: iCloudのコピーは、進行状況が失われるのを防ぎ、進行状況をお客様のほかの端末に届けます。これは当方とお客様の正当な利益です（GDPR第6条第1項(f)）。法律上、これに同意は必要ありません（TDDDG第25条第2項第2号）。
+privacy.connect.who: AppleとGoogleがデータをどのように扱うかについては、両社がそれぞれ責任を負います。欧州経済領域では、Apple Distribution International Limited（アイルランド）と、Google Ireland Limited（Gordon House, Barrow Street, Dublin 4, アイルランド）です。両社は、米国など、ほかの国でもデータを処理することがあります。
+privacy.connect.apple: [Game Centerとプライバシー]({center})、[Appleプライバシーポリシー]({policy})
+privacy.connect.google: [Googleのプライバシーポリシー]({google})
 
 privacy.stores: App Storeと~Google Play
 privacy.stores.text: アプリはAppleまたはGoogleから入手します。そこで両社が得るお客様の情報については、両社がそれぞれ責任を負います。
@@ -99,7 +121,7 @@ privacy.object: 異議を~申し立てる権利
 privacy.object.text: 当方が正当な利益を根拠とする場合、お客様は、ご自身の状況に関する理由から、いつでも異議を申し立てることができます（GDPR第21条）。その場合、当方は処理をやめます。ただし、お客様の理由を上回るやむを得ない理由が当方にある場合、または法的請求のためにデータが必要な場合を除きます。{mail}へのメールで十分です。
 
 privacy.children: 子ども
-privacy.children.text: このゲームは誰からも何も収集しません。子どもからも収集しません。
+privacy.children.text: このゲームは、誰についても、当方に何も送りません。そのため、子どもについても何も送りません。親の同意が必要な場合については、上の「Game Center、iCloud、Play ゲーム」に書いてあります。
 
 privacy.changes: 変更
 privacy.changes.text: ゲームまたはこのサイトがデータの扱い方を変えるときは、先にこのページを変更します。上の日付は、このページがいつのものかを示します。

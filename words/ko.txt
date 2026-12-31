@@ -48,7 +48,7 @@ privacy.title: Krateron 개인정보 처리방침
 privacy.description: Krateron은 이용자 데이터를 저희에게 보내지 않으며 저희 쪽 계정, 광고, 추적이 없습니다. 게임이 저장하는 것, Apple과 Google이 받는 것, 이용자 권리.
 privacy.name: 개인정보 처리방침
 privacy.date: 2026년 12월 31일 기준. iPhone, iPad, Android, 웹의 게임 Krateron과 이 웹사이트 krateron.com에 대한 내용입니다.
-privacy.short: 이 게임은 이용자에 관한 데이터를 저희에게 보내지 않습니다. 광고, 구매, 추적이 없고, 저희 쪽에 만드는 계정이나 저희가 내는 통계도 없습니다. 버전 1.5부터는 이용자가 원하면 게임을 Game Center나 Play 게임즈에 연결할 수 있습니다.
+privacy.short: 이 게임은 이용자에 관한 데이터를 저희에게 보내지 않습니다. 광고, 구매, 추적이 없고, 저희 쪽에 만드는 계정이나 저희가 내는 통계도 없습니다. 버전 1.5부터는(테스트 버전 포함) 이용자가 원하면 게임을 Game Center나 Play 게임즈에 연결할 수 있습니다.
 
 privacy.who: 개인정보처리자
 
@@ -66,23 +66,23 @@ privacy.saves.law: 이 저장이 없으면 게임이 진행 상황을 잊어버�
 privacy.saves.offline: 버전 1.4까지는 앱이 스스로 인터넷에 접속하는 일이 없습니다. 버전 1.5부터는 Game Center, iCloud, Play 게임즈를 위해서만 스스로 접속합니다. Android 앱이 가진 권한은 휴대전화를 진동시키는 것 하나뿐입니다. iPhone 앱은 어떤 권한도 요청하지 않습니다.
 
 privacy.connect: Game Center, iCloud, Play 게임즈
-privacy.connect.text: 버전 1.5부터 앱은 Apple과 Google의 이 서비스들을 사용할 수 있습니다. 웹 게임과 GitHub에서 받은 앱은 이 가운데 어느 것도 사용하지 않습니다. 게임이 그곳으로 보내는 것은 저희에게 오지 않습니다.
+privacy.connect.text: 버전 1.5부터(테스트 버전 포함) 앱은 Apple과 Google의 이 서비스들을 사용할 수 있습니다. 웹 게임과 GitHub에서 받은 앱은 이 가운데 어느 것도 사용하지 않습니다. 게임이 그곳으로 보내는 것은 저희에게 오지 않습니다.
 privacy.connect.center: Game Center
-privacy.connect.center.text: iPhone과 iPad에 해당합니다. 이용자가 게임에서 ‘업적’, ‘리더보드’ 또는 Game Center 스위치를 탭하거나, Apple Games 앱에서 ‘이번 주의 별’로 들어온 뒤에만 연결합니다. 그때부터 게임은 시작할 때마다 연결합니다. 게임은 이용자가 달성한 것, 점수, ‘이번 주의 별’의 모든 결과를 Apple에 보냅니다. 이 결과는 도전 과제에도 반영됩니다. Apple은 이용자가 언제 게임을 하는지도 알게 됩니다.
+privacy.connect.center.text: iPhone과 iPad에 해당합니다. 이용자가 게임에서 ‘업적’, ‘리더보드’ 또는 ‘연결’을 탭한 뒤에만 연결합니다. 그 전에 게임은 Apple에 무엇을 보내는지 짧게 알려 줍니다. Apple Games 앱에서 들어올 때도 게임이 먼저 물어봅니다. 탭한 때부터 게임은 시작할 때마다 연결합니다. 게임은 이용자가 달성한 것, 점수, ‘이번 주의 별’의 모든 결과를 Apple에 보냅니다. 이 결과는 도전 과제에도 반영됩니다. Apple은 이용자가 언제 게임을 하는지도 알게 됩니다.
 privacy.connect.cloud: iCloud
-privacy.connect.cloud.text: iPhone과 iPad에 해당합니다. iCloud가 켜져 있으면 게임이 스스로 진행 상황의 사본을 그곳에 저장하고 최신 상태로 유지합니다. 이용자의 모든 기기에서 진행 상황이 같도록 하기 위해서입니다. 기기마다 정해지는 무작위 번호와, 한 번 연결한 뒤에는 이용자의 Game Center ID도 함께 저장됩니다. 이 데이터는 이용자와 Apple만 가지고 있습니다.
+privacy.connect.cloud.text: iPhone과 iPad에 해당합니다. iCloud가 켜져 있으면 iCloud 저장은 자동으로 시작되며, 게임은 이용자에게 묻지 않습니다. 게임은 진행 상황의 사본을 그곳에 저장하고 최신 상태로 유지합니다. 이용자의 모든 기기에서 진행 상황이 같도록 하기 위해서입니다. 이 저장은 끌 수 있으며, 방법은 아래에 있습니다. 기기마다 정해지는 무작위 번호와, 한 번 연결한 뒤에는 이용자의 Game Center ID도 함께 저장됩니다. 이 데이터는 이용자와 Apple만 가지고 있습니다.
 privacy.connect.play: Play 게임즈
-privacy.connect.play.text: Android에서, Google Play에서 받은 앱에만 해당합니다. 이용자가 게임에서 ‘업적’, ‘리더보드’ 또는 Play 게임즈 스위치를 탭한 뒤에만 연결합니다. 그때부터 게임은 시작할 때마다 연결합니다. 게임은 이용자가 달성한 것, 점수, ‘이번 주의 별’의 모든 결과, 진행 상황의 사본을 Google에 보냅니다. 사본에는 어디까지 진행했는지 알려 주는 한 줄, 게임을 한 시간, 화면 이미지가 함께 들어갑니다. 그때부터 앱에 들어 있는 Google의 라이브러리도 자신이 어떻게 사용되는지와 어떤 오류가 생기는지를 스스로 보냅니다. Google은 이를 자사 제품을 개선하는 데 사용합니다.
+privacy.connect.play.text: Android에서, Google Play에서 받은 앱에만 해당합니다. 이용자가 게임에서 ‘업적’, ‘리더보드’ 또는 ‘연결’을 탭한 뒤에만 연결합니다. 그 전에 게임은 Google에 무엇을 보내는지 짧게 알려 줍니다. 탭한 때부터 게임은 시작할 때마다 연결합니다. 게임은 이용자가 달성한 것, 점수, ‘이번 주의 별’의 모든 결과, 진행 상황의 사본을 Google에 보냅니다. 사본에는 어디까지 진행했는지 알려 주는 한 줄, 게임을 한 시간, 화면 이미지가 함께 들어갑니다. 그때부터 앱에 들어 있는 Google의 라이브러리도 자신이 어떻게 사용되는지와 어떤 오류가 생기는지를 스스로 보냅니다. Google은 이를 자사 제품을 개선하는 데 사용합니다.
 privacy.connect.device: 이용자의 기기에서
 privacy.connect.device.text: 게임은 처음 연결한 플레이어의 ID와 아직 보내지 못한 결과를 기억합니다. 그래서 다른 사람의 진행 상황이 이용자의 진행 상황과 섞이지 않습니다.
 privacy.connect.seen: 볼 수 있는 사람
 privacy.connect.seen.text: 리더보드에서 다른 플레이어가 이용자의 이름, 사진, 점수를 볼 수 있습니다. 그 밖에 무엇을 볼 수 있는지는 Game Center 설정과 이용자의 Play 게임즈 프로필 설정에서 정합니다. 저희가 리더보드에서 보는 것은 다른 플레이어가 보는 것과 같으며, 저희는 사본을 보관하지 않습니다.
 privacy.connect.end: 중단 방법
-privacy.connect.end.text: Game Center와 Play 게임즈: 게임 설정에 있는 스위치로 중단합니다. 그때부터 게임은 그곳에 더 이상 아무것도 보내지 않으며, 다음에 시작할 때 연결하지 않습니다. Android에서는 앱을 종료하면 Google의 라이브러리가 완전히 멈춥니다. iCloud: 기기의 설정에서 중단합니다.
+privacy.connect.end.text: Game Center와 Play 게임즈: 게임 설정에 있는 스위치로 중단합니다. 그때부터 게임은 그곳에 더 이상 아무것도 보내지 않으며, 다음에 시작할 때 연결하지 않습니다. Android에서는 앱을 종료하면 Google의 라이브러리가 완전히 멈춥니다. iCloud: 기기의 설정을 열고 자신의 이름과 iCloud를 차례로 탭한 다음 Krateron 항목을 끕니다. 그 뒤에도 기기에 있는 진행 상황으로 계속 게임할 수 있습니다.
 privacy.connect.delete: 삭제 방법
 privacy.connect.delete.text: Play 게임즈: 게임 하나의 데이터나 프로필 전체를 [Google의 안내]({delete})에 따라 삭제할 수 있습니다. Game Center: Apple은 이용자에게 Apple 계정이 있는 동안 데이터를 보관합니다. iCloud나 Play 게임즈에 있는 진행 상황의 사본은 앱을 삭제해도 남습니다. 사본을 비우려면 iCloud가 켜져 있거나 Play 게임즈가 연결된 상태에서 게임 설정을 열고 게임을 새로 시작하면 됩니다. 그때 나오는 질문에 이용자의 모든 기기에 적용되는지가 적혀 있습니다. 업적과 점수는 남습니다.
 privacy.connect.law: Game Center와 Play 게임즈에는 이용자의 동의가 필요합니다. 이용자는 탭함으로써 동의합니다(TDDDG 제25조 제1항, GDPR 제6조 제1항 (a)호). 동의는 스위치로 언제든지 철회할 수 있습니다. 철회하기 전에 보낸 것은 계속 적법합니다(GDPR 제7조 제3항). 이용자가 16세 미만이면 부모가 동의해야 합니다(GDPR 제8조). 더 낮은 나이를 정한 나라도 있습니다.
-privacy.connect.law.cloud: iCloud에 있는 사본은 진행 상황이 사라지지 않게 하고, 이용자의 다른 기기로 진행 상황을 옮겨 줍니다. 이는 저희와 이용자의 정당한 이익입니다(GDPR 제6조 제1항 (f)호). 법은 이에 대한 동의를 요구하지 않습니다(TDDDG 제25조 제2항 제2호).
+privacy.connect.law.cloud: iCloud에 있는 사본은 진행 상황이 사라지지 않게 하고, 이용자의 다른 기기로 진행 상황을 옮겨 줍니다. 이는 저희와 이용자의 정당한 이익입니다(GDPR 제6조 제1항 (f)호). 그래서 저희는 동의를 구하지 않으며, TDDDG 제25조 제2항 제2호를 근거로 합니다.
 privacy.connect.who: Apple과 Google이 데이터로 하는 일은 각 회사의 책임입니다. 유럽경제지역에서는 Apple Distribution International Limited(아일랜드)와 Google Ireland Limited(Gordon House, Barrow Street, Dublin 4, 아일랜드)가 책임을 집니다. 두 회사는 미국 등 다른 나라에서도 데이터를 처리할 수 있습니다:
 privacy.connect.apple: [Game Center 및 개인정보 보호]({center}), [Apple 개인정보 처리방침]({policy})
 privacy.connect.google: [Google 개인정보 처리방침]({google})
@@ -92,6 +92,7 @@ privacy.stores.text: 앱은 Apple이나 Google에서 받습니다. 두 회사가
 privacy.stores.apple: [App Store 및 개인정보 보호]({apple})
 privacy.stores.google: [Google 개인정보 처리방침]({google})
 privacy.stores.show: 두 회사는 게임을 몇 명이 다운로드했는지 저희에게 보여 줍니다. 기기가 이런 데이터를 개발자와 공유하도록 이용자가 허용한 경우에는 비정상 종료 보고서와 게임을 얼마나 자주 사용하는지도 보여 줍니다. 이용자가 누구인지는 알려 주지 않습니다. 저희는 이 정보를 게임을 고치고 개선하는 데에만 사용하며, 이는 저희의 정당한 이익입니다(GDPR 제6조 제1항 (f)호). 저희는 사본을 보관하지 않습니다. 이 정보는 Apple과 Google이 보관하는 동안 두 회사에 남아 있습니다.
+privacy.stores.test: 출시 전의 버전을 테스트하면 Apple과 Google이 저희에게 더 많은 것을 보여 줍니다. TestFlight를 통해 저희는 이용자의 기기, 게임을 얼마나 자주 하는지, 비정상 종료, 이용자가 그곳에서 저희에게 쓴 내용을 봅니다. 저희가 메일로 초대했다면 이름과 이메일 주소도 보이며, 공개 링크로 참여했다면 이용자가 그곳에서 저희에게 글을 쓸 때 이메일 주소를 입력한 경우에만 그 주소가 보입니다. Google Play 테스트에서는 이용자의 Google 이메일 주소가 저희 테스터 목록에 있을 수 있습니다. 저희는 이 모든 것을 테스트에만 사용하며, 이는 저희의 정당한 이익입니다(GDPR 제6조 제1항 (f)호). 저희에게 연락하시면 목록에서 삭제합니다.
 privacy.stores.review: 이용자가 쓴 리뷰는 그곳에서 정한 이름으로 공개됩니다.
 
 privacy.site: 이 웹사이트와 웹 게임
@@ -113,7 +114,7 @@ privacy.write.github: GitHub
 privacy.write.github.text: 그곳에 쓴 이슈는 공개됩니다. 해당 사이트의 책임은 GitHub, Inc.에 있습니다: [GitHub 개인정보 처리방침]({github}).
 
 privacy.rights: 이용자의 권리
-privacy.rights.text: {mail} 주소로 메일을 보내 주십시오. 이용자는 저희가 가진 이용자에 관한 데이터를 요청하고(GDPR 제15조), 그 데이터의 정정(제16조), 삭제(제17조), 처리 제한(제18조)을 요구하며, 가져갈 수 있는 형식으로 받을 수 있습니다(제20조). 저희에게 연락한 적이 없다면, 이용자와 연결할 수 있는 정보가 저희에게 없을 가능성이 매우 큽니다.
+privacy.rights.text: {mail} 주소로 메일을 보내 주십시오. 이용자는 저희가 가진 이용자에 관한 데이터를 요청하고(GDPR 제15조), 그 데이터의 정정(제16조), 삭제(제17조), 처리 제한(제18조)을 요구하며, 가져갈 수 있는 형식으로 받을 수 있습니다(제20조). 저희에게 연락한 적도, 테스트에 참여한 적도 없다면, 이용자와 연결할 수 있는 정보가 저희에게 없을 가능성이 매우 큽니다.
 privacy.rights.free: 저희에게 데이터를 제공할 의무는 없습니다. 여기에서 이용자에 관한 결정을 기계가 내리는 일은 없습니다.
 privacy.rights.complain: 이용자가 사는 곳이나 저희가 있는 곳의 데이터 보호 감독기관에 민원을 제기할 수 있습니다. 저희가 있는 곳의 기관: Berliner Beauftragte für Datenschutz und Informationsfreiheit, Alt-Moabit 59-61, 10555 Berlin, 독일, {authority}.
 

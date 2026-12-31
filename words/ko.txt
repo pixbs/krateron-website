@@ -45,7 +45,7 @@ imprint.letters: 글자
 imprint.letters.text: 일본어, 한국어, 중국어 글자는 TakWolf의 Fusion Pixel Font로 만들었습니다. 이 글꼴의 라이선스는 [SIL Open Font License 1.1]({licence})입니다.
 
 privacy.title: Krateron 개인정보 처리방침
-privacy.description: Krateron은 이용자 데이터를 저희에게 보내지 않으며, 저희 쪽 계정도 광고도 추적도 없습니다. 게임이 저장하는 것, Apple, Google이 받는 것, 이용자 권리.
+privacy.description: Krateron은 이용자 데이터를 저희에게 보내지 않으며, 저희 쪽 계정, 광고, 추적이 없습니다. 게임이 저장하는 것, Apple과 Google이 받는 것, 이용자 권리.
 privacy.name: 개인정보 처리방침
 privacy.date: 2026년 12월 31일 기준. iPhone, iPad, Android, 웹의 게임 Krateron과 이 웹사이트 krateron.com에 대한 내용입니다.
 privacy.short: 이 게임은 이용자에 관한 데이터를 저희에게 보내지 않습니다. 광고, 구매, 추적이 없고, 저희 쪽에 만드는 계정이나 저희가 내는 통계도 없습니다. 버전 1.5부터는 이용자가 원하면 게임을 Game Center나 Play 게임즈에 연결할 수 있습니다.

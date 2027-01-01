@@ -12,7 +12,7 @@ home.genre: Strategi bergiliran
 
 home.line: Strategi bergiliran di sebuah planet kecil.
 home.short: Kuasai lahan, gali bijih, rebut markas lawan.
-badge.soon: Segera
+badge.test: Versi uji coba
 badge.web: Versi terbaru
 
 link.privacy: Privasi
@@ -29,6 +29,8 @@ support.description: Ada yang salah atau kurang jelas di Krateron? Kirim email a
 support.name: Bantuan
 support.write: Ada yang salah atau kurang jelas? Tulis ke {mail}. Sebutkan juga perangkat yang kamu pakai untuk bermain.
 support.issue: Kamu juga bisa membuat laporan di [GitHub]({issues}). Laporan itu terbuka untuk umum.
+support.android: Uji coba di Android
+support.android.text: Tulis ke {mail} dan sebutkan akun Google di ponselmu. Kami memasukkannya ke daftar dan membalasmu. Setelah itu kamu bisa ikut lewat [Google Play]({android}).
 support.progress: Progresmu
 support.progress.text: Progresmu tersimpan di perangkatmu. Mulai versi 1.5, progresmu juga bisa ada di iCloud milikmu atau, jika kamu menghubungkannya, di Play Game. Kami tidak bisa melihatnya atau mengembalikannya.
 

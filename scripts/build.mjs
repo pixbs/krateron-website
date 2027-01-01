@@ -21,6 +21,7 @@ const places = (language) => ({
   authority: mail('mailbox@datenschutz-berlin.de'),
   home: `${root(language)}/`,
   issues: 'https://github.com/pixbs/krateron-strategy/issues',
+  android: 'https://play.google.com/apps/testing/co.dimm.krateron',
   apple: `https://www.apple.com/legal/privacy/data/${APPLE[language] ?? written(language).toLowerCase()}/app-store/`,
   center: `https://www.apple.com/legal/privacy/data/${APPLE[language] ?? written(language).toLowerCase()}/game-center/`,
   policy: 'https://www.apple.com/legal/privacy/',

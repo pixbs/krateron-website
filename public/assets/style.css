@@ -79,15 +79,11 @@ details nav a:hover { text-decoration: underline; }
 .room { display: none; }
 .badges { pointer-events: auto; width: max-content; min-width: calc(162 * var(--k)); margin-top: calc(18 * var(--k)); display: flex; flex-direction: column; gap: calc(6 * var(--k)); }
 
-/* A badge that leads somewhere is snow, one that does not yet is night. */
 .badge { display: block; padding: var(--k); background: var(--snow); color: var(--night); text-decoration: none; }
 .badge > span { display: flex; align-items: center; gap: calc(11 * var(--k)); height: calc(34 * var(--k)); padding: 0 calc(12 * var(--k)); background: var(--snow); }
 .badge svg { width: calc(20 * var(--k)); height: calc(20 * var(--k)); fill: currentColor; shape-rendering: crispEdges; }
 .badge b, .badge i { display: block; font: calc(13 * var(--k)) / calc(13 * var(--k)) var(--face); }
 .badge i { color: var(--shade); }
-div.badge { background: var(--shade); color: var(--quiet); }
-div.badge > span { background: var(--night); }
-div.badge i { color: inherit; }
 a.badge:hover > span, a.badge:focus-visible > span { background: var(--night); }
 a.badge:hover, a.badge:focus-visible { color: var(--snow); outline: 0; }
 a.badge:hover i, a.badge:focus-visible i { color: var(--quiet); }

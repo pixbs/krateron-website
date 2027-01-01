@@ -12,7 +12,7 @@ home.genre: Sıra tabanlı strateji
 
 home.line: Küçük bir gezegende sıra tabanlı strateji.
 home.short: Toprak al, cevher çıkar, rakiplerin üslerini ele geçir.
-badge.soon: Yakında
+badge.test: Test sürümü
 badge.web: En son sürüm
 
 link.privacy: Gizlilik
@@ -29,6 +29,8 @@ support.description: Krateron'da yanlış ya da anlaşılmayan bir şey mi var? 
 support.name: Destek
 support.write: Yanlış ya da anlaşılmayan bir şey mi var? {mail} adresine yaz. Hangi cihazda oynadığını da belirt.
 support.issue: İstersen [GitHub]({issues}) üzerinde de bildirebilirsin. Orada yazdıkların herkese açıktır.
+support.android: Android'de test
+support.android.text: {mail} adresine yaz ve telefonunda kullandığın Google hesabını belirt. Hesabını listeye ekleyip sana yanıt veririz. Sonra [Google Play]({android}) üzerinden teste katılabilirsin.
 support.progress: İlerlemen
 support.progress.text: Cihazında kayıtlıdır. 1.5 sürümünden itibaren iCloud'unda veya, oyunu bağlarsan, Play Games'te de bulunabilir. Biz onu göremeyiz, geri de getiremeyiz.
 

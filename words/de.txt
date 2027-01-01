@@ -12,7 +12,7 @@ home.genre: Rundenstrategie
 
 home.line: Rundenstrategie auf einem kleinen Planeten.
 home.short: Nimm Land, bohr nach Erz, hol dir die Basen der Gegner.
-badge.soon: Bald
+badge.test: Testversion
 badge.web: Neueste Version
 
 link.privacy: Datenschutz
@@ -29,6 +29,8 @@ support.description: In Krateron stimmt etwas nicht oder ist unklar? Schreib uns
 support.name: Support
 support.write: Etwas stimmt nicht oder ist unklar? Schreib an {mail}. Sag dazu, auf welchem Gerät du spielst.
 support.issue: Du kannst auch ein Issue auf [GitHub]({issues}) eröffnen. Es ist öffentlich.
+support.android: Test auf Android
+support.android.text: Schreib an {mail} und nenne uns das Google-Konto, das du auf deinem Handy nutzt. Wir setzen es auf die Liste und antworten dir. Danach kannst du über [Google Play]({android}) mitmachen.
 support.progress: Dein Spielstand
 support.progress.text: Er ist auf deinem Gerät gespeichert. Ab Version 1.5 kann er auch in deiner iCloud liegen oder, wenn du dich verbindest, bei Play Spiele. Wir können ihn weder sehen noch wiederherstellen.
 

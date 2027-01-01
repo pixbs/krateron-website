@@ -20,8 +20,8 @@ home.genre: Turn-based strategy
 # The first page. The first line is large, two rows of 20 letters are best, three are the most.
 home.line: Turn-based strategy on a small planet.
 home.short: Claim land, drill ore, take their bases.
-# The second row of a badge, below App Store, Google Play and Web. 17 letters at most.
-badge.soon: Soon
+# The second row of a badge, below the device and Web. 17 letters at most.
+badge.test: Test version
 badge.web: Latest version
 
 # Links in the footer, one word each if the language has it.
@@ -39,6 +39,8 @@ support.description: Something in Krateron is wrong or unclear? Write us a mail 
 support.name: Support
 support.write: Something is wrong or unclear? Write to {mail}. Say which device you play on.
 support.issue: You can also open an issue on [GitHub]({issues}). It is public.
+support.android: Test on Android
+support.android.text: Write to {mail} and tell us which Google account you use on your phone. We put it on the list and write back. Then you can join at [Google Play]({android}).
 support.progress: Your progress
 support.progress.text: It is saved on your device. From version 1.5 on it can also be in your iCloud or, if you connect it, in Play Games. We cannot see it or bring it back.
 

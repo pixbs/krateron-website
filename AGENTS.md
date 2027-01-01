@@ -37,7 +37,7 @@ Branch `<type>/<issue>-<slug>` from `main`. Build only what the issue lists. Loo
 | How it goes online | Cloudflare, Worker `krateron-website`, Settings, Builds. No build command. Deploy: `npx --yes wrangler@4.177.0 deploy && node scripts/live.mjs https://krateron.com`. Preview: `npx --yes wrangler@4.177.0 preview` |
 | Set by hand for the domain at Cloudflare | Redirect rule from www to krateron.com, with a record for www. "Always Use HTTPS" is on. Web Analytics must stay off: the privacy policy says there are no statistics |
 
-A badge that leads nowhere yet is a `div`. With the release it becomes a link: the comment in `pages/index.html` says how.
+A badge leads to the test until the game is in that store: the comment in `pages/index.html` says what changes then.
 
 ## Languages
 

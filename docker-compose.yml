@@ -1,0 +1,17 @@
+# The local sandbox database. Postgres 17, as on Neon; host port 5436, next to Dimm OS on 5434 and Ester on 5435.
+name: krateron-website
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: krateron
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - '5436:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:

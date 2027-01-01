@@ -1,0 +1,495 @@
+/* A link, and a button that is as quiet as one. */
+.link {
+  position: relative;
+  display: inline-block;
+}
+
+/* Room to hit that is not seen, so a short line of words is still a target large enough. */
+.link::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: max(100%, var(--target));
+  translate: 0 -50%;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--underline);
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  transition: transform var(--d-3) var(--ease-arrive);
+}
+
+.link:is(:hover, :focus-visible)::after {
+  transform: none;
+  transform-origin: 0 50%;
+}
+
+/* A link that stands alone is bold, and its mark stays with its last word. */
+.link-on {
+  font: var(--f-link);
+  font-weight: bold;
+}
+
+.link-on.note {
+  font: var(--f-note);
+  font-weight: bold;
+}
+
+.link-on > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  white-space: nowrap;
+}
+
+.link-on svg {
+  flex: none;
+  width: var(--arrow);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--stroke);
+}
+
+/* A link within running text shows itself. */
+.prose a {
+  text-decoration: underline;
+  text-decoration-thickness: var(--underline);
+  text-underline-offset: var(--border-focus);
+}
+
+.prose a:hover {
+  text-decoration-color: var(--accent);
+}
+
+.button {
+  --ground: var(--accent);
+  --sweep: var(--ink);
+  --text-over: var(--paper);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--control);
+  padding: 0 var(--s-4);
+  border-radius: var(--radius);
+  background: var(--ground);
+  color: var(--ink);
+  font: var(--f-link);
+  font-weight: bold;
+  transition:
+    color var(--d-2) ease,
+    transform var(--d-1) var(--ease-arrive);
+}
+
+.button[data-pale] {
+  --ground: var(--sky-1);
+  --sweep: var(--accent);
+  --text-over: var(--ink);
+}
+
+.button[data-pale]:focus-visible {
+  outline-color: var(--ground);
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sweep);
+  transform: translateY(101%);
+  transition: transform var(--d-3) var(--ease-arrive);
+}
+
+.button > span {
+  position: relative;
+  display: block;
+  transition: transform var(--d-3) var(--ease-arrive);
+}
+
+.button > span::after {
+  content: attr(data-text) / '';
+  position: absolute;
+  inset: 0 auto auto 0;
+  white-space: nowrap;
+  transform: translateY(240%);
+}
+
+.button:hover {
+  color: var(--text-over);
+}
+
+.button:hover::before {
+  transform: none;
+}
+
+.button:hover > span {
+  transform: translateY(-240%);
+}
+
+.button:active {
+  transform: scale(0.97);
+}
+
+.button[aria-disabled='true'] {
+  cursor: progress;
+}
+
+/* Only a word longer than its whole line is divided. */
+.word {
+  display: inline-block;
+  overflow: clip;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  padding: var(--word-top) var(--word-side) var(--word-foot);
+  margin: calc(var(--word-top) * -1) calc(var(--word-side) * -1) calc(var(--word-foot) * -1);
+}
+
+.word > span {
+  display: inline-block;
+}
+
+.figure {
+  display: flex;
+  align-items: flex-end;
+  overflow: clip;
+  height: var(--cap);
+  margin-left: calc(var(--pull) / 2);
+  padding-right: var(--word-side);
+  font: var(--f-display);
+  font-size: min(var(--size, var(--t-figure)), (100cqi - 2 * var(--edge)) / var(--fit));
+  line-height: var(--lh-figure);
+  letter-spacing: var(--ls-title);
+  white-space: nowrap;
+}
+
+.figure > span {
+  height: var(--cap);
+}
+
+.figure[data-deep],
+.figure[data-deep] > span {
+  height: auto;
+  line-height: var(--lh-deep);
+}
+
+.picture {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--radius);
+  background: var(--sky-3);
+}
+
+.picture > span {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--d-5) var(--ease-arrive);
+}
+
+.picture img {
+  position: absolute;
+  inset: -6% auto auto 0;
+  width: 100%;
+  height: var(--picture-over);
+  object-fit: cover;
+}
+
+.picture:hover > span {
+  transform: scale(1.055);
+}
+
+/* A screenshot stands whole on a field of colour, with room around it. */
+.screenshot {
+  position: relative;
+  overflow: clip;
+  border-radius: var(--radius);
+  background: var(--sky-2);
+}
+
+.screenshot > span {
+  position: absolute;
+  inset: var(--s-4);
+}
+
+.screenshot img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (width <= 600px) {
+  .screenshot [data-on='wide'] {
+    display: none;
+  }
+}
+
+@media (width > 600px) {
+  .screenshot [data-on='phone'] {
+    display: none;
+  }
+}
+
+.switch {
+  flex: none;
+  width: var(--switch-w);
+  height: var(--switch-h);
+  padding: calc(var(--switch-gap) - var(--border-edge));
+  border: var(--border-edge) solid var(--ink);
+  background: var(--paper);
+  transition: background-color var(--d-2) var(--ease-arrive);
+}
+
+.switch > span {
+  display: block;
+  aspect-ratio: 1;
+  height: 100%;
+  background: var(--ink);
+  transition:
+    translate var(--d-3) var(--ease-arrive),
+    background-color var(--d-2) ease;
+}
+
+.switch[aria-checked='true'] {
+  background: var(--ink);
+}
+
+.switch[aria-checked='true'] > span {
+  background: var(--accent);
+  translate: calc(var(--switch-w) - 2 * var(--switch-gap) - 100%) 0;
+}
+
+.switch:hover > span {
+  background: var(--accent);
+}
+
+/* A field stands on a line, and fills with a deeper blue once it holds something. */
+.field {
+  --row: var(--field);
+
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--sky-1);
+  outline: 0 solid var(--ink);
+  transition: outline-width var(--d-1) var(--ease-arrive);
+}
+
+.field::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--sky-2);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform var(--d-3) var(--ease-arrive);
+}
+
+.field:hover::before {
+  transform: scaleX(0.034);
+}
+
+.field:has(:is(input, textarea):not(:placeholder-shown), option:checked:not([value='']))::before {
+  transform: none;
+}
+
+.field:focus-within {
+  outline-width: var(--border-focus);
+}
+
+/* What is at fault ends in a mark, so it is seen without its colour. */
+:is(.field, .check):has([aria-invalid])::after {
+  content: '!';
+  content: '!' / '';
+  display: grid;
+  grid-auto-rows: var(--row, 100%);
+  place-items: center;
+  flex: none;
+  width: var(--mark);
+  min-height: var(--mark);
+  background: var(--ink);
+  color: var(--accent);
+  font: var(--f-name);
+}
+
+.field::after {
+  position: absolute;
+  inset: 0 0 0 auto;
+}
+
+.field label {
+  position: absolute;
+  top: var(--label-rest);
+  left: var(--s-3);
+  font: var(--f-link);
+  line-height: var(--lh-flat);
+  transform-origin: 0 50%;
+  translate: 0 -50%;
+  pointer-events: none;
+  transition:
+    top var(--d-2) var(--ease-arrive),
+    scale var(--d-2) var(--ease-arrive);
+}
+
+.field :is(:focus, :not(:placeholder-shown), select) + label {
+  top: var(--label-up);
+  scale: 0.762;
+}
+
+.field :is(input, textarea, select) {
+  display: block;
+  width: 100%;
+  height: var(--field);
+  padding: var(--field-top) var(--s-3) 0;
+  border: var(--border);
+  border-bottom: var(--border-edge) solid;
+  border-radius: var(--radius);
+  background: transparent;
+  color: inherit;
+  font: var(--f-link);
+  font-weight: var(--fw-typed);
+  outline: 0;
+}
+
+.field [aria-invalid] {
+  width: calc(100% - var(--mark));
+}
+
+.field [aria-invalid] + label {
+  right: calc(var(--mark) + var(--s-1));
+}
+
+/* The fault in words, in the corner the label leaves free, so that nothing moves. */
+.field .fault {
+  position: absolute;
+  top: var(--label-up);
+  right: calc(var(--mark) + var(--s-3));
+  font: var(--f-note);
+  font-weight: bold;
+  line-height: var(--lh-flat);
+  translate: 0 -50%;
+  pointer-events: none;
+}
+
+/* Beside a box to tick, the words go before its mark. */
+.check .fault {
+  margin-left: auto;
+  font: var(--f-note);
+  font-weight: bold;
+}
+
+.field textarea {
+  height: var(--field-text);
+  padding-bottom: var(--s-2);
+  resize: none;
+}
+
+/* Without the arrow of the browser, a list starts where the other fields do. */
+.field select {
+  appearance: none;
+  padding-right: calc(var(--s-3) + var(--arrow) + var(--s-1));
+  text-overflow: ellipsis;
+  background: conic-gradient(from -45deg at bottom, currentColor 90deg, transparent 0) no-repeat
+    calc(100% - var(--s-3)) 50% / var(--arrow) calc(var(--arrow) / 2);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--control);
+}
+
+.check input {
+  flex: none;
+  width: var(--tick);
+  height: var(--tick);
+  margin: 0;
+  appearance: none;
+  display: grid;
+  place-items: center;
+  border: var(--border-edge) solid;
+  border-radius: var(--radius);
+  color: inherit;
+}
+
+.check:hover input {
+  background: var(--sky-2);
+}
+
+.check input:checked {
+  background: var(--ink);
+}
+
+.check input:checked::before {
+  content: '';
+  width: calc(var(--tick) * 0.3);
+  height: calc(var(--tick) * 0.6);
+  border: solid var(--accent);
+  border-width: 0 var(--border-focus) var(--border-focus) 0;
+  translate: 0 -10%;
+  rotate: 45deg;
+}
+
+/* A forced palette takes away what is drawn as a ground: the knob and the arrow. */
+@media (forced-colors: active) {
+  .switch > span {
+    --ink: ButtonText;
+    --accent: ButtonText;
+
+    forced-color-adjust: none;
+  }
+
+  .field select {
+    appearance: auto;
+  }
+}
+
+/* Which slide of a row shows, and the arrows to the next ones; organisms.css shows them where they work. */
+.pager {
+  display: none;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.pager > p {
+  flex: 1;
+  padding-right: var(--s-2);
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: var(--control);
+  height: var(--control);
+  background: var(--ink);
+  color: var(--paper);
+  outline-color: var(--ink);
+  transition:
+    background-color var(--d-2) ease,
+    color var(--d-2) ease;
+}
+
+.arrow > svg {
+  width: var(--tick);
+}
+
+.arrow:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+.arrow[aria-disabled] {
+  background: var(--sky-1);
+  color: var(--sky-4);
+  cursor: default;
+}

@@ -1,0 +1,52 @@
+.description {
+  display: grid;
+  grid-template-columns: minmax(0, 38.2fr) minmax(0, 61.8fr);
+  column-gap: var(--s-4);
+  align-items: start;
+}
+
+@media screen and (width > 860px) {
+  .description > .head {
+    position: sticky;
+    top: min(var(--s-6), 20vh);
+  }
+}
+
+/* In the last column, which on a tablet is the only one. */
+.description__text {
+  grid-column: -2 / -1;
+  display: grid;
+  gap: var(--s-6);
+}
+
+.description__text > ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-5) var(--s-4);
+}
+
+.description__text li:only-child {
+  grid-column: 1 / -1;
+}
+
+.description__text .name {
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+@media (width <= 860px) {
+  .description {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: var(--s-5);
+  }
+}
+
+@media (width <= 600px) {
+  .description {
+    row-gap: var(--s-3);
+  }
+
+  .description__text > ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

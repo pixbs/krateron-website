@@ -12,7 +12,7 @@ home.genre: ターン制戦略ゲーム
 
 home.line: 小さな星で戦う、~ターン制の~戦略ゲーム。
 home.short: 土地を取り、鉱石を掘り、敵の基地を奪う。
-badge.soon: 近日公開
+badge.test: テスト版
 badge.web: 最新版
 
 link.privacy: プライバシー
@@ -29,6 +29,8 @@ support.description: Krateronの不具合や分からないことは、メール
 support.name: サポート
 support.write: 不具合や分からないことがあれば、{mail}までお知らせください。遊んでいる端末の種類も書いてください。
 support.issue: [GitHub]({issues})でIssueを立てることもできます。内容は公開されます。
+support.android: Android版の~テスト
+support.android.text: お使いの端末のGoogleアカウントを{mail}までお知らせください。リストに登録して、メールで返信します。そのあと[Google Play]({android})から参加できます。
 support.progress: ゲームの~進行状況
 support.progress.text: お使いの端末に保存されます。バージョン1.5からは、iCloudにも、またはPlay ゲームに接続した場合はPlay ゲームにも保存されることがあります。こちらから見ることも、元に戻すこともできません。
 

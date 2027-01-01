@@ -12,7 +12,7 @@ home.genre: 回合制策略遊戲
 
 home.line: 小星球上的~回合制~策略遊戲。
 home.short: 佔領土地，開採礦石，拿下對手的基地。
-badge.soon: 即將推出
+badge.test: 測試版
 badge.web: 最新版本
 
 link.privacy: 隱私權
@@ -29,6 +29,8 @@ support.description: Krateron有問題，或是哪裡不清楚嗎？寫信給我
 support.name: 技術支援
 support.write: 遇到問題，或是哪裡不清楚嗎？請寫信到{mail}，並告訴我們你用什麼裝置玩。
 support.issue: 你也可以在[GitHub]({issues})上回報問題，內容是公開的。
+support.android: Android測試
+support.android.text: 請寫信到{mail}，並告訴我們你手機上的Google帳號。我們會把它加入名單，並回信給你。之後就可以在[Google Play]({android})上參加測試。
 support.progress: 你的進度
 support.progress.text: 進度會存在你的裝置上。從1.5版開始，也可能存到你的iCloud；如果你連接了Play Games，則會存到Play Games。我們看不到，也無法復原。
 

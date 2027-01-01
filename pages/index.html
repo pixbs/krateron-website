@@ -29,15 +29,15 @@
 </div>
 <div class="room"></div>
 <div class="badges">
-<!-- Not in the stores yet. With the release a badge becomes: <a class="badge" href="...">, second line "iPhone and iPad", "Android". -->
-<div class="badge"><span>
+<!-- Until the game is in a store, its badge leads to the test. Then: the address of the store, its name, second line "iPhone and iPad" or "Android". Android tests by a list only, so that badge tells how to get on it. -->
+<a class="badge" href="https://testflight.apple.com/join/TvVjX3HH"><span>
 <svg aria-hidden="true" viewBox="0 0 20 20" fill-rule="evenodd"><path d="M5 0h10v1h1v18h-1v1H5v-1H4V1h1zM8 2v2h4V2zM7 17v1h6v-1z"/></svg>
-<span><b>App Store</b><i>{{badge.soon}}</i></span>
-</span></div>
-<div class="badge"><span>
+<span><b>iPhone, iPad</b><i>{{badge.test}}</i></span>
+</span></a>
+<a class="badge" href="{{root}}/support#android"><span>
 <svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 0h1v1h2v1h1v1h2v1h2v1h1v1h2v1h2v1h1v1h2v2h-2v1h-1v1h-2v1h-2v1h-1v1H9v1H7v1H6v1H4v1H3z"/></svg>
-<span><b>Google Play</b><i>{{badge.soon}}</i></span>
-</span></div>
+<span><b>Android</b><i>{{badge.test}}</i></span>
+</span></a>
 <a class="badge" href="/play/"><span>
 <svg class="star" aria-hidden="true" viewBox="0 0 20 20"><path d="M9 0h2v6h1v1h1v1h1v1h6v2h-6v1h-1v1h-1v1h-1v6H9v-6H8v-1H7v-1H6v-1H0V9h6V8h1V7h1V6h1z"/></svg>
 <span><b>Web</b><i>{{badge.web}}</i></span>

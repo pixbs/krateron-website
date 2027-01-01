@@ -12,7 +12,7 @@ home.genre: Strategia turowa
 
 home.line: Strategia turowa na małej planecie.
 home.short: Zajmuj ziemię, wydobywaj rudę, zabieraj rywalom bazy.
-badge.soon: Wkrótce
+badge.test: Wersja testowa
 badge.web: Najnowsza wersja
 
 link.privacy: Prywatność
@@ -29,6 +29,8 @@ support.description: W grze Krateron coś jest nie tak albo coś jest niejasne? 
 support.name: Pomoc
 support.write: Coś jest nie tak albo coś jest niejasne? Napisz na {mail}. Podaj, na jakim urządzeniu grasz.
 support.issue: Możesz też otworzyć zgłoszenie w serwisie [GitHub]({issues}). Jest publiczne.
+support.android: Testy na Androidzie
+support.android.text: Napisz na {mail} i podaj konto Google, którego używasz w telefonie. Dodamy je do listy i odpiszemy. Potem możesz dołączyć do testów w [Google Play]({android}).
 support.progress: Twoje postępy
 support.progress.text: Są zapisane na twoim urządzeniu. Od wersji 1.5 mogą być też w twoim iCloud albo, jeśli połączysz grę, w Play Games. Nie możemy ich zobaczyć ani przywrócić.
 

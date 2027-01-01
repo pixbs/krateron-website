@@ -59,9 +59,10 @@ for (const language of LANGUAGES) {
     assert.ok(html.startsWith(`<!doctype html>\n<html lang="${written(language)}">`));
     assert.doesNotMatch(html, /\{[a-z{]/);
     one(html, /<h1[ >]([^]*?)<\/h1>/g);
-    for (const [, to] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+    for (const [, to, part] of html.matchAll(/(?:href|src)="(\/[^"#]*)#?([^"]*)"/g)) {
       const found = to === '/play/' || existsSync(file(`.${to}`)) || existsSync(file(`.${to}.html`));
       assert.ok(found, to);
+      if (part) assert.ok(read(`.${to}.html`).includes(` id="${part}"`), `${to}#${part}`);
     }
     // The headers forbid it, and the policy promises that nothing comes from another site.
     assert.doesNotMatch(html, / style=| on[a-z]+=|<script src="http|<link rel="(?:stylesheet|preload|icon)" href="http/);

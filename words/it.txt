@@ -12,7 +12,7 @@ home.genre: Strategia a turni
 
 home.line: Strategia a turni su un piccolo pianeta.
 home.short: Prendi terra, estrai minerale, conquista le loro basi.
-badge.soon: In arrivo
+badge.test: Versione di prova
 badge.web: Ultima versione
 
 link.privacy: Privacy
@@ -29,6 +29,8 @@ support.description: Qualcosa in Krateron non va o non è chiaro? Scrivici un'e-
 support.name: Assistenza
 support.write: Qualcosa non va o non è chiaro? Scrivi a {mail}. Dicci su quale dispositivo giochi.
 support.issue: Puoi anche aprire una segnalazione su [GitHub]({issues}). È pubblica.
+support.android: Prova su Android
+support.android.text: Scrivi a {mail} e dicci quale account Google usi sul telefono. Lo mettiamo nella lista e ti rispondiamo. Poi puoi partecipare alla prova su [Google Play]({android}).
 support.progress: I tuoi progressi
 support.progress.text: Sono salvati sul tuo dispositivo. Dalla versione 1.5 possono essere anche nel tuo iCloud o, se lo colleghi, in Play Games. Non possiamo vederli né recuperarli.
 

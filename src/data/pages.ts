@@ -99,7 +99,11 @@ const asIcon = (upload: null | number | Media | undefined) =>
     ? {
         sizes: upload.width && upload.height ? `${upload.width}x${upload.height}` : undefined,
         type: upload.mimeType ?? undefined,
-        url: upload.url,
+        // Under the site's own address, which next.config.ts leads to the store: no visitor's browser asks another host.
+        url: upload.url.replace(
+          /^https:\/\/[a-z\d]+\.public\.blob\.vercel-storage\.com\//,
+          '/files/',
+        ),
       }
     : null
 

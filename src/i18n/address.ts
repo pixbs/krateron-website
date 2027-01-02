@@ -105,7 +105,7 @@ export function chosen(header: null | string): Language {
 
 // The first segments that belong to the app and not to a page, which no page may take as its slug and the proxy's
 // matcher repeats, since Next.js reads it before any import.
-export const system = ['api', 'admin', '_next', 'assets', 'play', 'send']
+export const system = ['api', 'admin', '_next', 'assets', 'files', 'play', 'send']
 
 // A link written in the admin stays in the language it is read in, unless it names a language, a file (a dot), the app or another host; a draft may have none yet.
 export function toHref(language: Language, url: null | string | undefined): string {

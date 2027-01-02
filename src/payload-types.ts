@@ -307,13 +307,16 @@ export interface Page {
  * via the `definition` "HeroBlock".
  */
 export interface HeroBlock {
+  /**
+   * In large capitals. Without it: the title of the page.
+   */
   heading?: string | null;
   /**
    * Its name in a link: “work” is reached by /#work.
    */
   anchor?: string | null;
   /**
-   * The first one is large.
+   * The first one is large, the last one quiet.
    */
   lines?:
     | {
@@ -332,9 +335,14 @@ export interface HeroBlock {
          * A page of this site starts with /, without a language.
          */
         url: string;
+        icon?: ('none' | 'phone' | 'android' | 'star') | null;
         id?: string | null;
       }[]
     | null;
+  /**
+   * What moves behind the words.
+   */
+  scene?: ('none' | 'planet') | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'hero';
@@ -853,8 +861,10 @@ export interface HeroBlockSelect<T extends boolean = true> {
         label?: T;
         note?: T;
         url?: T;
+        icon?: T;
         id?: T;
       };
+  scene?: T;
   id?: T;
   blockName?: T;
 }

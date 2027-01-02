@@ -1,9 +1,10 @@
 import type { GlobalConfig } from 'payload'
 
 import { signedIn, signedInOrSite } from '@/access'
-import { picture, url } from '@/fields/block'
+import { url } from '@/fields/block'
 import { revalidateGlobal } from '@/hooks/revalidate'
 import { forAgents } from '@/mcp'
+import { siteSeo } from '@/seo/fields'
 
 // The values every page shares. One document that saves directly.
 export const Site: GlobalConfig = {
@@ -46,10 +47,7 @@ export const Site: GlobalConfig = {
         },
       ],
     },
-    picture({
-      name: 'share',
-      description: 'The picture of a shared link for a page without its own, cut to 1200 by 630.',
-    }),
+    ...siteSeo,
   ],
   hooks: { afterChange: [revalidateGlobal] },
   versions: false,

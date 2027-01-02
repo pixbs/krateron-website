@@ -19,6 +19,8 @@ const words: Dictionary = {
   },
   lost: {
     title: '迷失太空',
+    tab: '页面不存在：{name}',
+    description: '这个页面不存在。',
     text: '这里没有页面。回到[{name}]。',
   },
   error: {

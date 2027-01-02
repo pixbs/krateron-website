@@ -19,6 +19,8 @@ const words: Dictionary = {
   },
   lost: {
     title: '우주 미아',
+    tab: '없는 페이지: {name}',
+    description: '이 페이지는 없다.',
     text: '여기에는 페이지가 없다. [{name}] 첫 화면으로 돌아가자.',
   },
   error: {

@@ -3,6 +3,8 @@ import type { NextConfig } from 'next'
 import path from 'path'
 import { fileURLToPath } from 'url'
 
+import { languages, tagOf } from './src/i18n/address'
+
 const __filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(__filename)
 
@@ -49,7 +51,14 @@ const nextConfig: NextConfig = {
   // The first page of a language ends in a slash, which src/proxy.ts sees to.
   skipTrailingSlashRedirect: true,
   // The game brings headers of its own.
-  headers: async () => [{ source: '/((?!play/).*)', headers: security }],
+  headers: async () => [
+    { source: '/((?!play/).*)', headers: security },
+    // A page says its language in the header as in its tag.
+    ...languages.map((one) => ({
+      source: `/${one}/:path*`,
+      headers: [{ key: 'Content-Language', value: tagOf(one) }],
+    })),
+  ],
   rewrites: async () => [{ source: '/play/:path*', destination: `${GAME}/:path*` }],
   images: {
     // A picture is made at these widths alone, as AVIF or WebP at one quality, and kept 31 days: the plan makes 5,000

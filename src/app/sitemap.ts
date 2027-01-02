@@ -1,26 +1,37 @@
 import type { MetadataRoute } from 'next'
 
-import { getListedSlugs } from '@/data/pages'
+import { getListed, getSite } from '@/data/pages'
 import { hrefLangOf, type Language, languages, origin, pathOf, toAddress } from '@/i18n/address'
 
 // Made at each request, so a page published after the build is in it.
 export const dynamic = 'force-dynamic'
 
-// Every page in each language it is written in, with its counterparts.
+const absolute = (path: string) => new URL(path, origin()).href
+
+// Every page in each language it is written in, with its counterparts, then what Site names beside the pages.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const written = await Promise.all(languages.map(getListedSlugs))
-  const url = (language: Language, slug: string) =>
-    new URL(toAddress(language, pathOf(slug)), origin()).href
-  return languages.flatMap((language, at) =>
-    written[at].map((slug) => ({
-      url: url(language, slug),
-      alternates: {
-        languages: Object.fromEntries(
-          languages
-            .filter((_, other) => written[other].includes(slug))
-            .map((one) => [hrefLangOf(one), url(one, slug)]),
-        ),
-      },
-    })),
-  )
+  const [further, ...listed] = await Promise.all([
+    getSite(languages[0]).then((site) => site.sitemap),
+    ...languages.map(getListed),
+  ])
+  const url = (language: Language, slug: string) => absolute(toAddress(language, pathOf(slug)))
+  return [
+    ...languages.flatMap((language, at) =>
+      listed[at].map(({ changed, slug }) => ({
+        url: url(language, slug),
+        lastModified: changed,
+        alternates: {
+          languages: {
+            ...Object.fromEntries(
+              languages
+                .filter((_, other) => listed[other].some((page) => page.slug === slug))
+                .map((one) => [hrefLangOf(one), url(one, slug)]),
+            ),
+            'x-default': absolute(pathOf(slug)),
+          },
+        },
+      })),
+    ),
+    ...further.map((path) => ({ url: absolute(path) })),
+  ]
 }

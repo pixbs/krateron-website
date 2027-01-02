@@ -49,7 +49,7 @@ imprint.letters.text: 日文、韓文和中文字以TakWolf的Fusion Pixel Font�
 privacy.title: Krateron隱私權政策
 privacy.description: Krateron不會把您的資料傳給我們：不必向我們註冊帳號，沒有廣告，沒有追蹤。本頁說明遊戲會儲存什麼、Apple和Google會取得什麼，以及您的權利。
 privacy.name: 隱私權政策
-privacy.date: 版本日期：2026年12月31日。適用於iPhone、iPad、Android和網頁上的遊戲Krateron，以及本網站krateron.com。
+privacy.date: 版本日期：2027年1月2日。適用於iPhone、iPad、Android和網頁上的遊戲Krateron，以及本網站krateron.com。
 privacy.short: 本遊戲不會把您的資料傳給我們。不必向我們註冊帳號，沒有廣告，沒有內購，我們不做統計，沒有追蹤。從1.5版開始（包括其測試版），只要您願意，遊戲就可以連線到Game Center或Play Games。
 
 privacy.who: 由誰負責
@@ -118,7 +118,7 @@ privacy.survey.why.text: 用來改進遊戲。這是我們的正當利益（GDPR
 privacy.survey.long: 保存多久
 privacy.survey.long.text: 365天。之後，回答會自動刪除。
 privacy.survey.where: 保存在哪裡
-privacy.survey.where.text: 和其他請求一樣，您的回答經由Vercel進入本網站的資料庫。該資料庫由Databricks, Inc.（One Sansome St., Suite 2900, San Francisco, CA 94104, 美國）以Neon之名依契約為我們營運（GDPR第28條）。Databricks已取得歐盟-美國資料隱私框架認證（GDPR第45條）。另有標準契約條款作為後盾（GDPR第46條）。詳情請見：[Databricks隱私權聲明](https://www.databricks.com/legal/privacynotice)。
+privacy.survey.where.text: 和其他請求一樣，您的回答經由Vercel進入本網站的資料庫。該資料庫由Databricks, Inc.（One Sansome St., Suite 2900, San Francisco, CA 94104, 美國）以Neon之名依契約為我們營運（GDPR第28條）。Databricks已取得歐盟-美國資料隱私框架認證（GDPR第45條）。另有標準契約條款作為後盾（GDPR第46條）。詳情請見：[Databricks隱私權聲明](https://www.databricks.com/legal/privacynotice)。我們在Google試算表中閱讀回答，試算表從本網站讀取這些回答。該服務由Google Ireland Limited（Gordon House, Barrow Street, Dublin 4, 愛爾蘭）營運。回答只在我們於此保存期間顯示在那裡。
 
 privacy.write: 如果您~寫信給我們
 privacy.write.mail: 電子郵件

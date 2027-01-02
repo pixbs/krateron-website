@@ -15,6 +15,7 @@ let payload: Payload
 let written: string[]
 
 const names = ['home', 'privacy', 'imprint', 'support']
+const survey = JSON.parse(readFileSync('words/survey.json', 'utf8'))
 const trusted = { fallbackLocale: false, overrideAccess: true } as const
 
 // The site of today, which scripts/build.mjs makes out of `words` by itself.
@@ -91,7 +92,20 @@ beforeAll(async () => {
     collection: 'pages',
     where: { slug: { in: [...names, 'survey'] } },
   })
+  // What an earlier run has left: its form and its pictures.
+  await payload.delete({
+    ...trusted,
+    collection: 'forms',
+    where: { title: { equals: survey.en.title } },
+  })
+  const { icon, share, touchIcon } = await payload.findGlobal({
+    ...trusted,
+    slug: 'site',
+    depth: 0,
+  })
   await payload.db.drizzle.delete(payload.db.tables.site)
+  const pictures = [icon, share, touchIcon].filter((one) => typeof one === 'number')
+  await payload.delete({ ...trusted, collection: 'media', where: { id: { in: pictures } } })
   written = await fill(payload)
 }, 120_000)
 
@@ -151,7 +165,7 @@ describe('the site of today in the database', () => {
   })
 
   it.each(languages)('has the hidden questionnaire, in %s', async (one) => {
-    const asked = JSON.parse(readFileSync('words/survey.json', 'utf8'))[one]
+    const asked = survey[one]
     const page = await pageOf('survey', one)
     expect(page).toMatchObject({
       _status: 'published',

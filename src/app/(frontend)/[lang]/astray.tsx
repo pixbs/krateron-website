@@ -5,6 +5,7 @@ import { usePathname } from 'next/navigation'
 import { Lost } from '@/ds/templates/Lost'
 import { fromAddress, languages, toAddress } from '@/i18n/address'
 import { useSpoken } from '@/i18n/Spoken'
+import { lostTitle } from '@/seo/head'
 
 // Next.js names no address to the page of a 404 it draws in the browser, so the address is read there.
 export function Astray() {
@@ -12,7 +13,7 @@ export function Astray() {
   const { name, words } = useSpoken()
   return (
     <>
-      <title>{words.lost.title}</title>
+      <title>{lostTitle(words.lost, name)}</title>
       <Lost home={toAddress(language ?? languages[0], '/')} name={name} words={words.lost} />
     </>
   )

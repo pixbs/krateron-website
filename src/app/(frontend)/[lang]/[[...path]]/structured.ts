@@ -1,66 +1,34 @@
-import { HOME, type Language, origin, tags, toAddress } from '@/i18n/address'
+import { HOME, type Language, origin, pathOf, tagOf, toAddress } from '@/i18n/address'
 
-type Thing = { [key: string]: Thing | Thing[] | number | string | string[] | null | undefined }
+type Thing = { [key: string]: null | number | string | Thing | Thing[] | undefined }
 
-// What is empty in the admin is left out, not said empty.
-const filled = (thing: Thing): Thing =>
-  Object.fromEntries(
-    Object.entries(thing).filter(
-      ([, value]) => value != null && value !== '' && !(Array.isArray(value) && !value.length),
-    ),
-  )
-
-// What search engines read of a page: the site on every page, and once the admin names it, the person on the first
-// page and the way back elsewhere, since neither stands without a name.
+// What search engines read of a page: the site, and the way back to its first page.
 export function structuredData(props: {
   language: Language
+  name: string
   slug: string
-  title: string
-  page?: null | { description?: null | string; updatedAt?: null | string }
-  site: {
-    name: string
-    jobTitle?: null | string
-    knowsLanguage: string[]
-    links: { url: string }[]
-  }
+  page: { description?: null | string; title: string }
 }): Thing {
-  const { language, slug, title, page: shown, site } = props
-  const absolute = (path: string) => new URL(toAddress(language, path), origin()).href
-  const home = absolute('/')
-  const website = filled({
+  const { language, name, page, slug } = props
+  const absolute = (one: string) => new URL(toAddress(language, pathOf(one)), origin()).href
+  const website = {
     '@type': 'WebSite',
-    '@id': `${home}#website`,
-    name: site.name,
-    url: home,
-  })
-  const page =
-    slug === HOME
-      ? site.name &&
-        filled({
-          '@type': 'ProfilePage',
-          url: home,
-          inLanguage: tags[language],
-          description: shown?.description,
-          dateModified: shown?.updatedAt,
-          isPartOf: { '@id': website['@id'] as string },
-          mainEntity: filled({
-            '@type': 'Person',
-            name: site.name,
-            jobTitle: site.jobTitle,
-            knowsLanguage: site.knowsLanguage,
-            // A profile is a web address; a form or a phone number is not one.
-            sameAs: site.links.map(({ url }) => url).filter((url) => /^https?:\/\//i.test(url)),
-            url: home,
-          }),
-        })
-      : site.name && {
-          '@type': 'BreadcrumbList',
-          itemListElement: [
-            filled({ '@type': 'ListItem', position: 1, name: site.name, item: home }),
-            filled({ '@type': 'ListItem', position: 2, name: title, item: absolute(`/${slug}`) }),
-          ],
-        }
-  return { '@context': 'https://schema.org', '@graph': page ? [website, page] : [website] }
+    '@id': `${absolute(HOME)}#website`,
+    inLanguage: tagOf(language),
+    name,
+    url: absolute(HOME),
+  }
+  const way = {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name, item: absolute(HOME) },
+      { '@type': 'ListItem', position: 2, name: page.title, item: absolute(slug) },
+    ],
+  }
+  return {
+    '@context': 'https://schema.org',
+    '@graph': slug === HOME || !name ? [website] : [website, way],
+  }
 }
 
 // Text from the admin may hold </script>, which must not end the script it stands in.

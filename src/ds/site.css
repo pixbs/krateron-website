@@ -1,0 +1,576 @@
+@font-face {
+  font-family: Krateron;
+  src: url(/assets/krateron.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Krateron Big';
+  src: url(/assets/krateron-big.woff2) format('woff2');
+  font-display: block;
+}
+/* One character has another form in each of these languages. Latin letters and figures are ours. */
+@font-face {
+  font-family: 'Krateron ja';
+  src: url(/assets/krateron-ja.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Krateron Big ja';
+  src: url(/assets/krateron-big-ja.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Krateron ko';
+  src: url(/assets/krateron-ko.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Krateron Big ko';
+  src: url(/assets/krateron-big-ko.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Krateron zh-Hans';
+  src: url(/assets/krateron-zh-Hans.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Krateron Big zh-Hans';
+  src: url(/assets/krateron-big-zh-Hans.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Krateron zh-Hant';
+  src: url(/assets/krateron-zh-Hant.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Krateron Big zh-Hant';
+  src: url(/assets/krateron-big-zh-Hant.woff2) format('woff2');
+  font-display: block;
+}
+
+/* k is one pixel of the picture and the letters, p one of the name on the first page. home.js makes both whole pixels
+   of the screen. The tones are those of the ice planet, home.js takes them from the planet that is there. */
+:root {
+  --k: max(1.5px, min(0.2317vh, 0.15625vw));
+  --p: min((100vw - 60 * var(--k)) / 110, 1.5vh);
+  --m: calc(30 * var(--k));
+  --night: #0c0a1e;
+  --shade: #363a82;
+  --quiet: #5f98a8;
+  --snow: #eff9f7;
+  --face: Krateron, monospace;
+  --face-big: 'Krateron Big', monospace;
+  --rim:
+    var(--k) 0 var(--night), calc(-1 * var(--k)) 0 var(--night), 0 var(--k) var(--night),
+    0 calc(-1 * var(--k)) var(--night);
+  --small: calc(13 * var(--k)) / calc(16 * var(--k)) var(--face);
+  --big: calc(26 * var(--k)) / calc(28 * var(--k)) var(--face-big);
+}
+@media (max-width: 759px), (orientation: portrait) {
+  :root {
+    --k: 1.5px;
+    --m: calc(12 * var(--k));
+    --p: calc((100vw - 2 * var(--m)) / 110);
+  }
+}
+
+:root:lang(ja) {
+  --face: 'Krateron ja', Krateron, monospace;
+  --face-big: 'Krateron Big ja', 'Krateron Big', monospace;
+}
+:root:lang(ko) {
+  --face: 'Krateron ko', Krateron, monospace;
+  --face-big: 'Krateron Big ko', 'Krateron Big', monospace;
+}
+:root:lang(zh-Hans) {
+  --face: 'Krateron zh-Hans', Krateron, monospace;
+  --face-big: 'Krateron Big zh-Hans', 'Krateron Big', monospace;
+}
+:root:lang(zh-Hant) {
+  --face: 'Krateron zh-Hant', Krateron, monospace;
+  --face-big: 'Krateron Big zh-Hant', 'Krateron Big', monospace;
+}
+/* Korean breaks at its blanks, not within a word. The others break anywhere, but by the rules for their signs. */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+:lang(ja),
+:lang(zh-Hans),
+:lang(zh-Hant) {
+  line-break: strict;
+}
+.whole {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--snow);
+  font: var(--small);
+  -webkit-font-smoothing: none;
+  -webkit-text-size-adjust: none;
+}
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: calc(2 * var(--k));
+  text-decoration-thickness: var(--k);
+}
+a:focus-visible {
+  outline: var(--k) solid currentColor;
+  outline-offset: calc(2 * var(--k));
+}
+.links,
+.links > nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: calc(16 * var(--k));
+}
+.links {
+  color: var(--quiet);
+}
+.links a,
+summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+.links > nav a:hover,
+.links > nav a:focus-visible,
+.links > nav [aria-current],
+summary:hover,
+summary:focus-visible,
+[open] > summary {
+  color: var(--snow);
+}
+
+/* The languages, on a plate */
+.links {
+  position: relative;
+}
+summary {
+  gap: calc(4 * var(--k));
+  cursor: pointer;
+  list-style: none;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: '';
+  width: calc(5 * var(--k));
+  height: calc(3 * var(--k));
+  background: currentColor;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 33.4%,
+    80% 33.4%,
+    80% 66.7%,
+    60% 66.7%,
+    60% 100%,
+    40% 100%,
+    40% 66.7%,
+    20% 66.7%,
+    20% 33.4%,
+    0 33.4%
+  );
+}
+details nav {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  top: 100%;
+  box-sizing: border-box;
+  width: max-content;
+  padding: calc(6 * var(--k)) calc(12 * var(--k));
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  column-gap: calc(16 * var(--k));
+  border: var(--k) solid var(--night);
+  background: var(--snow);
+  color: var(--shade);
+  text-shadow: none;
+}
+details nav a {
+  min-height: max(40px, calc(17 * var(--k)));
+  white-space: nowrap;
+}
+details nav a:hover,
+details nav a:focus-visible,
+details nav [aria-current] {
+  color: var(--night);
+}
+details nav a:hover {
+  text-decoration: underline;
+}
+@media (max-width: 759px) {
+  details nav {
+    left: 0;
+    right: auto;
+    grid-template-columns: repeat(2, auto);
+  }
+}
+
+/* The first page */
+.home {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.home canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+  touch-action: pan-y;
+}
+.home main,
+.home footer {
+  position: relative;
+  pointer-events: none;
+  padding: 0 var(--m);
+}
+.home main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(22 * var(--k));
+}
+.home footer {
+  padding-block: calc(12 * var(--k));
+}
+.home .links {
+  pointer-events: auto;
+  width: fit-content;
+  text-shadow: var(--rim);
+}
+/* There it opens upwards, for it stands at the foot. */
+.home details nav {
+  left: 0;
+  right: auto;
+  top: auto;
+  bottom: 100%;
+}
+.home summary::after {
+  transform: scaleY(-1);
+}
+.home h1 {
+  white-space: nowrap;
+  font: calc(26 * var(--p)) / calc(18 * var(--p)) var(--face-big);
+  text-shadow: var(--rim);
+}
+.home h1 span {
+  display: inline-block;
+  animation: fall 0.42s steps(8) calc(var(--i) * 70ms) backwards;
+}
+.home h1 :nth-child(1) {
+  --i: 0;
+}
+.home h1 :nth-child(2) {
+  --i: 1;
+}
+.home h1 :nth-child(3) {
+  --i: 2;
+}
+.home h1 :nth-child(4) {
+  --i: 3;
+}
+.home h1 :nth-child(5) {
+  --i: 4;
+}
+.home h1 :nth-child(6) {
+  --i: 5;
+}
+.home h1 :nth-child(7) {
+  --i: 6;
+}
+.home h1 :nth-child(8) {
+  --i: 7;
+}
+.words {
+  margin-top: calc(22 * var(--k));
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--k));
+  text-shadow: var(--rim);
+}
+.words p {
+  width: fit-content;
+  max-width: calc(290 * var(--k));
+  text-wrap: balance;
+}
+.words > :first-child {
+  font: var(--big);
+}
+.words > :last-child {
+  color: var(--quiet);
+}
+.low .words > :first-child {
+  font: var(--small);
+}
+.low .words p {
+  max-width: calc(340 * var(--k));
+}
+.room {
+  display: none;
+}
+.badges {
+  pointer-events: auto;
+  width: max-content;
+  min-width: calc(162 * var(--k));
+  margin-top: calc(18 * var(--k));
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--k));
+}
+
+.badge {
+  display: block;
+  padding: var(--k);
+  background: var(--snow);
+  color: var(--night);
+  text-decoration: none;
+}
+.badge > span {
+  display: flex;
+  align-items: center;
+  gap: calc(11 * var(--k));
+  height: calc(34 * var(--k));
+  padding: 0 calc(12 * var(--k));
+  background: var(--snow);
+}
+.badge svg {
+  width: calc(20 * var(--k));
+  height: calc(20 * var(--k));
+  fill: currentColor;
+  shape-rendering: crispEdges;
+}
+.badge b,
+.badge i {
+  display: block;
+  font: calc(13 * var(--k)) / calc(13 * var(--k)) var(--face);
+}
+.badge i {
+  color: var(--shade);
+}
+a.badge:hover > span,
+a.badge:focus-visible > span {
+  background: var(--night);
+}
+a.badge:hover,
+a.badge:focus-visible {
+  color: var(--snow);
+  outline: 0;
+}
+a.badge:hover i,
+a.badge:focus-visible i {
+  color: var(--quiet);
+}
+a.badge:active {
+  transform: scale(0.95);
+}
+a.badge .star {
+  animation: beat 4s steps(2) infinite;
+}
+/* Corners cut in steps of three pixels. */
+.badge,
+.badge > span,
+details nav {
+  --a: var(--k);
+  --b: calc(2 * var(--k));
+  --c: calc(3 * var(--k));
+  --x: calc(100% - var(--a));
+  --y: calc(100% - var(--b));
+  --z: calc(100% - var(--c));
+  clip-path: polygon(
+    0 var(--c),
+    var(--a) var(--c),
+    var(--a) var(--b),
+    var(--b) var(--b),
+    var(--b) var(--a),
+    var(--c) var(--a),
+    var(--c) 0,
+    var(--z) 0,
+    var(--z) var(--a),
+    var(--y) var(--a),
+    var(--y) var(--b),
+    var(--x) var(--b),
+    var(--x) var(--c),
+    100% var(--c),
+    100% var(--z),
+    var(--x) var(--z),
+    var(--x) var(--y),
+    var(--y) var(--y),
+    var(--y) var(--x),
+    var(--z) var(--x),
+    var(--z) 100%,
+    var(--c) 100%,
+    var(--c) var(--x),
+    var(--b) var(--x),
+    var(--b) var(--y),
+    var(--a) var(--y),
+    var(--a) var(--z),
+    0 var(--z)
+  );
+}
+@media (max-width: 759px), (orientation: portrait) {
+  .home main {
+    padding-top: calc(16 * var(--k));
+  }
+  .words {
+    margin-top: calc(16 * var(--k));
+    gap: calc(2 * var(--k));
+  }
+  .words p {
+    max-width: none;
+  }
+  .words > :first-child {
+    font: var(--small);
+  }
+  .room {
+    display: block;
+    flex: 1;
+    min-height: calc(160 * var(--k));
+  }
+  .badges {
+    width: auto;
+  }
+}
+@keyframes fall {
+  from {
+    transform: translateY(calc(-40 * var(--p)));
+  }
+}
+@keyframes beat {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  70% {
+    transform: scale(1.2);
+  }
+  80% {
+    transform: none;
+  }
+  90% {
+    transform: scale(1.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home h1 span,
+  a.badge .star {
+    animation: none;
+  }
+}
+
+/* Pages of text: a sheet with a torn edge, as the receipt after a win */
+.text {
+  --k: 2px;
+  --m: calc(12 * var(--k));
+  font: calc(13 * var(--k)) / calc(17 * var(--k)) var(--face);
+  background: var(--night) url(/assets/stars.png) 0 0 / calc(480 * var(--k)) auto;
+  image-rendering: pixelated;
+  box-sizing: border-box;
+  min-height: 100vh;
+  padding: calc(14 * var(--k)) var(--m) calc(24 * var(--k));
+}
+.text header,
+.text main {
+  max-width: calc(430 * var(--k));
+  margin: auto;
+}
+.text header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: calc(16 * var(--k));
+}
+.text header > a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  font: var(--big);
+  text-decoration: none;
+}
+.text main {
+  margin-top: calc(18 * var(--k));
+  box-sizing: border-box;
+  padding: calc(27 * var(--k)) calc(20 * var(--k)) calc(32 * var(--k));
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--k));
+  color: var(--night);
+  background:
+    repeating-linear-gradient(
+        90deg,
+        var(--snow) 0 calc(3 * var(--k)),
+        transparent 0 calc(6 * var(--k))
+      )
+      0 0 / 100% calc(3 * var(--k)) no-repeat,
+    linear-gradient(var(--snow) 0 0) 0 calc(3 * var(--k)) / 100% calc(100% - 3 * var(--k)) no-repeat;
+}
+.text h1 {
+  margin-bottom: calc(4 * var(--k));
+  font: calc(52 * var(--k)) / calc(48 * var(--k)) var(--face-big);
+}
+.text h1.long {
+  font: var(--big);
+}
+.text h2 {
+  margin-top: calc(12 * var(--k));
+  padding-top: calc(14 * var(--k));
+  border-top: var(--k) solid;
+  font: var(--big);
+}
+.text dl {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--k));
+}
+.text dl div {
+  display: grid;
+  grid-template-columns: calc(100 * var(--k)) minmax(0, 1fr);
+  column-gap: calc(12 * var(--k));
+}
+.text dd,
+.text .aside {
+  color: var(--shade);
+}
+.text main a:hover {
+  color: var(--night);
+}
+.text {
+  --big: calc(26 * var(--k)) / calc(28 * var(--k)) var(--face-big);
+}
+@media (max-width: 599px) {
+  .text {
+    --k: 1.5px;
+  }
+  .text h1.wide {
+    font: var(--big);
+  }
+  .text main {
+    padding-inline: calc(16 * var(--k));
+  }
+  .text dl div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,5 +1,7 @@
 // A raw value lives in the tokens and nowhere else.
 const config = {
+  // Today's style as it was, until issue 23 has put it into the layers.
+  ignoreFiles: ['src/ds/site.css', 'src/ds/parts.css'],
   plugins: ['stylelint-declaration-strict-value'],
   rules: {
     'scale-unlimited/declaration-strict-value': [

@@ -2,19 +2,18 @@
 
 import { usePathname } from 'next/navigation'
 
-import type { Upload } from '@/ds/molecules/Picture'
 import { Lost } from '@/ds/templates/Lost'
-import { fromAddress, toAddress } from '@/i18n/address'
+import { fromAddress, languages, toAddress } from '@/i18n/address'
 import { useSpoken } from '@/i18n/Spoken'
 
 // Next.js names no address to the page of a 404 it draws in the browser, so the address is read there.
-export function Astray(props: { clouds: Upload; crumb: Upload; figure: Upload }) {
+export function Astray() {
   const { language } = fromAddress(usePathname())
-  const words = useSpoken().lost
+  const { name, words } = useSpoken()
   return (
     <>
-      <title>{words.title}</title>
-      <Lost {...props} home={toAddress(language, '/')} words={words} />
+      <title>{words.lost.title}</title>
+      <Lost home={toAddress(language ?? languages[0], '/')} name={name} words={words.lost} />
     </>
   )
 }

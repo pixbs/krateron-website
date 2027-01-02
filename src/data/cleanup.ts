@@ -39,6 +39,7 @@ export async function cleanupFailed(req: PayloadRequest, job: number | string) {
     req,
     select: { email: true },
   })
+  if (!email) return
   await req.payload.sendEmail({
     to: email,
     subject: 'The daily cleanup failed',

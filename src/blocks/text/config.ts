@@ -1,40 +1,36 @@
 import {
-  BlockquoteFeature,
   BlocksFeature,
   BoldFeature,
   HeadingFeature,
   InlineToolbarFeature,
   ItalicFeature,
-  LinkFeature,
   lexicalEditor,
+  LinkFeature,
   OrderedListFeature,
   ParagraphFeature,
   UnorderedListFeature,
 } from '@payloadcms/richtext-lexical'
 import type { Block } from 'payload'
 
-import { Cookies } from '@/blocks/cookies/config'
-import { Credits } from '@/blocks/credits/config'
-import { anchor, heading, picture, preview } from '@/fields/block'
+import { Facts } from '@/blocks/facts/config'
+import { anchor, heading, preview } from '@/fields/block'
 
-// Running text beside a picture or the list of its parts, holding only what the Text template draws.
+// Running text, holding only what the Text template draws.
 export const Text: Block = {
   slug: 'text',
   interfaceName: 'TextBlock',
   custom: {
-    forAgents:
-      'Running text with headings, lists, quotes and links, beside a picture or beside the list of its parts. It may hold credits for pictures and the button for the cookie settings, as on a page on privacy.',
+    forAgents: 'Running text with headings, lists, links and lists of facts.',
   },
   admin: preview('text'),
   fields: [
     heading,
     anchor,
     {
-      name: 'contents',
-      type: 'checkbox',
-      admin: { description: 'Lists the headings of the text beside it, in place of the picture.' },
+      name: 'note',
+      type: 'text',
+      admin: { description: 'A quieter line before the text, for example its date.' },
     },
-    picture(),
     {
       name: 'body',
       type: 'richText',
@@ -45,11 +41,10 @@ export const Text: Block = {
           HeadingFeature({ enabledHeadingSizes: ['h2', 'h3'] }),
           UnorderedListFeature(),
           OrderedListFeature(),
-          BlockquoteFeature(),
           BoldFeature(),
           ItalicFeature(),
           LinkFeature({ enabledCollections: ['pages'] }),
-          BlocksFeature({ blocks: [Credits, Cookies] }),
+          BlocksFeature({ blocks: [Facts] }),
           InlineToolbarFeature(),
         ],
       }),

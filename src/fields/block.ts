@@ -20,7 +20,7 @@ export const anchor: Field = {
 }
 
 export const url = ({
-  description = 'A page of this site starts with /.',
+  description = 'A page of this site starts with /, without a language.',
   required = false,
 }: { description?: string; required?: boolean } = {}): Field => ({
   name: 'url',
@@ -29,12 +29,6 @@ export const url = ({
   required,
   validate: address,
   admin: { description },
-})
-
-export const button = ({ name = 'button', required = false } = {}): Field => ({
-  name,
-  type: 'group',
-  fields: [{ type: 'row', fields: [{ name: 'label', type: 'text', required }, url({ required })] }],
 })
 
 export const picture = ({
@@ -48,50 +42,3 @@ export const picture = ({
   required,
   admin: { description },
 })
-
-export const percent = (name: string, label: string, defaultValue: number): Field => ({
-  name,
-  type: 'number',
-  label,
-  min: 0,
-  max: 100,
-  defaultValue,
-})
-
-// The field of colour a block stands on.
-export const tone: Field = {
-  name: 'tone',
-  type: 'select',
-  required: true,
-  defaultValue: '2',
-  admin: {
-    description: 'The colour, from dark to pale: 1 blue, 2 sky, 3 light sky, 4 pale sky.',
-  },
-  options: [
-    { label: 'Blue', value: '1' },
-    { label: 'Sky', value: '2' },
-    { label: 'Light sky', value: '3' },
-    { label: 'Pale sky', value: '4' },
-  ],
-}
-
-// A photo fills its frame; a screenshot is shown whole, and a phone may show a detail of it in its place.
-export const shown: Field[] = [
-  picture({ required: true }),
-  { name: 'whole', type: 'checkbox', label: 'A screenshot: shown whole, never cut' },
-  {
-    ...picture({ name: 'phonePicture' }),
-    admin: {
-      condition: (_, siblings) => Boolean(siblings?.whole),
-      description: 'A detail for the phone, where a whole screen is too small to read.',
-    },
-  },
-]
-
-// A picture with a caption, or with a title and a text, and a link to more of it.
-export const plate: Field[] = [
-  ...shown,
-  { name: 'title', type: 'text' },
-  { name: 'text', type: 'textarea', admin: { description: 'Without a title it is a caption.' } },
-  button({ name: 'link' }),
-]

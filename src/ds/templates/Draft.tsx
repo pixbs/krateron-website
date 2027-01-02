@@ -10,9 +10,7 @@ export function Draft({ words }: { words: Dictionary['draft'] }) {
   return (
     <aside className="draft">
       <p>{words.text}</p>
-      <a className="link" href={`/api/preview/leave?path=${encodeURIComponent(path)}`}>
-        {words.leave}
-      </a>
+      <a href={`/api/preview/leave?path=${encodeURIComponent(path)}`}>{words.leave}</a>
     </aside>
   )
 }

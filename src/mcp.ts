@@ -1,17 +1,18 @@
 import type { MCPPluginConfig } from '@payloadcms/plugin-mcp'
 import type { Block, Field, FlattenedField } from 'payload'
 
+import { languages, names } from '@/i18n/address'
+
 // How an agent writes, whatever it writes.
 const writing = `How to write
 
-- The owner of the site speaks as "I". The reader is a manager or a C-level officer deciding whether to hire the owner.
-- Plain words and short sentences. Say what was done and what it changed, with the number.
-- Every fact comes from the owner. Never invent a figure, a client, a date or a quote, and never name a client.
-- German uses "Sie". Chinese is Traditional Chinese as written in Taiwan.
+- Plain words and short sentences.
+- Every fact comes from the owner. Never invent a figure, a date or a quote.
+- Each language keeps the form of address its pages already use.
 
 Writing over MCP
 
-- Every write names one language: locale "en", "de" or "zh", never "all", and never publishAllLocales. A German write publishes German only.
+- Every write names one language: locale "en", "de" and so on, never "all", and never publishAllLocales. A German write publishes German only.
 - Write English first, then the other languages section for section.
 - A link to a page of the site is written without a language: /imprint, never /de/imprint.
 - A field without a value is left out: a write refuses the null that a read shows.
@@ -20,7 +21,7 @@ Writing over MCP
 
 Rows shared by the languages
 
-- The fields of a form and the options of a select are the same rows in every language; only their words are per language. Add, remove or reorder them in English. In German and Chinese send the same rows, with the same names and values in the same order, changing only their words.
+- The fields of a form and the options of a select are the same rows in every language; only their words are per language. Add, remove or reorder them in English. In the other languages send the same rows, with the same names and values in the same order, changing only their words.
 
 Rich text
 
@@ -152,11 +153,11 @@ const explainUpload: typeof describeBlocks = ({ response, toolName }) => {
 }
 
 // What a client reads when it connects, before any tool.
-const start = `This server fills one website in English (en), German (de) and Traditional Chinese (zh).
+const start = `This server fills one website in these languages: ${languages.map((one) => `${names[one]} (${one})`).join(', ')}.
 
 1. getConfigInfo names what there is. Read getCollectionSchema of media, forms and pages, and getGlobalSchema of site and words, before writing them: each brings the rules for it.
-2. Pictures first, into media; then the forms; then the pages, English first and published; then site, which holds the name, the links, the menu, the foot and the mascot. Words holds the words of the interface, and is written only to change one.
-3. The page with the slug "home" is the first page, at /.`
+2. Pictures first, into media; then the forms; then the pages, English first and published; then site, which holds the name and the links. Words holds the words of the interface, and is written only to change one.
+3. The page with the slug "home" is the first page, at /en/ and its like.`
 
 // Every built-in tool by name; the MCP test fails if Payload adds one that these leave open.
 const collectionOff = {

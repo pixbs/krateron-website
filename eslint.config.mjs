@@ -26,9 +26,13 @@ const eslintConfig = [
   {
     ignores: [
       '.next/',
-      'references/',
-      'design-kit/',
-      'content/',
+      'public/',
+      'today/',
+      'test/',
+      'dist/',
+      '.claude/',
+      'worker.js',
+      'languages.js',
       'src/payload-types.ts',
       'src/migrations/',
     ],

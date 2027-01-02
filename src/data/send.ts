@@ -100,6 +100,7 @@ export async function send(input: {
     select: { email: true },
     ...site,
   })
+  if (!email) return { ok: true }
   const from = filled.find(({ blockType }) => blockType === 'email')?.value
   // The submission is kept, so a mail that does not go out is in the log, and the message is not lost.
   await payload

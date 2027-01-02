@@ -70,7 +70,11 @@ async function page(
   await whole(payload, async (shared) => {
     const write = writer(payload, shared)
     const content = await prepare(write)
-    await write('pages', (language) => ({ ...content(language), slug, _status: 'published' }))
+    await write('pages', (language) => ({
+      ...content(language),
+      slug,
+      _status: 'published' as const,
+    }))
   })
   return true
 }

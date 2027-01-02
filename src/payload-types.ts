@@ -495,6 +495,10 @@ export interface Form {
    * Older answers are deleted every night. Empty: after 90 days, or never on an anonymous form.
    */
   keepDays?: number | null;
+  /**
+   * Put into the first cell of a sheet, it shows all answers and looks for new ones about once an hour. Whoever has it can read them.
+   */
+  sheet?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1472,6 +1476,7 @@ export interface FormsSelect<T extends boolean = true> {
   confirmationMessage?: T;
   anonymous?: T;
   keepDays?: T;
+  sheet?: T;
   updatedAt?: T;
   createdAt?: T;
 }

@@ -51,7 +51,7 @@ security='{
   "secret_scanning": { "status": "enabled" },
   "secret_scanning_push_protection": { "status": "enabled" }
 }'
-topics='{ "names": ["cloudflare-workers", "game", "pixel-art", "static-site", "website"] }'
+topics='{ "names": ["game", "pixel-art", "website"] }'
 actions='{ "enabled": true, "allowed_actions": "all", "sha_pinning_required": true }'
 workflow_token='{ "default_workflow_permissions": "read", "can_approve_pull_request_reviews": false }'
 # name|colour|description

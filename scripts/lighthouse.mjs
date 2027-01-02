@@ -1,16 +1,22 @@
 // Accessibility, best practices and SEO are 100, or this fails: all English pages on phone and desktop, and the first page
 // of each other language, for they share the templates. `all`: every page in every language. Or the pages that are named,
 // on both; the questionnaire is hidden from search engines, so its SEO is not measured.
-//   node scripts/lighthouse.mjs http://localhost:8787 [all | /en/ /en/survey ...]
+//   node scripts/lighthouse.mjs http://localhost:3000 [all | /en/ /en/survey ...]
 import { execFile } from 'node:child_process';
 import { availableParallelism } from 'node:os';
 import { promisify } from 'node:util';
-import { ENGLISH, LANGUAGES, PAGES, root } from '../languages.js';
 
 const LIGHTHOUSE = 'lighthouse@13.9.1';
 const [site, ...asked] = process.argv.slice(2), all = asked[0] === 'all', run = promisify(execFile);
-const jobs = asked.length && !all ? asked.flatMap((page) => ['phone', 'desktop'].map((device) => [page, device])) : LANGUAGES.flatMap((language) => (language === ENGLISH || all ? PAGES : ['/']).flatMap((page) =>
-  (language === ENGLISH ? ['phone', 'desktop'] : ['phone']).map((device) => [root(language) + page, device])));
+
+// Every page the sitemap names. The web game is no page of this site.
+async function listed() {
+  const sitemap = await (await fetch(`${site}/sitemap.xml`)).text();
+  return [...sitemap.matchAll(/<loc>(.+?)<\/loc>/g)].map(([, page]) => new URL(page).pathname).filter((page) => page !== '/play/');
+}
+const english = (page) => page.startsWith('/en/');
+const jobs = asked.length && !all ? asked.flatMap((page) => ['phone', 'desktop'].map((device) => [page, device]))
+  : (await listed()).filter((page) => all || english(page) || page.endsWith('/')).flatMap((page) => (english(page) ? ['phone', 'desktop'] : ['phone']).map((device) => [page, device]));
 
 async function measure([page, device]) {
   const flags = ['--quiet', '--output=json', '--throttling-method=provided', '--disable-full-page-screenshot', '--chrome-flags=--headless=new', `--only-categories=accessibility,best-practices${page.endsWith('/survey') ? '' : ',seo'}`];

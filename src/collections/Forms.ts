@@ -13,9 +13,11 @@ import {
 import { type Block, type CollectionBeforeValidateHook, type Field, ValidationError } from 'payload'
 
 import { isAdmin, isSite, signedIn, signedInOrSite } from '@/access'
+import { origin } from '@/i18n/address'
 import type { Form, FormSubmission } from '@/payload-types'
 import { revalidateChange, revalidateDelete } from '@/hooks/revalidate'
 import { forAgents } from '@/mcp'
+import { formulaOf } from '@/sheet'
 
 // An answer takes the place of every form and Site's address gets the mail, so a form has no say in these.
 const owned = ['confirmationType', 'redirect', 'emails']
@@ -140,10 +142,8 @@ const noAddress: CollectionBeforeValidateHook<Form> = ({ data, originalDoc }) =>
 
 // One row for each answer with a column for each field, and not one for each place in the list of what was typed. A
 // spreadsheet would run a text that starts as a formula, so in its file such a text starts with an apostrophe.
-const asTable: ExportBeforeHook = ({ format, originalData }) => {
-  const answers = originalData as FormSubmission[]
-  const safe = (value: string) =>
-    format === 'csv' && /^[=+\-@\t\r]/.test(value) ? `'${value}` : value
+export function rowsOf(answers: FormSubmission[], csv: boolean) {
+  const safe = (value: string) => (csv && /^[=+\-@\t\r]/.test(value) ? `'${value}` : value)
   // A field may have the name of one of the first three columns.
   const column = (name: string) =>
     ['form', 'language', 'day'].includes(name) ? `${name} (field)` : name
@@ -160,6 +160,9 @@ const asTable: ExportBeforeHook = ({ format, originalData }) => {
     ),
   }))
 }
+
+const asTable: ExportBeforeHook = ({ format, originalData }) =>
+  rowsOf(originalData as FormSubmission[], format === 'csv')
 
 // Payload's own export, for answers alone. A file is only downloaded: one kept here would outlive the days of its form.
 export const answers: ImportExportPluginConfig = {
@@ -264,6 +267,25 @@ export const forms: PluginConfig = {
         },
         validate: (value: null | number | undefined) =>
           value == null || (Number.isInteger(value) && value > 0) || 'A whole number of days.',
+      },
+      {
+        name: 'sheet',
+        type: 'text',
+        label: 'For Google Sheets',
+        virtual: true,
+        access: { create: () => false, read: isAdmin, update: () => false },
+        admin: {
+          condition: (data) => Boolean(data.anonymous),
+          description:
+            'Put into the first cell of a sheet, it shows all answers and looks for new ones about once an hour. Whoever has it can read them.',
+          position: 'sidebar',
+          readOnly: true,
+        },
+        hooks: {
+          afterRead: [
+            ({ data }) => (data?.anonymous && data.id ? formulaOf(data.id, origin().href) : null),
+          ],
+        },
       },
     ],
   },

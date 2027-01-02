@@ -1,8 +1,6 @@
 # The words of krateron.com in Polish.
 
 language: Polski
-nav.legal: Informacje prawne
-nav.languages: Języki
 share.picture: Nazwa Krateron pikselowymi literami nad lodową planetą z czerwonymi i niebieskimi oddziałami.
 
 home.title: Krateron: strategia turowa na małej planecie
@@ -18,11 +16,6 @@ badge.web: Najnowsza wersja
 link.privacy: Prywatność
 link.imprint: Impressum
 link.support: Pomoc
-
-missing.title: Nie ma takiej strony: Krateron
-missing.description: Ta strona nie istnieje.
-missing.name: Zagubieni w kosmosie
-missing.text: Tu nie ma żadnej strony. Wróć do [Krateron]({home}).
 
 support.title: Pomoc do gry Krateron
 support.description: W grze Krateron coś jest nie tak albo coś jest niejasne? Napisz do nas e-mail lub otwórz zgłoszenie w serwisie GitHub. Co napisać i gdzie są twoje postępy.
@@ -49,7 +42,7 @@ imprint.letters.text: Znaki japońskie, koreańskie i chińskie powstały z czci
 privacy.title: Polityka prywatności gry Krateron
 privacy.description: Krateron nie wysyła nam danych o Państwu: bez konta u nas, reklam i śledzenia. Co zapisuje gra, co otrzymują Apple i Google i jakie mają Państwo prawa.
 privacy.name: Polityka prywatności
-privacy.date: Stan na 31 grudnia 2026 r. Dotyczy gry Krateron na iPhonie, iPadzie, Androidzie i w przeglądarce oraz tej witryny, krateron.com.
+privacy.date: Stan na 2 stycznia 2027 r. Dotyczy gry Krateron na iPhonie, iPadzie, Androidzie i w przeglądarce oraz tej witryny, krateron.com.
 privacy.short: Gra nie wysyła nam danych o Państwu. Bez konta u nas, bez reklam, zakupów, naszych statystyk i śledzenia. Od wersji 1.5, także w jej wersjach testowych, może łączyć się z Game Center lub Play Games, jeśli Państwo tego chcą.
 
 privacy.who: Administrator danych
@@ -118,7 +111,7 @@ privacy.survey.why.text: Aby ulepszać grę. To nasz prawnie uzasadniony interes
 privacy.survey.long: Jak długo
 privacy.survey.long.text: 365 dni. Potem odpowiedzi są usuwane automatycznie.
 privacy.survey.where: Gdzie
-privacy.survey.where.text: Jak każde zapytanie, Państwa odpowiedzi przechodzą przez Vercel, a stamtąd trafiają do bazy danych tej witryny. Prowadzi ją dla nas pod nazwą Neon firma Databricks, Inc., One Sansome St., Suite 2900, San Francisco, CA 94104, USA, na podstawie umowy (art. 28 RODO). Databricks ma certyfikat programu EU-US Data Privacy Framework (art. 45 RODO). Dodatkowym zabezpieczeniem są standardowe klauzule umowne (art. 46 RODO). Więcej: [informacja o prywatności Databricks](https://www.databricks.com/legal/privacynotice).
+privacy.survey.where.text: Jak każde zapytanie, Państwa odpowiedzi przechodzą przez Vercel, a stamtąd trafiają do bazy danych tej witryny. Prowadzi ją dla nas pod nazwą Neon firma Databricks, Inc., One Sansome St., Suite 2900, San Francisco, CA 94104, USA, na podstawie umowy (art. 28 RODO). Databricks ma certyfikat programu EU-US Data Privacy Framework (art. 45 RODO). Dodatkowym zabezpieczeniem są standardowe klauzule umowne (art. 46 RODO). Więcej: [informacja o prywatności Databricks](https://www.databricks.com/legal/privacynotice). Odpowiedzi czytamy w Arkuszach Google, które pobierają je z tej strony. Usługę prowadzi Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlandia. Odpowiedź jest tam widoczna tylko tak długo, jak długo przechowujemy ją tutaj.
 
 privacy.write: Jeśli Państwo do nas piszą
 privacy.write.mail: E-mail

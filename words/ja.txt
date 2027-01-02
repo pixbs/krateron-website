@@ -1,8 +1,6 @@
 # The words of krateron.com in Japanese.
 
 language: 日本語
-nav.legal: 法的情報
-nav.languages: 言語
 share.picture: ドット文字のKrateronの名前。その下に氷の星と、赤と青のユニット。
 
 home.title: Krateron：小さな星で戦うターン制戦略ゲーム
@@ -18,11 +16,6 @@ badge.web: 最新版
 link.privacy: プライバシー
 link.imprint: 運営者情報
 link.support: サポート
-
-missing.title: ページが見つかりません：Krateron
-missing.description: このページは存在しません。
-missing.name: 宇宙で迷子
-missing.text: ここにページはありません。[Krateron]({home})に戻る。
 
 support.title: Krateronのサポート
 support.description: Krateronの不具合や分からないことは、メールかGitHubのIssueでお知らせください。書いてほしいことと、進行状況の保存先もここにあります。
@@ -49,7 +42,7 @@ imprint.letters.text: 日本語、韓国語、中国語の文字は、TakWolfの
 privacy.title: Krateronのプライバシーポリシー
 privacy.description: Krateronがお客様のデータを当方に送ることはありません。当方へのアカウント登録、広告、トラッキングはありません。ゲームが保存するもの、AppleとGoogleに渡るもの、お客様の権利。
 privacy.name: プライバシー~ポリシー
-privacy.date: 2026年12月31日現在。iPhone、iPad、Android、ウェブ版のゲームKrateronと、このウェブサイトkrateron.comに適用されます。
+privacy.date: 2027年1月2日現在。iPhone、iPad、Android、ウェブ版のゲームKrateronと、このウェブサイトkrateron.comに適用されます。
 privacy.short: このゲームが、お客様のデータを当方に送ることはありません。広告、課金、トラッキングはなく、当方に登録するアカウントも、当方による統計もありません。バージョン1.5からは、そのテスト版も含めて、お客様が希望する場合に、Game CenterまたはPlay ゲームに接続できます。
 
 privacy.who: 責任者
@@ -118,7 +111,7 @@ privacy.survey.why.text: ゲームをよりよくするためです。これは�
 privacy.survey.long: 保管期間
 privacy.survey.long.text: 365日です。その後、回答は自動で削除されます。
 privacy.survey.where: 保管場所
-privacy.survey.where.text: 回答は、ほかのリクエストと同じようにVercelを経て、このサイトのデータベースに入ります。このデータベースは、Databricks, Inc.（One Sansome St., Suite 2900, San Francisco, CA 94104, 米国）が、Neonという名前で、契約に基づいて当方のために運営しています（GDPR第28条）。Databricksは、EU-米国データプライバシーフレームワークの認証を受けています（GDPR第45条）。その裏付けとして、標準契約条項があります（GDPR第46条）。詳しくは[Databricksのプライバシーポリシー](https://www.databricks.com/legal/privacynotice)をご覧ください。
+privacy.survey.where.text: 回答は、ほかのリクエストと同じようにVercelを経て、このサイトのデータベースに入ります。このデータベースは、Databricks, Inc.（One Sansome St., Suite 2900, San Francisco, CA 94104, 米国）が、Neonという名前で、契約に基づいて当方のために運営しています（GDPR第28条）。Databricksは、EU-米国データプライバシーフレームワークの認証を受けています（GDPR第45条）。その裏付けとして、標準契約条項があります（GDPR第46条）。詳しくは[Databricksのプライバシーポリシー](https://www.databricks.com/legal/privacynotice)をご覧ください。回答はGoogle スプレッドシートで読みます。スプレッドシートは、このサイトから回答を取得します。運営はGoogle Ireland Limited（Gordon House, Barrow Street, Dublin 4, アイルランド）です。回答がそこに表示されるのは、当方がここで保管している間だけです。
 
 privacy.write: 当方に~連絡する場合
 privacy.write.mail: メール

@@ -1,8 +1,6 @@
 # The words of krateron.com in Korean.
 
 language: 한국어
-nav.legal: 법적 고지
-nav.languages: 언어
 share.picture: 빨강과 파랑 유닛이 있는 얼음 별 위에 픽셀 글자로 쓴 Krateron 이름.
 
 home.title: Krateron: 작은 별에서 펼치는 턴제 전략 게임
@@ -18,11 +16,6 @@ badge.web: 최신 버전
 link.privacy: 개인정보
 link.imprint: 운영자
 link.support: 지원
-
-missing.title: 없는 페이지: Krateron
-missing.description: 이 페이지는 없다.
-missing.name: 우주 미아
-missing.text: 여기에는 페이지가 없다. [Krateron]({home}) 첫 화면으로 돌아가자.
 
 support.title: Krateron 지원
 support.description: Krateron에 잘못된 점이나 알기 어려운 점이 있나요? 메일을 보내거나 GitHub에 이슈를 남겨 주세요. 적을 내용과 진행 상황 저장 위치도 안내합니다.
@@ -49,7 +42,7 @@ imprint.letters.text: 일본어, 한국어, 중국어 글자는 TakWolf의 Fusio
 privacy.title: Krateron 개인정보 처리방침
 privacy.description: Krateron은 이용자 데이터를 저희에게 보내지 않으며 저희 쪽 계정, 광고, 추적이 없습니다. 게임이 저장하는 것, Apple과 Google이 받는 것, 이용자 권리.
 privacy.name: 개인정보 처리방침
-privacy.date: 2026년 12월 31일 기준. iPhone, iPad, Android, 웹의 게임 Krateron과 이 웹사이트 krateron.com에 대한 내용입니다.
+privacy.date: 2027년 1월 2일 기준. iPhone, iPad, Android, 웹의 게임 Krateron과 이 웹사이트 krateron.com에 대한 내용입니다.
 privacy.short: 이 게임은 이용자에 관한 데이터를 저희에게 보내지 않습니다. 광고, 구매, 추적이 없고, 저희 쪽에 만드는 계정이나 저희가 내는 통계도 없습니다. 버전 1.5부터는(테스트 버전 포함) 이용자가 원하면 게임을 Game Center나 Play 게임즈에 연결할 수 있습니다.
 
 privacy.who: 개인정보처리자
@@ -118,7 +111,7 @@ privacy.survey.why.text: 게임을 개선하기 위해서입니다. 이는 저�
 privacy.survey.long: 보관 기간
 privacy.survey.long.text: 365일입니다. 그 뒤에는 자동으로 삭제됩니다.
 privacy.survey.where: 보관하는 곳
-privacy.survey.where.text: 답변은 다른 요청과 같이 Vercel을 통해 이 사이트의 데이터베이스로 전달됩니다. 이 데이터베이스는 Databricks, Inc.(One Sansome St., Suite 2900, San Francisco, CA 94104, 미국)가 Neon이라는 이름으로 계약에 따라 저희를 위해 운영합니다(GDPR 제28조). Databricks는 EU-미국 데이터 프라이버시 프레임워크 인증을 받았습니다(GDPR 제45조). 표준계약조항이 이를 뒷받침합니다(GDPR 제46조). 자세한 내용: [Databricks 개인정보 처리방침](https://www.databricks.com/legal/privacynotice).
+privacy.survey.where.text: 답변은 다른 요청과 같이 Vercel을 통해 이 사이트의 데이터베이스로 전달됩니다. 이 데이터베이스는 Databricks, Inc.(One Sansome St., Suite 2900, San Francisco, CA 94104, 미국)가 Neon이라는 이름으로 계약에 따라 저희를 위해 운영합니다(GDPR 제28조). Databricks는 EU-미국 데이터 프라이버시 프레임워크 인증을 받았습니다(GDPR 제45조). 표준계약조항이 이를 뒷받침합니다(GDPR 제46조). 자세한 내용: [Databricks 개인정보 처리방침](https://www.databricks.com/legal/privacynotice). 답변은 Google 스프레드시트에서 읽으며, 스프레드시트가 이 사이트에서 답변을 가져옵니다. 이 서비스는 Google Ireland Limited(Gordon House, Barrow Street, Dublin 4, 아일랜드)가 운영합니다. 답변은 저희가 여기에서 보관하는 동안에만 그곳에 표시됩니다.
 
 privacy.write: 저희에게 연락하는 경우
 privacy.write.mail: 이메일

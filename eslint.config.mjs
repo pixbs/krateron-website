@@ -24,18 +24,7 @@ const eslintConfig = [
     },
   },
   {
-    ignores: [
-      '.next/',
-      'public/',
-      'today/',
-      'test/',
-      'dist/',
-      '.claude/',
-      'worker.js',
-      'languages.js',
-      'src/payload-types.ts',
-      'src/migrations/',
-    ],
+    ignores: ['.next/', 'public/', '.claude/', 'src/payload-types.ts', 'src/migrations/'],
   },
 ]
 

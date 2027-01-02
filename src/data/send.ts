@@ -1,5 +1,7 @@
 import 'server-only'
 
+import { randomBytes } from 'node:crypto'
+
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
@@ -106,7 +108,12 @@ export async function send(input: {
       form: form.id,
       language: input.lang,
       day: dayOf(Date.now()),
-      submissionData: filled.map(({ name, value }) => ({ field: name, value })),
+      // Payload's own id of a row begins with the second it was made, and no moment is kept.
+      submissionData: filled.map(({ name, value }) => ({
+        id: randomBytes(12).toString('hex'),
+        field: name,
+        value,
+      })),
     },
     depth: 0,
     ...site,

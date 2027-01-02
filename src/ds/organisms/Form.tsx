@@ -28,6 +28,8 @@ export function Form(props: {
   form: number
   fields: FormField[]
   submit: string | null
+  // What is read before the form is filled in, and no longer once it is sent.
+  intro?: ReactNode
   // The form's own words once it is sent, in place of the site's.
   thanks?: ReactNode
   language: Language
@@ -42,6 +44,7 @@ export function Form(props: {
   const [wrong, setWrong] = useState(fine)
   const opened = useRef(0)
   const form = useRef<HTMLFormElement>(null)
+  const trap = useRef<HTMLInputElement>(null)
   const answer = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -70,7 +73,8 @@ export function Form(props: {
           form: props.form,
           lang: props.language,
           values: Object.fromEntries(fields.map((field) => [field.name, valueOf(data, field)])),
-          trap: data.get('website'),
+          // Not by its name, which a field of the form may have too.
+          trap: trap.current?.value,
           waited: performance.now() - opened.current,
         }),
       })
@@ -105,8 +109,15 @@ export function Form(props: {
 
   return (
     <>
+      {state !== 'sent' && props.intro}
       {state !== 'sent' && (
-        <form className="form" noValidate onSubmit={onSubmit} ref={form}>
+        <form
+          className="form"
+          noValidate
+          onChange={() => state === 'empty' && setState('idle')}
+          onSubmit={onSubmit}
+          ref={form}
+        >
           {fields.map((field) => (
             <Field
               choose={words.choose}
@@ -122,7 +133,15 @@ export function Form(props: {
             />
           ))}
           {/* Only a machine fills what nobody sees. */}
-          <input aria-hidden className="form__trap" name="website" tabIndex={-1} type="text" />
+          <input
+            aria-hidden
+            autoComplete="off"
+            className="form__trap"
+            name="website"
+            ref={trap}
+            tabIndex={-1}
+            type="text"
+          />
           <div className="form__foot">
             <Button aria-disabled={sending} type="submit">
               {props.submit || words.send}

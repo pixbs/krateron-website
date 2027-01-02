@@ -98,7 +98,7 @@ Half an hour. Order matters.
     - Seen: `curl -I https://krateron.com/en/ --resolve krateron.com:443:<the A value>` answers 200 and `server: Vercel`.
 13. **Owner: move the domain**, at Cloudflare, both parts within a minute. Who asks in between may be told "nothing there" for up to 30 minutes.
     - Worker `krateron-website`, Settings, Domains & Routes: remove `krateron.com`. Do not delete the Worker, nor its certificate.
-    - DNS: `A`, name `@`, the value from step 12, **DNS only** (grey cloud), TTL 1 minute. No other `A` or `AAAA` for `@`.
+    - DNS: `A`, name `@`, the value from step 12, **DNS only** (grey cloud), TTL 1 minute. Nothing else for `@` stays there: if the record of the Worker is still listed, delete it first.
     - The record and the rule for www stay as they are. So do the nameservers: the DNS stays at Cloudflare.
 14. **Agent: look.** `curl -sI https://krateron.com/en/` says `server: Vercel`. Then step 9 once more with `new=https://krateron.com`, and `https://www.krateron.com` and `http://krateron.com` lead there. A game saved before the switch goes on at `/play/`.
 

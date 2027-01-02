@@ -10,6 +10,9 @@ export const pages = ['/', '/privacy', '/imprint', '/support']
 // A form sent sooner than a person can type is taken for a machine's.
 export const PATIENCE = 3100
 
+// The planet comes late on a busy computer.
+export const PLANET = { timeout: 20_000 }
+
 // Every test fails when a page of it throws, logs an error, misses a file, asks another host or keeps a cookie.
 export const test = base.extend<{ quiet: void }>({
   quiet: [

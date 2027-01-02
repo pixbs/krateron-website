@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 
-import { expect, languages, pages, test } from './test'
+import { expect, languages, pages, PLANET, test } from './test'
 
 // How a language is written in a page, where that is not its address.
 const written: Record<string, string> = { pt: 'pt-BR', 'zh-hans': 'zh-Hans', 'zh-hant': 'zh-Hant' }
@@ -141,6 +141,7 @@ for (const address of ['/en/', '/en/privacy', '/en/survey', '/en/nothing-here'])
       await page.setViewportSize({ width, height: 844 })
       await page.goto(address)
       await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+      if (address === '/en/') await expect(page.locator('canvas')).toBeVisible(PLANET)
       const { violations } = await new AxeBuilder({ page }).analyze()
       expect(
         violations.map(({ id, nodes }) => [id, ...nodes.map(({ target }) => target.join(' '))]),

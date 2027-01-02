@@ -24,11 +24,16 @@ test('the questionnaire is filled by keyboard and sent, and nothing of the sende
     if (['radio', 'checkbox'].includes(kind) && open) await page.keyboard.press('Space')
   }
   await expect(focused).toHaveText(en.form.send)
-  const questions = await page.locator('form .field').count()
+  const form = page.locator('form')
+  const questions = await form
+    .getByRole('radiogroup')
+    .or(form.getByRole('group'))
+    .or(form.getByRole('textbox'))
+    .count()
   expect(questions).toBeGreaterThan(5)
   await page.keyboard.press('Enter')
   await expect(page.getByText('Thank you! Your answers help')).toBeVisible()
-  await expect(page.locator('form')).toHaveCount(0)
+  await expect(form).toHaveCount(0)
 
   const api = await asAdmin(baseURL!)
   const found = await api.get(

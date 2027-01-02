@@ -29,7 +29,8 @@ export const words = {
 export type Spoken = keyof typeof words
 
 const kinds = ['text', 'email', 'textarea', 'select', 'checkbox', 'radio', 'checkboxes']
-export const fields = kinds.length
+// What a reader meets of them, where each choice has two options.
+export const controls = { textbox: 3, combobox: 1, radio: 2, checkbox: 3 } as const
 
 const formOf = (language: Spoken) => {
   const { label, long, text } = words[language]

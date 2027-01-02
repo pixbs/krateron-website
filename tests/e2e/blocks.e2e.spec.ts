@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 
-import { cases, fields, type Spoken, words } from './content'
-import { expect, test } from './test'
+import { cases, controls, type Spoken, words } from './content'
+import { expect, PLANET, test } from './test'
 
 // Each text and control that stands outside the window at its side, and the page itself where it scrolls that way.
 const outside = (page: Page) =>
@@ -43,7 +43,12 @@ for (const [slug, { links }] of Object.entries(cases))
         // In the two texts the sentence stands twice each, and once over the form.
         for (const line of await main.locator('p', { hasText: text }).all())
           await expect(line).toBeVisible()
-        await expect(main.locator('form').locator('.field')).toHaveCount(fields)
+        for (const [role, count] of Object.entries(controls))
+          await expect(main.getByRole(role as keyof typeof controls)).toHaveCount(count)
         await expect(main.getByRole('button')).toBeVisible()
+        expect(await outside(page)).toEqual([])
+        // The scene is fetched once its screen is in sight, and moves nothing out of the window.
+        await main.getByRole('link').first().scrollIntoViewIfNeeded()
+        await expect(main.locator('canvas')).toBeVisible(PLANET)
         expect(await outside(page)).toEqual([])
       })

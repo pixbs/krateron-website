@@ -1,12 +1,13 @@
 import { Children, isValidElement, type ReactNode } from 'react'
 
-import { type Language, toAddress } from '@/i18n/address'
+import type { Language } from '@/i18n/address'
 import type { Dictionary } from '@/i18n/en'
 import type { Page } from '@/payload-types'
 
 import { loadLetters } from '../atoms/letters'
 import { Heading } from '../molecules/Heading'
 import { Links, type SiteLink } from '../molecules/Links'
+import { Header } from '../organisms/Header'
 
 type Section = NonNullable<Page['sections']>[number]
 
@@ -29,9 +30,7 @@ export function Frame(props: {
 }) {
   const { children, hero, lang, language, name, title } = props
   loadLetters(language)
-  const links = (
-    <Links language={language} links={props.links} slug={props.slug} words={props.words} />
-  )
+  const links = { language, links: props.links, slug: props.slug, words: props.words }
 
   const bands: { hero: boolean; parts: ReactNode[] }[] = hero
     ? []
@@ -52,18 +51,15 @@ export function Frame(props: {
         <Main className="home__main" lang={lang}>
           {band.parts}
         </Main>
-        {at === 0 && <footer>{links}</footer>}
+        {at === 0 && (
+          <footer>
+            <Links {...links} />
+          </footer>
+        )}
       </div>
     ) : (
       <div className="text" key={at}>
-        {at === 0 && (
-          <header>
-            <a href={toAddress(language, '/')} translate="no">
-              {name}
-            </a>
-            {links}
-          </header>
-        )}
+        {at === 0 && <Header {...links} name={name} />}
         <Main className="sheet" lang={lang}>
           {band.parts}
         </Main>

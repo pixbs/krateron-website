@@ -1,26 +1,27 @@
-import { fromAddress, languages } from '@/i18n/address'
+import { type Language, toAddress } from '@/i18n/address'
+import type { Dictionary } from '@/i18n/en'
 
 import { loadLetters } from '../atoms/letters'
 import { Button } from '../molecules/Button'
 import { Heading, wholeOf } from '../molecules/Heading'
+import type { SiteLink } from '../molecules/Links'
+import { Header } from '../organisms/Header'
 
 // An address that has nothing, or a page that failed. In its text, [{name}] is the link to the first page.
 export function Lost(props: {
-  home: string
+  labels: Pick<Dictionary, 'languages' | 'links'>
+  language: Language
+  links: SiteLink[]
   name: string
   words: { retry?: string; text: string; title: string }
   onRetry?: () => void
 }) {
-  const { home, name, onRetry, words } = props
-  loadLetters(fromAddress(home).language ?? languages[0])
+  const { labels, language, links, name, onRetry, words } = props
+  loadLetters(language)
   const [before, after] = words.text.split('[{name}]')
   return (
     <div className="text">
-      <header>
-        <a href={home} translate="no">
-          {name}
-        </a>
-      </header>
+      <Header language={language} links={links} name={name} words={labels} />
       <main className="sheet">
         <Heading>{words.title}</Heading>
         <p>
@@ -28,7 +29,7 @@ export function Lost(props: {
             {before}
             {after !== undefined && (
               <>
-                <a href={home}>{name}</a>
+                <a href={toAddress(language, '/')}>{name}</a>
                 {after}
               </>
             )}

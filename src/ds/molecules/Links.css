@@ -79,7 +79,6 @@
 }
 
 .links details nav a {
-  min-height: var(--row);
   white-space: nowrap;
 }
 

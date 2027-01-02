@@ -32,7 +32,16 @@ export default async function RootLayout({ children, params }: LayoutProps<'/[la
   return (
     <html lang={tagOf(language)}>
       <body>
-        <Speak name={site?.name ?? ''} words={{ error: words.error, lost: words.lost }}>
+        <Speak
+          links={(site?.links ?? []).map(({ id, label, url }) => ({ id, label, url }))}
+          name={site?.name ?? ''}
+          words={{
+            error: words.error,
+            languages: words.languages,
+            links: words.links,
+            lost: words.lost,
+          }}
+        >
           {children}
         </Speak>
         {/* Only a render in draft mode for someone signed in has it, never a page made ahead. */}

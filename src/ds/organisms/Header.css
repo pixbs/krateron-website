@@ -1,0 +1,17 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  column-gap: var(--s-5);
+}
+
+.header > a {
+  min-height: var(--touch);
+  max-width: 100%;
+  display: flex;
+  align-items: center;
+  font: var(--big);
+  text-decoration: none;
+  text-transform: uppercase;
+}

@@ -126,9 +126,8 @@
   --s-7: calc(24 * var(--k));
   --underline: calc(2 * var(--k));
 
-  /* what a finger hits, and a row of a list of links */
+  /* what a finger hits */
   --touch: 44px;
-  --row: max(40px, calc(17 * var(--k)));
   --plate: calc(36 * var(--k));
 
   /* the sheet a text stands on */
@@ -182,9 +181,6 @@
     var(--a) var(--z),
     0 var(--z)
   );
-
-  --h-page: 100vh;
-  --h-screen: 100svh;
 }
 .text {
   --line: calc(17 * var(--k));
@@ -194,8 +190,11 @@
     --sheet-side: calc(16 * var(--k));
   }
 }
-/* motion, in steps as the pictures of a game */
+
+/* What k does not change: the height of a page and of a first screen, and motion, in steps as the pictures of a game. */
 :root {
+  --h-page: 100vh;
+  --h-screen: 100svh;
   --fall: 0.42s;
   --fall-after: 70ms;
   --beat: 4s;

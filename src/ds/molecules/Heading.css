@@ -1,0 +1,30 @@
+/* The heading of a page, in the largest letters that its longest word leaves room for. */
+.heading {
+  margin-bottom: var(--s-1);
+  font: var(--huge);
+}
+
+.heading[data-size='long'] {
+  font: var(--big);
+}
+
+@media (width <= 599px) {
+  .heading[data-size='wide'] {
+    font: var(--big);
+  }
+}
+
+/* The headings within a sheet, whoever wrote them. */
+.sheet h2 {
+  margin-top: var(--s-3);
+  padding-top: var(--s-4);
+  border-top: var(--k) solid;
+  font: var(--big);
+}
+
+.sheet h3 {
+  margin-top: var(--s-2);
+  font: inherit;
+  letter-spacing: var(--k);
+  text-shadow: var(--bold);
+}

@@ -1,0 +1,30 @@
+/* A list in a text. The empty marker, unlike none, still lets a screen reader say that it is a list. */
+.sheet :is(ul, ol) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.sheet ul {
+  list-style-type: '';
+}
+
+.sheet li {
+  position: relative;
+  margin-left: var(--s-3);
+}
+
+.sheet ol > li {
+  margin-left: var(--s-6);
+}
+
+/* A point of three pixels in the middle of the small letters of the first line. */
+.sheet ul > li:not(.nestedListItem)::before {
+  content: '';
+  position: absolute;
+  left: calc(-1 * var(--s-3));
+  top: calc((var(--line) - var(--dot)) / 2);
+  width: var(--dot);
+  height: var(--dot);
+  background: currentColor;
+}

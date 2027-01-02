@@ -1,6 +1,6 @@
 import en from '../../src/i18n/en'
 import { asAdmin } from './content'
-import { expect, PATIENCE, test } from './test'
+import { expect, PATIENCE, test } from './visitor'
 
 test.use({ viewport: { width: 390, height: 844 } })
 

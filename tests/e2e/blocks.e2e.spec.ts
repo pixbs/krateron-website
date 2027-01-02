@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 
 import { cases, controls, type Spoken, words } from './content'
-import { expect, PLANET, test } from './test'
+import { expect, PLANET, test } from './visitor'
 
 // Each text and control that stands outside the window at its side, and the page itself where it scrolls that way.
 const outside = (page: Page) =>

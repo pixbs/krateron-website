@@ -1,4 +1,4 @@
-import { expect, languages, pages, test } from './test'
+import { expect, languages, pages, test } from './visitor'
 
 const still = { maxRedirects: 0 }
 

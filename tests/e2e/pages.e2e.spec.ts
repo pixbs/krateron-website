@@ -1,7 +1,7 @@
 import AxeBuilder from '@axe-core/playwright'
 import type { Page } from '@playwright/test'
 
-import { expect, languages, pages, PLANET, test } from './test'
+import { expect, languages, pages, PLANET, test } from './visitor'
 
 // How a language is written in a page, where that is not its address.
 const written: Record<string, string> = { pt: 'pt-BR', 'zh-hans': 'zh-Hans', 'zh-hant': 'zh-Hant' }

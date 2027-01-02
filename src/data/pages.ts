@@ -9,6 +9,7 @@ import { cache } from 'react'
 import type { Media } from '@/payload-types'
 import { type Language, languages } from '@/i18n/address'
 import { wordsOf } from '@/i18n/words'
+import type { Picture } from '@/seo/head'
 
 // One tag covers every page, because each one shows what Site holds.
 const TAG = 'pages'
@@ -84,7 +85,7 @@ export async function getPage(language: Language, slug: string) {
 }
 
 // A shared link asks for one size, so only a picture with that cut is offered.
-export const forSharing = (upload: null | number | Media | undefined) => {
+export const forSharing = (upload: null | number | Media | undefined): null | Picture => {
   if (!upload || typeof upload !== 'object') return null
   const cut = upload.variants?.share
   return cut?.url && cut.width && cut.height
@@ -92,14 +93,31 @@ export const forSharing = (upload: null | number | Media | undefined) => {
     : null
 }
 
+// An icon is shown as it was uploaded.
+const asIcon = (upload: null | number | Media | undefined) =>
+  upload && typeof upload === 'object' && upload.url
+    ? {
+        sizes: upload.width && upload.height ? `${upload.width}x${upload.height}` : undefined,
+        type: upload.mimeType ?? undefined,
+        url: upload.url,
+      }
+    : null
+
 export const getSite = unstable_cache(
   async (language: Language) => {
     const payload = await getPayload({ config })
-    const { links, name, share } = await payload.findGlobal({
+    const { icon, links, name, share, sitemap, touchIcon } = await payload.findGlobal({
       slug: 'site',
       depth: 1,
       locale: language,
-      select: { links: true, name: true, share: true },
+      select: {
+        icon: true,
+        links: true,
+        name: true,
+        share: true,
+        sitemap: true,
+        touchIcon: true,
+      },
       ...site,
     })
     return {
@@ -108,6 +126,10 @@ export const getSite = unstable_cache(
       // A row not written in this language yet has no label.
       links: (links ?? []).filter(({ label }) => label),
       share: forSharing(share),
+      icon: asIcon(icon),
+      touchIcon: asIcon(touchIcon),
+      // The addresses beside the pages.
+      sitemap: (sitemap ?? []).map(({ url }) => url),
     }
   },
   [...key, 'site'],
@@ -126,27 +148,28 @@ export const getSpoken = unstable_cache(
   { tags: [TAG] },
 )
 
-// Only what is published in that language.
-async function slugsIn(language: Language, where?: Where) {
+// Only what is published in that language. A draft saved later does not change when a page was last published.
+async function publishedIn(language: Language, where?: Where) {
   const payload = await getPayload({ config })
   const { docs } = await payload.find({
     collection: 'pages',
     depth: 0,
     locale: language,
     pagination: false,
-    select: { slug: true },
+    select: { slug: true, updatedAt: true },
     where,
     ...site,
   })
-  return docs.map(({ slug }) => slug)
+  return docs.map(({ slug, updatedAt }) => ({ changed: updatedAt, slug }))
 }
 
 // The sitemap names no hidden page.
-export const getListedSlugs = (language: Language) =>
-  slugsIn(language, { hidden: { not_equals: true } })
+export const getListed = (language: Language) =>
+  publishedIn(language, { hidden: { not_equals: true } })
 
 // The addresses that are made ahead.
-export const getSlugs = (language: Language) => slugsIn(language)
+export const getSlugs = async (language: Language) =>
+  (await publishedIn(language)).map(({ slug }) => slug)
 
 // No page outlives a change.
 export function revalidatePages(): void {

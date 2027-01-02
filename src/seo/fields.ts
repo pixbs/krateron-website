@@ -69,7 +69,10 @@ export const structured: GroupField = {
     {
       name: 'name',
       type: 'text',
-      admin: { description: 'The same in every language. Without it: the name of the site.' },
+      admin: {
+        condition: isProduct,
+        description: 'The same in every language. Without it: the name of the site.',
+      },
     },
     {
       name: 'about',

@@ -1,45 +1,8 @@
-import { randomBytes } from 'node:crypto'
-
 import type { Language } from '@/i18n/address'
 import type { FactsBlock, TextBlock } from '@/payload-types'
 
+import { box, id, link, type Node, paragraph, plain, richText } from './rich'
 import { placesOf, read, wordsOf } from './words'
-
-type Node = { type: string; version: number; [key: string]: unknown }
-
-const id = () => randomBytes(12).toString('hex')
-
-const box = { direction: null, format: '', indent: 0 } as const
-
-const plain = (text: string): Node => ({
-  type: 'text',
-  version: 1,
-  detail: 0,
-  format: 0,
-  mode: 'normal',
-  style: '',
-  text,
-})
-
-const link = (text: string, url: string): Node => ({
-  ...box,
-  type: 'link',
-  version: 3,
-  children: [plain(text)],
-  fields: { linkType: 'custom', newTab: false, url },
-  id: id(),
-})
-
-const paragraph = (children: Node[]): Node => ({
-  ...box,
-  type: 'paragraph',
-  version: 1,
-  children,
-  textFormat: 0,
-  textStyle: '',
-})
-
-const richText = (children: Node[]) => ({ root: { ...box, type: 'root', version: 1, children } })
 
 // The sections of a page of text, out of its template of today and the words of a language.
 export function textPage(name: string, language: Language) {

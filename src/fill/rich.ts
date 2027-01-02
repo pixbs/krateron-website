@@ -35,4 +35,6 @@ export const paragraph = (children: Node[]): Node => ({
   textStyle: '',
 })
 
-export const richText = (children: Node[]) => ({ root: { ...box, type: 'root', version: 1, children } })
+export const richText = (children: Node[]) => ({
+  root: { ...box, type: 'root', version: 1, children },
+})

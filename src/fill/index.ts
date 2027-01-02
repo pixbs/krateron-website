@@ -72,40 +72,51 @@ async function site(payload: Payload): Promise<boolean> {
     overrideAccess: true,
   })
   if (before.name) return false
+  const name = homePage(english).title
   await whole(payload, async (req) => {
     const shared = { depth: 0, overrideAccess: true, req } as const
-    const alt = (language: Language) => ({ alt: wordsOf(language)('share.picture') })
-    const { id: share } = await payload.create({
-      ...shared,
-      collection: 'media',
-      data: alt(english),
-      filePath: fileURLToPath(new URL('../../public/assets/share.png', import.meta.url)),
-      locale: english,
-    })
+    const picture = async (file: string, alt: (language: Language) => string) => {
+      const { id } = await payload.create({
+        ...shared,
+        collection: 'media',
+        data: { alt: alt(english) },
+        filePath: fileURLToPath(new URL(`../../public/assets/${file}`, import.meta.url)),
+        locale: english,
+      })
+      for (const locale of others)
+        await payload.update({
+          ...shared,
+          id,
+          collection: 'media',
+          data: { alt: alt(locale) },
+          locale,
+        })
+      return id
+    }
     const labelled = (language: Language) =>
       links.map(({ url, word }) => ({ label: wordsOf(language)(word), url }))
     const { links: rows } = await payload.updateGlobal({
       ...shared,
       slug: 'site',
-      data: { name: homePage(english).title, links: labelled(english), share },
+      data: {
+        name,
+        links: labelled(english),
+        share: await picture('share.png', (language) => wordsOf(language)('share.picture')),
+        icon: await picture('icon.png', () => name),
+        touchIcon: await picture('icon-apple.png', () => name),
+        // The web game, which is no page of the admin.
+        sitemap: [{ url: '/play/' }],
+      },
       locale: english,
     })
-    for (const locale of others) {
-      await payload.update({
-        ...shared,
-        id: share,
-        collection: 'media',
-        data: alt(locale),
-        locale,
-      })
-      // The rows are shared by the languages, so each keeps its id.
+    // The rows are shared by the languages, so each keeps its id.
+    for (const locale of others)
       await payload.updateGlobal({
         ...shared,
         slug: 'site',
         data: { links: labelled(locale).map((link, at) => ({ ...link, id: rows?.[at].id })) },
         locale,
       })
-    }
   })
   return true
 }

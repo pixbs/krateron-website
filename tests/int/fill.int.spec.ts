@@ -111,14 +111,26 @@ describe('the site of today in the database', () => {
 
   it.each(languages)('has the first screen, in %s', async (one) => {
     const html = htmlOf('home', one)
-    const { sections } = await pageOf('home', one)
-    const { heading, lines, links } = sections![0] as HeroBlock
+    const { sections, structured } = await pageOf('home', one)
+    const { heading, lines, links, scene } = sections![0] as HeroBlock
+    expect(scene).toBe('planet')
     expect([heading, ...lines!.map(({ text }) => text)]).toEqual(shownToday(html))
     const badges = [
       ...html.matchAll(/class="badge" href="(.+?)">.+?<b>(.+?)<\/b><i>(.+?)<\/i>/gs),
     ].map(([, to, label, note]) => [to, textOf(label), textOf(note)])
     expect(badges).toHaveLength(3)
     expect(links!.map(({ label, note, url }) => [toHref(one, url), label, note])).toEqual(badges)
+    expect(links!.map(({ icon }) => icon)).toEqual(['phone', 'android', 'star'])
+    const thing = JSON.parse(html.match(/ld\+json">(.+?)<\/script>/s)![1])
+    expect(structured).toMatchObject({
+      kind: 'game',
+      about: thing.description,
+      genre: thing.genre,
+      systems: thing.operatingSystem.split(', '),
+      platforms: thing.gamePlatform,
+      price: 0,
+      author: { name: thing.author.name, url: thing.author.url },
+    })
   })
 
   it.each(languages)('has the links and the picture to share, in %s', async (one) => {
@@ -130,6 +142,8 @@ describe('the site of today in the database', () => {
       textOf(shown),
     )
     expect(site.share).toMatchObject({ alt: metaOf(html, 'og:image:alt'), width: 1200 })
+    expect([site.icon, site.touchIcon]).toMatchObject([{ width: 192 }, { width: 180 }])
+    expect(site.sitemap).toMatchObject([{ url: '/play/' }])
   })
 })
 

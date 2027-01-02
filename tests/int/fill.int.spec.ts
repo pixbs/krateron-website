@@ -1,45 +1,48 @@
-import { mkdtempSync, readFileSync, rmSync } from 'node:fs'
-import { tmpdir } from 'node:os'
-import path from 'node:path'
-import { pathToFileURL } from 'node:url'
+import { readFileSync } from 'node:fs'
 
 import config from '@payload-config'
 import { getPayload, type Payload } from 'payload'
-import { afterAll, beforeAll, describe, expect, it } from 'vitest'
+import { beforeAll, describe, expect, it } from 'vitest'
 
 import { fill } from '@/fill'
-import { type Language, languages, toHref } from '@/i18n/address'
+import { breaks, linesOf, placesOf } from '@/fill/words'
+import { type Language, languages } from '@/i18n/address'
 import type { FactsBlock, FormBlock, HeroBlock, Page, TextBlock } from '@/payload-types'
 
 let payload: Payload
 let written: string[]
 
-const names = ['home', 'privacy', 'imprint', 'support']
+const texts = ['privacy', 'imprint', 'support']
+const names = ['home', ...texts]
 const survey = JSON.parse(readFileSync('words/survey.json', 'utf8'))
 const trusted = { fallbackLocale: false, overrideAccess: true } as const
 
-// The site of today, which scripts/build.mjs makes out of `words` by itself.
-const today = mkdtempSync(path.join(tmpdir(), 'today-'))
-const htmlOf = (name: string, language: Language) =>
-  readFileSync(path.join(today, language, `${name.replace('home', 'index')}.html`), 'utf8')
+const MAIL = '[hey@pixbs.com](mailto:hey@pixbs.com)'
+// What a page shows that stands in no line of `words`.
+const further = [
+  'Apple',
+  'Google',
+  'Dimm Kyselov',
+  '(address)',
+  MAIL,
+  `Dimm Kyselov, (address)\n${MAIL}`,
+]
 
-const signs: Record<string, string> = { amp: '&', lt: '<', quot: '"', shy: '\u00ad' }
-// A text with its links as [text](address).
-const textOf = (html: string) =>
-  html
-    .replace(/<a href="(.+?)">(.+?)<\/a>/g, '[$2]($1)')
-    .replaceAll('<br>', '\n')
-    .replaceAll('<wbr>', '\u200b')
-    .replace(/<.+?>/g, '')
-    .replace(/&([a-z]+);/g, (_, sign) => signs[sign])
-const metaOf = (html: string, name: string) =>
-  textOf(html.match(new RegExp(`<meta (?:name|property)="${name}" content="(.+?)">`))![1])
-
-// Every line of a page of today, in its order.
-const shownToday = (html: string) =>
-  [...html.match(/<main>(.+)<\/main>/s)![1].matchAll(/<(h1|h2|p|dt|dd)(.*?)>(.+?)<\/\1>/gs)].map(
-    ([, , attributes, line]) => (attributes.match(/id="(.+?)"/)?.[1] ?? '') + textOf(line),
-  )
+// The lines of `words` whose names begin with this, as a page shows them: in their order, with every place filled.
+const linesFrom = (language: Language, start: string) => {
+  const places = placesOf(language)
+  return [...linesOf(language)]
+    .filter(([name]) => name.startsWith(`${start}.`))
+    .map(([name, text]) => [
+      name,
+      text
+        .replaceAll('~', breaks(language))
+        .replace(/\(\{([a-z]+)\}\)/g, (_, place) => `(${places[place]})`)
+        .replace(/\{([a-z]+)\}/g, (_, place) => `[${places[place].slice(7)}](${places[place]})`),
+    ])
+}
+const wordsIn = (language: Language, start: string) =>
+  Object.fromEntries(linesFrom(language, start))
 
 type Node = {
   children?: Node[]
@@ -53,19 +56,19 @@ const lineOf = (node: Node): string => {
   const line = node.children!.map(lineOf).join('')
   return node.type === 'link' ? `[${line}](${node.fields!.url})` : line
 }
-const linesOf = (body: TextBlock['body']): string[] =>
+const readOf = (body: TextBlock['body']): string[] =>
   (body.root.children as Node[]).flatMap((node) =>
     node.type === 'block'
-      ? node.fields!.items!.flatMap(({ name, text }) => [name, ...linesOf(text)])
+      ? node.fields!.items!.flatMap(({ name, text }) => [name, ...readOf(text)])
       : [lineOf(node)],
   )
-// The same of a page in the database.
-const shownNow = ({ sections, title }: Page) => [
+// Every line of a page in the database, in its order.
+const shown = ({ sections, title }: Page) => [
   title,
-  ...(sections as TextBlock[]).flatMap(({ anchor, body, heading, note }) => [
-    ...(heading ? [(anchor ?? '') + heading] : []),
+  ...(sections as TextBlock[]).flatMap(({ body, heading, note }) => [
+    ...(heading ? [heading] : []),
     ...(note ? [note] : []),
-    ...linesOf(body),
+    ...readOf(body),
   ]),
 ]
 
@@ -82,10 +85,8 @@ const pageOf = async (slug: string, locale: Language) => {
 }
 
 beforeAll(async () => {
-  // Neither side names the postal address here.
+  // The postal address is no part of the repository: a mark stands in its place.
   delete process.env.ADDRESS
-  const { build } = await import('../../scripts/build.mjs')
-  build(pathToFileURL(`${today}/`))
   payload = await getPayload({ config })
   await payload.delete({
     ...trusted,
@@ -109,57 +110,64 @@ beforeAll(async () => {
   written = await fill(payload)
 }, 120_000)
 
-afterAll(() => rmSync(today, { recursive: true }))
-
-describe('the site of today in the database', () => {
+describe('the first content in the database', () => {
   it('is written whole', () => {
     expect(written).toEqual(['site', ...names, 'survey'])
   })
 
-  it.each(languages)('has every line, link and description of its pages, in %s', async (one) => {
-    for (const name of names) {
-      const html = htmlOf(name, one)
+  it.each(languages)('has every line of the pages of text, in %s', async (one) => {
+    for (const name of texts) {
       const page = await pageOf(name, one)
+      const head = [`${name}.title`, `${name}.description`]
+      const lines = linesFrom(one, name)
       expect(page._status).toBe('published')
-      expect(page.searchTitle).toBe(textOf(html.match(/<title>(.+?)<\/title>/)![1]))
-      expect(page.description).toBe(metaOf(html, 'description'))
-      if (name !== 'home') expect(shownNow(page), name).toEqual(shownToday(html))
+      expect([page.searchTitle, page.description]).toEqual(
+        head.map((line) => wordsIn(one, name)[line]),
+      )
+      expect(shown(page).filter((line) => !further.includes(line))).toEqual(
+        lines.filter(([line]) => !head.includes(line)).map(([, text]) => text),
+      )
+      // Whoever runs the site is named on both, and nothing tells where.
+      const marks = shown(page).join().split('(address)').length - 1
+      expect(marks, name).toBe(name === 'support' ? 0 : 1)
     }
   })
 
+  it('has the places that links lead to', async () => {
+    const anchorsOf = async (name: string) =>
+      ((await pageOf(name, 'en')).sections as TextBlock[]).map(({ anchor }) => anchor ?? '')
+    expect(await anchorsOf('support')).toEqual(['', 'android'])
+    expect(await anchorsOf('privacy')).toEqual(['', 'object'])
+  })
+
   it.each(languages)('has the first screen, in %s', async (one) => {
-    const html = htmlOf('home', one)
-    const { sections, structured } = await pageOf('home', one)
-    const { heading, lines, links, scene } = sections![0] as HeroBlock
-    expect(scene).toBe('planet')
-    expect([heading, ...lines!.map(({ text }) => text)]).toEqual(shownToday(html))
-    const badges = [
-      ...html.matchAll(/class="badge" href="(.+?)">.+?<b>(.+?)<\/b><i>(.+?)<\/i>/gs),
-    ].map(([, to, label, note]) => [to, textOf(label), textOf(note)])
-    expect(badges).toHaveLength(3)
-    expect(links!.map(({ label, note, url }) => [toHref(one, url), label, note])).toEqual(badges)
-    expect(links!.map(({ icon }) => icon)).toEqual(['phone', 'android', 'star'])
-    const thing = JSON.parse(html.match(/ld\+json">(.+?)<\/script>/s)![1])
-    expect(structured).toMatchObject({
-      kind: 'game',
-      about: thing.description,
-      genre: thing.genre,
-      systems: thing.operatingSystem.split(', '),
-      platforms: thing.gamePlatform,
-      price: 0,
-      author: { name: thing.author.name, url: thing.author.url },
-    })
+    const { description, searchTitle, sections, structured } = await pageOf('home', one)
+    const { lines, links } = sections![0] as HeroBlock
+    const home = wordsIn(one, 'home')
+    const badge = wordsIn(one, 'badge')
+    expect({
+      'home.title': searchTitle,
+      'home.description': description,
+      'home.about': structured!.about,
+      'home.genre': structured!.genre,
+      'home.line': lines![0].text,
+      'home.short': lines![1].text,
+    }).toEqual(home)
+    expect(links!.map(({ icon, note }) => [icon, note])).toEqual([
+      ['phone', badge['badge.test']],
+      ['android', badge['badge.test']],
+      ['star', badge['badge.web']],
+    ])
   })
 
   it.each(languages)('has the links and the picture to share, in %s', async (one) => {
-    const html = htmlOf('home', one)
     const site = await payload.findGlobal({ ...trusted, slug: 'site', depth: 1, locale: one })
-    expect(site.name).toBe(metaOf(html, 'og:site_name'))
-    const shown = html.match(/<nav.+?<\/nav>/)![0]
-    expect(site.links!.map(({ label, url }) => `[${label}](${toHref(one, url)})`).join('')).toBe(
-      textOf(shown),
-    )
-    expect(site.share).toMatchObject({ alt: metaOf(html, 'og:image:alt'), width: 1200 })
+    expect(site.name).toBe('Krateron')
+    expect(
+      Object.fromEntries(site.links!.map(({ label, url }) => [url.replace('/', 'link.'), label])),
+    ).toEqual(wordsIn(one, 'link'))
+    const alt = wordsIn(one, 'share')['share.picture']
+    expect(site.share).toMatchObject({ alt, height: 630, width: 1200 })
     expect([site.icon, site.touchIcon]).toMatchObject([{ width: 192 }, { width: 180 }])
     expect(site.sitemap).toMatchObject([{ url: '/play/' }])
   })
@@ -184,7 +192,7 @@ describe('the site of today in the database', () => {
       locale: one,
     })
     expect(form).toMatchObject({ anonymous: true, keepDays: 365 })
-    expect(linesOf(form.confirmationMessage as TextBlock['body'])).toEqual(asked.thanks)
+    expect(readOf(form.confirmationMessage as TextBlock['body'])).toEqual(asked.thanks)
     const fields = form.fields!.map((field) => ({
       name: field.name,
       type: field.blockType,

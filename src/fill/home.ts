@@ -1,55 +1,44 @@
 import type { Language } from '@/i18n/address'
 import type { HeroBlock, Page } from '@/payload-types'
 
-import { read, wordsOf } from './words'
+import { wordsOf } from './words'
 
-// The drawings of the three badges, in their order.
-const icons = ['phone', 'android', 'star'] as const
-
-// The first page, out of its template of today and the words of a language.
+// The first page in a language.
 export function homePage(language: Language) {
   const say = wordsOf(language)
-  const said = (html: string) => html.replace(/\{\{([a-z.]+)\}\}/g, (_, key) => say(key))
-  const html = read('today/index.html')
-  const part = (pattern: RegExp) => {
-    const [, found] = html.match(pattern) ?? []
-    if (!found) throw new Error(`today/index.html has no ${pattern}`)
-    return found
-  }
   const hero: HeroBlock = {
     blockType: 'hero',
-    heading: part(/<h1.*?>(.+?)<\/h1>/).replace(/<.+?>/g, ''),
-    lines: [...part(/<div class="words">(.+?)<\/div>/s).matchAll(/<p>(.+?)<\/p>/g)].map(
-      ([, text]) => ({ text: said(text) }),
-    ),
-    links: [...html.matchAll(/<a class="badge" href="(.+?)">.+?<b>(.+?)<\/b><i>(.+?)<\/i>/gs)].map(
-      ([, to, label, note], at) => ({
-        label: said(label),
-        note: said(note),
-        // A page of this site is written without its language.
-        url: to.replace('{{root}}', ''),
-        icon: icons[at],
-      }),
-    ),
+    heading: 'KRATERON',
+    lines: [{ text: say('home.line') }, { text: say('home.short') }],
+    links: [
+      {
+        label: 'iPhone, iPad',
+        note: say('badge.test'),
+        url: 'https://testflight.apple.com/join/TvVjX3HH',
+        icon: 'phone',
+      },
+      // Google lets in only who is on a list, so this one tells how to get on it.
+      { label: 'Android', note: say('badge.test'), url: '/support#android', icon: 'android' },
+      { label: 'Web', note: say('badge.web'), url: '/play/', icon: 'star' },
+    ],
     scene: 'planet',
   }
-  const thing = JSON.parse(part(/<script type="application\/ld\+json">(.+?)<\/script>/s))
   const structured: Page['structured'] = {
     kind: 'game',
-    name: thing.name,
-    about: said(thing.description),
-    genre: said(thing.genre),
-    runs: thing['@type'][1],
-    category: thing.applicationCategory,
-    systems: thing.operatingSystem.split(', '),
-    platforms: thing.gamePlatform,
-    playMode: [thing.playMode],
-    price: thing.offers.price,
-    currency: thing.offers.priceCurrency,
-    author: { kind: thing.author['@type'], name: thing.author.name, url: thing.author.url },
+    name: 'Krateron',
+    about: say('home.about'),
+    genre: say('home.genre'),
+    runs: 'MobileApplication',
+    category: 'GameApplication',
+    systems: ['iOS', 'iPadOS', 'Android', 'web browser'],
+    platforms: ['iPhone', 'iPad', 'Android', 'Web'],
+    playMode: ['SinglePlayer'],
+    price: 0,
+    currency: 'EUR',
+    author: { kind: 'Person', name: 'Dimm Kyselov', url: 'https://dimm.co' },
   }
   return {
-    title: thing.name as string,
+    title: 'Krateron',
     searchTitle: say('home.title'),
     description: say('home.description'),
     sections: [hero],

@@ -1,5 +1,4 @@
-# The required check "ci". It waits for "today", the site on Cloudflare, and "site", the one on
-# Payload and Next.js. After the switch "today" goes, see docs/switch.md.
+# The required check "ci".
 name: ci
 
 on:
@@ -14,32 +13,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  today:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - name: Check out
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Set up Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: 24
-
-      - name: Test
-        run: node --test
-
-      - name: Lighthouse
-        run: |
-          npx --yes wrangler@4.177.0 dev --port 8787 &
-          curl --silent --output /dev/null --retry 30 --retry-delay 1 --retry-connrefused http://localhost:8787/
-          node scripts/lighthouse.mjs http://localhost:8787
-
-  site:
+  ci:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
@@ -118,7 +92,7 @@ jobs:
           pnpm test:int
 
       # The build renders what the database holds.
-      - name: Today's content fills a fresh database
+      - name: The first content fills a fresh database
         run: |
           pnpm payload migrate:fresh --force-accept-warning
           pnpm fill
@@ -137,15 +111,3 @@ jobs:
           pnpm start &
           curl --silent --output /dev/null --retry 30 --retry-delay 1 --retry-connrefused http://localhost:3000/en/
           node scripts/lighthouse.mjs http://localhost:3000 /en/ /en/privacy /en/survey
-
-  # A required job that is skipped counts as passed, so this one always runs and reads the results.
-  ci:
-    needs: [today, site]
-    if: always()
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    steps:
-      - name: Both passed
-        env:
-          RESULTS: ${{ join(needs.*.result, ' ') }}
-        run: test "$RESULTS" = "success success"

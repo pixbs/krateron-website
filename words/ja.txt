@@ -1,8 +1,6 @@
 # The words of krateron.com in Japanese.
 
 language: 日本語
-nav.legal: 法的情報
-nav.languages: 言語
 share.picture: ドット文字のKrateronの名前。その下に氷の星と、赤と青のユニット。
 
 home.title: Krateron：小さな星で戦うターン制戦略ゲーム
@@ -18,11 +16,6 @@ badge.web: 最新版
 link.privacy: プライバシー
 link.imprint: 運営者情報
 link.support: サポート
-
-missing.title: ページが見つかりません：Krateron
-missing.description: このページは存在しません。
-missing.name: 宇宙で迷子
-missing.text: ここにページはありません。[Krateron]({home})に戻る。
 
 support.title: Krateronのサポート
 support.description: Krateronの不具合や分からないことは、メールかGitHubのIssueでお知らせください。書いてほしいことと、進行状況の保存先もここにあります。

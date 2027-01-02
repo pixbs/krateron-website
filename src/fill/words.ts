@@ -8,30 +8,35 @@ export const read = (path: string) =>
 // Where a long word may break: with a hyphen, but in the scripts without blanks with none.
 export const breaks = (language: Language) => (/^(ja|zh)/.test(language) ? '\u200b' : '\u00ad')
 
-// The words of a language: a name, a colon, a blank, the text.
-export function wordsOf(language: Language): (name: string) => string {
+// The lines of a language: a name, a colon, a blank, the text. `~` stands where a long word may break.
+export function linesOf(language: Language): Map<string, string> {
   const file = `words/${hrefLangOf(language)}.txt`
-  const words = new Map(
+  return new Map(
     read(file)
       .split(/\r?\n/)
       .filter((line) => line && !line.startsWith('#'))
       .map((line) => {
         const [, name, text] = line.match(/^([a-z.]+): (.+)$/) ?? []
         if (!name) throw new Error(`${file}: ${line}`)
-        return [name, text.replaceAll('~', breaks(language))]
+        return [name, text]
       }),
   )
+}
+
+// The words of a language, by their names.
+export function wordsOf(language: Language): (name: string) => string {
+  const lines = linesOf(language)
   return (name) => {
-    const text = words.get(name)
-    if (!text) throw new Error(`${file} has no ${name}`)
-    return text
+    const text = lines.get(name)
+    if (!text) throw new Error(`The words in ${language} have no ${name}`)
+    return text.replaceAll('~', breaks(language))
   }
 }
 
 // Apple's names for some languages.
 const apple: Partial<Record<Language, string>> = { 'zh-hans': 'zh-cn', 'zh-hant': 'zh-tw' }
 
-// What the words leave open in curly brackets, as scripts/build.mjs puts it in.
+// What the words leave open in curly brackets.
 export function placesOf(language: Language): Record<string, string> {
   const own = apple[language] ?? tagOf(language).toLowerCase()
   return {

@@ -1,8 +1,6 @@
 # The words of krateron.com in German.
 
 language: Deutsch
-nav.legal: Rechtliches
-nav.languages: Sprachen
 share.picture: Der Name Krateron in Pixelbuchstaben über einem Planeten aus Eis mit roten und blauen Einheiten.
 
 home.title: Krateron: Rundenstrategie auf einem kleinen Planeten
@@ -18,11 +16,6 @@ badge.web: Neueste Version
 link.privacy: Datenschutz
 link.imprint: Impressum
 link.support: Support
-
-missing.title: Seite nicht gefunden: Krateron
-missing.description: Diese Seite gibt es nicht.
-missing.name: Verloren im All
-missing.text: Hier ist keine Seite. Zurück zu [Krateron]({home}).
 
 support.title: Support für Krateron
 support.description: In Krateron stimmt etwas nicht oder ist unklar? Schreib uns eine E-Mail oder eröffne ein Issue auf GitHub. Was hineingehört und wo dein Spielstand liegt.

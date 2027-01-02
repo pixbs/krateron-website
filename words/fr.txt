@@ -1,8 +1,6 @@
 # The words of krateron.com in French.
 
 language: Français
-nav.legal: Informations légales
-nav.languages: Langues
 share.picture: Le nom Krateron en lettres de pixels au-dessus d’une planète de glace, avec des unités rouges et bleues.
 
 home.title: Krateron : stratégie au tour par tour sur une petite planète
@@ -18,11 +16,6 @@ badge.web: Dernière version
 link.privacy: Confidentialité
 link.imprint: Mentions légales
 link.support: Assistance
-
-missing.title: Page introuvable : Krateron
-missing.description: Cette page n’existe pas.
-missing.name: À la dérive dans l’espace
-missing.text: Il n’y a pas de page ici. Retour à [Krateron]({home}).
 
 support.title: Assistance pour Krateron
 support.description: Un problème dans Krateron, ou quelque chose n’est pas clair ? Écris-nous ou ouvre un ticket sur GitHub. Que nous dire, et où se trouve ta progression.

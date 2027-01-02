@@ -1,14 +1,12 @@
 # The words of krateron.com. A name, a colon, a blank, the text. The name is never translated.
-# [text](address) is a link. {mail}, {address} and what else stands in curly brackets is put in by the build.
+# [text](address) is a link. {mail}, {address} and what else stands in curly brackets is put in by src/fill/words.ts.
 # ~ stands where a long word may break: a word in a heading has 14 letters at most in one piece. In Japanese and Chinese a
 # line with ~ breaks only there.
 # How a language is written: docs/words.md of the game, from version 1.4.0, https://github.com/pixbs/krateron-strategy.
 
 # How the language calls itself.
 language: English
-# For screen readers: the two lists of links, and what the picture for sharing shows.
-nav.legal: Legal
-nav.languages: Languages
+# What the picture for sharing shows.
 share.picture: The name Krateron in pixel letters over a planet of ice with red and blue squads.
 
 # In search results and shared links. Titles 60 letters at most, descriptions 70 to 160.
@@ -28,11 +26,6 @@ badge.web: Latest version
 link.privacy: Privacy
 link.imprint: Imprint
 link.support: Support
-
-missing.title: No such page: Krateron
-missing.description: This page does not exist.
-missing.name: Lost in space
-missing.text: There is no page here. Back to [Krateron]({home}).
 
 support.title: Support for Krateron
 support.description: Something in Krateron is wrong or unclear? Write us a mail or open an issue on GitHub. What to say, and where your progress is.

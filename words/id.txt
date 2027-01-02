@@ -1,8 +1,6 @@
 # The words of krateron.com in Indonesian.
 
 language: Bahasa Indonesia
-nav.legal: Informasi hukum
-nav.languages: Bahasa
 share.picture: Nama Krateron dalam huruf piksel di atas planet es dengan unit merah dan biru.
 
 home.title: Krateron: strategi bergiliran di planet kecil
@@ -18,11 +16,6 @@ badge.web: Versi terbaru
 link.privacy: Privasi
 link.imprint: Impresum
 link.support: Bantuan
-
-missing.title: Halaman tidak ada: Krateron
-missing.description: Halaman ini tidak ada.
-missing.name: Tersesat di luar angkasa
-missing.text: Tidak ada halaman di sini. Kembali ke [Krateron]({home}).
 
 support.title: Bantuan untuk Krateron
 support.description: Ada yang salah atau kurang jelas di Krateron? Kirim email atau buat laporan di GitHub. Apa yang perlu ditulis, dan di mana progresmu disimpan.

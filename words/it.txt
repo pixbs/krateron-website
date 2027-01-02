@@ -1,8 +1,6 @@
 # The words of krateron.com in Italian.
 
 language: Italiano
-nav.legal: Informazioni legali
-nav.languages: Lingue
 share.picture: Il nome Krateron in lettere di pixel sopra un pianeta di ghiaccio con unità rosse e blu.
 
 home.title: Krateron: strategia a turni su un piccolo pianeta
@@ -18,11 +16,6 @@ badge.web: Ultima versione
 link.privacy: Privacy
 link.imprint: Note legali
 link.support: Assistenza
-
-missing.title: Pagina non trovata: Krateron
-missing.description: Questa pagina non esiste.
-missing.name: Alla deriva nello spazio
-missing.text: Qui non c'è nessuna pagina. Torna a [Krateron]({home}).
 
 support.title: Assistenza per Krateron
 support.description: Qualcosa in Krateron non va o non è chiaro? Scrivici un'e-mail o apri una segnalazione su GitHub. Che cosa dirci e dove si trovano i tuoi progressi.

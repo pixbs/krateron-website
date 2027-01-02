@@ -1,8 +1,6 @@
 # The words of krateron.com in Turkish.
 
 language: Türkçe
-nav.legal: Yasal bilgiler
-nav.languages: Diller
 share.picture: Kırmızı ve mavi birimlerin durduğu buzdan bir gezegenin üzerinde piksel harflerle Krateron adı.
 
 home.title: Krateron: küçük bir gezegende sıra tabanlı strateji
@@ -18,11 +16,6 @@ badge.web: En son sürüm
 link.privacy: Gizlilik
 link.imprint: Künye
 link.support: Destek
-
-missing.title: Böyle bir sayfa yok: Krateron
-missing.description: Böyle bir sayfa yok.
-missing.name: Uzayda kayboldun
-missing.text: Burada sayfa yok. [Krateron]({home}) ana sayfasına dön.
 
 support.title: Krateron için destek
 support.description: Krateron'da yanlış ya da anlaşılmayan bir şey mi var? Bize e-posta yaz veya GitHub'da bildir. Ne yazman gerektiği ve ilerlemenin nerede durduğu burada.

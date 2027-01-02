@@ -1,8 +1,6 @@
 # The words of krateron.com in Polish.
 
 language: Polski
-nav.legal: Informacje prawne
-nav.languages: Języki
 share.picture: Nazwa Krateron pikselowymi literami nad lodową planetą z czerwonymi i niebieskimi oddziałami.
 
 home.title: Krateron: strategia turowa na małej planecie
@@ -18,11 +16,6 @@ badge.web: Najnowsza wersja
 link.privacy: Prywatność
 link.imprint: Impressum
 link.support: Pomoc
-
-missing.title: Nie ma takiej strony: Krateron
-missing.description: Ta strona nie istnieje.
-missing.name: Zagubieni w kosmosie
-missing.text: Tu nie ma żadnej strony. Wróć do [Krateron]({home}).
 
 support.title: Pomoc do gry Krateron
 support.description: W grze Krateron coś jest nie tak albo coś jest niejasne? Napisz do nas e-mail lub otwórz zgłoszenie w serwisie GitHub. Co napisać i gdzie są twoje postępy.

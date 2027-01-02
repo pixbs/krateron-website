@@ -1,8 +1,6 @@
 # The words of krateron.com in simplified Chinese.
 
 language: 简体中文
-nav.legal: 法律信息
-nav.languages: 语言
 share.picture: 像素字写成的Krateron，下方是一颗冰星球，上面有红蓝两方的小队。
 
 home.title: Krateron：小星球上的回合制策略游戏
@@ -18,11 +16,6 @@ badge.web: 最新版本
 link.privacy: 隐私
 link.imprint: 运营者信息
 link.support: 技术支持
-
-missing.title: 页面不存在：Krateron
-missing.description: 这个页面不存在。
-missing.name: 迷失太空
-missing.text: 这里没有页面。回到[Krateron]({home})。
 
 support.title: Krateron技术支持
 support.description: Krateron出了问题，或者有不清楚的地方？给我们写邮件，或在GitHub上提交问题。这里说明要写些什么，以及游戏进度存在哪里。

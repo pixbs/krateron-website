@@ -10,7 +10,7 @@ The planet is drawn by the game's own code, as WebAssembly. Drag turns it, a tap
 
 Payload CMS 4, Next.js 16 and React 19 on Vercel, with Postgres on Neon.
 
-Until the switch https://krateron.com is still the site before this one, plain HTML on Cloudflare: [docs/switch.md](docs/switch.md).
+What runs where: [docs/hosting.md](docs/hosting.md).
 
 ## Run it on your computer
 

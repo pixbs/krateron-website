@@ -17,15 +17,15 @@ export function Form(props: { language: Language; section: FormBlock; words: Dic
   return (
     <>
       {heading && <h2 id={anchor ?? undefined}>{heading}</h2>}
-      {text
-        ?.split('\n')
-        .filter(Boolean)
-        .map((line, at) => (
-          <p key={at}>{line}</p>
-        ))}
       <Fields
         fields={formFields(form)}
         form={form.id}
+        intro={text
+          ?.split('\n')
+          .filter(Boolean)
+          .map((line, at) => (
+            <p key={at}>{line}</p>
+          ))}
         language={props.language}
         submit={form.submitButtonLabel || null}
         thanks={

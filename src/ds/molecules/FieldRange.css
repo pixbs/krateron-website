@@ -214,16 +214,19 @@
   text-wrap: balance;
 }
 
-/* As wide as the longest word at least. Longer texts are read whole over the handle. */
+/* Longer ones are read whole over the handle. */
 .range__ends > span {
   display: -webkit-box;
-  overflow: clip;
-  overflow-wrap: break-word;
+  overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }
 
+/* Its words stay whole, up to this width. */
 .range__ends > :last-child {
+  overflow: clip;
+  overflow-wrap: break-word;
+  max-width: calc(3 / 5 * 100%);
   text-align: right;
 }
 

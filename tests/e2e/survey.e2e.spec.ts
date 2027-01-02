@@ -56,7 +56,7 @@ test('the questionnaire is filled by keyboard and sent, and nothing of the sende
     expect(Object.keys(answer).sort()).toEqual(['field', 'id', 'value'])
   // A slider sends the value of its step, as a radio button does.
   expect(submissionData).toContainEqual(
-    expect.objectContaining({ field: 'overall', value: 'very bad' }),
+    expect.objectContaining({ field: 'progress', value: 'no planet yet' }),
   )
 })
 
@@ -65,7 +65,7 @@ test('a slider is tapped, moved by the keyboard and cleared, and then sends noth
 }) => {
   await page.setViewportSize({ width: 320, height: 844 })
   await page.goto('/en/survey')
-  const slider = page.getByRole('slider', { name: 'How was Krateron for you?' })
+  const slider = page.getByRole('slider', { name: 'How far have you come?' })
   const says = (words: string) => expect(slider).toHaveAttribute('aria-valuetext', words)
   await says(en.form.choose)
   await expect(slider).toHaveValue('0')
@@ -78,13 +78,13 @@ test('a slider is tapped, moved by the keyboard and cleared, and then sends noth
     return { x: step!.x + step!.width / 2 - whole!.x, y: whole!.height / 2 }
   }
   await slider.click({ position: await middle(3) })
-  await says('So-so')
-  await expect(words).toHaveText('So-so')
+  await says('One solar system')
+  await expect(words).toHaveText('One solar system')
   await expect(words).toBeVisible()
   await slider.press('ArrowRight')
-  await says('Good')
+  await says('Several solar systems')
   await slider.press('End')
-  await says('Very good')
+  await says('All planets')
   const { violations } = await new AxeBuilder({ page }).analyze()
   expect(violations.map(({ id }) => id)).toEqual([])
   await slider.click({ position: await middle(0) })
@@ -98,7 +98,7 @@ test('a slider is tapped, moved by the keyboard and cleared, and then sends noth
     },
     (await middle(2)).x,
   )
-  await says('Bad')
+  await says('A few planets')
   await slider.press('Home')
   await says(en.form.choose)
 

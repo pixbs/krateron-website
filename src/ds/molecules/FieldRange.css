@@ -222,7 +222,11 @@
   -webkit-line-clamp: 3;
 }
 
+/* Its words stay whole, up to this width. */
 .range__ends > :last-child {
+  overflow: clip;
+  overflow-wrap: break-word;
+  max-width: calc(3 / 5 * 100%);
   text-align: right;
 }
 

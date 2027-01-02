@@ -1,7 +1,7 @@
 import type { Draw, Place } from '.'
 
 // What public/assets/planet.wasm offers, which planet/lib.rs makes out of the game.
-type Game = {
+export type Game = {
   at: () => number
   frame: (seconds: number) => number
   go: (planet: number) => void

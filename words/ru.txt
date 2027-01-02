@@ -1,8 +1,6 @@
 # The words of krateron.com in Russian.
 
 language: Русский
-nav.legal: Правовая информация
-nav.languages: Языки
 share.picture: Название Krateron пиксельными буквами над ледяной планетой с красными и синими отрядами.
 
 home.title: Krateron: пошаговая стратегия на маленькой планете
@@ -18,11 +16,6 @@ badge.web: Последняя версия
 link.privacy: Приватность
 link.imprint: Импрессум
 link.support: Поддержка
-
-missing.title: Страница не найдена: Krateron
-missing.description: Такой страницы нет.
-missing.name: Затерянные в космосе
-missing.text: Страницы здесь нет. Назад к [Krateron]({home}).
 
 support.title: Поддержка Krateron
 support.description: В Krateron что-то не так или непонятно? Напиши нам письмо или создай обращение на GitHub. Что написать и где хранится твой прогресс.

@@ -7,7 +7,7 @@ import type { Page } from '@/payload-types'
 import { homePage } from './home'
 import { surveyForm, surveyPage } from './survey'
 import { textPage } from './text'
-import { read, wordsOf } from './words'
+import { wordsOf } from './words'
 
 type Slug = 'forms' | 'media' | 'pages'
 type Writer = {
@@ -79,10 +79,7 @@ async function page(
   return true
 }
 
-// The links at the foot of every page of today.
-const links = [
-  ...read('today/parts/links.html').matchAll(/href="\{\{root\}\}(.+?)">\{\{(.+?)\}\}</g),
-].map(([, url, word]) => ({ url, word }))
+const texts = ['privacy', 'imprint', 'support'] as const
 
 // Writes the values every page shares, unless somebody has: the admin saves none without a name.
 async function site(payload: Payload): Promise<boolean> {
@@ -103,7 +100,7 @@ async function site(payload: Payload): Promise<boolean> {
         fileURLToPath(new URL(`../../public/assets/${file}`, import.meta.url)),
       )
     const labelled = (language: Language) =>
-      links.map(({ url, word }) => ({ label: wordsOf(language)(word), url }))
+      texts.map((name) => ({ label: wordsOf(language)(`link.${name}`), url: `/${name}` }))
     const { links: rows } = await payload.updateGlobal({
       ...shared,
       slug: 'site',
@@ -130,12 +127,12 @@ async function site(payload: Payload): Promise<boolean> {
   return true
 }
 
-// Fills an empty database with the site of today, in every language, and leaves alone what is there. Says what it wrote.
+// Fills an empty database with the first content, in every language, and leaves alone what is there. Says what it wrote.
 export async function fill(payload: Payload): Promise<string[]> {
   const written: string[] = []
   if (await site(payload)) written.push('site')
   if (await page(payload, 'home', async () => homePage)) written.push('home')
-  for (const name of ['privacy', 'imprint', 'support'])
+  for (const name of texts)
     if (await page(payload, name, async () => (language) => textPage(name, language)))
       written.push(name)
   const survey = async (write: Writer) => {

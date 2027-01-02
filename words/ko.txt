@@ -1,8 +1,6 @@
 # The words of krateron.com in Korean.
 
 language: 한국어
-nav.legal: 법적 고지
-nav.languages: 언어
 share.picture: 빨강과 파랑 유닛이 있는 얼음 별 위에 픽셀 글자로 쓴 Krateron 이름.
 
 home.title: Krateron: 작은 별에서 펼치는 턴제 전략 게임
@@ -18,11 +16,6 @@ badge.web: 최신 버전
 link.privacy: 개인정보
 link.imprint: 운영자
 link.support: 지원
-
-missing.title: 없는 페이지: Krateron
-missing.description: 이 페이지는 없다.
-missing.name: 우주 미아
-missing.text: 여기에는 페이지가 없다. [Krateron]({home}) 첫 화면으로 돌아가자.
 
 support.title: Krateron 지원
 support.description: Krateron에 잘못된 점이나 알기 어려운 점이 있나요? 메일을 보내거나 GitHub에 이슈를 남겨 주세요. 적을 내용과 진행 상황 저장 위치도 안내합니다.

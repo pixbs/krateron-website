@@ -14,15 +14,9 @@ https://krateron.com: one screen that leads to the stores and to the web game, t
 The commit hook, `.claude/hooks/guard.js` and the required checks `conventions` and `ci` enforce these. Do not work around them. The repository's rules are set by `scripts/repo/apply-settings.sh` from the files here; a change to them is a pull request.
 Once for each clone, if `pnpm install` has not done it: `git config core.hooksPath .githooks`.
 
-## Until the switch
-
-- https://krateron.com is still the site before this one: plain HTML on Cloudflare, out of `worker.js`, `wrangler.jsonc`, `languages.js`, `today`, `words` and `public`. Its tests stay green.
-- **Every push to `main` puts that site online.** Work for the new site goes into the branch `payload`, by pull requests against it.
-- The way over, step by step, and the way back: [docs/switch.md](docs/switch.md). Only the owner says when.
-
 ## From issue to merge
 
-Branch `<type>/<issue>-<slug>` from `payload`, after the switch from `main`. Build only what the issue lists; above about 800 hand-written lines, stop and split it. Look at it at phone, tablet and desktop size. Open one pull request: `Closes #n`, up to three lines on what changed. When `ci` and `conventions` are green: `gh pr merge <n> --squash`. Nothing makes `payload` wait for them, so look first. GitHub closes an issue by itself only for `main`: for `payload` close it by hand.
+Branch `<type>/<issue>-<slug>` from `main`. Build only what the issue lists; above about 800 hand-written lines, stop and split it. Look at it at phone, tablet and desktop size. Open one pull request: `Closes #n`, up to three lines on what changed. When `ci` and `conventions` are green: `gh pr merge <n> --squash`. **After a merge into `main` Vercel puts the site online**: [docs/hosting.md](docs/hosting.md).
 
 ## Blocks
 
@@ -36,7 +30,7 @@ Branch `<type>/<issue>-<slug>` from `payload`, after the switch from `main`. Bui
 
 It says what the game and this site really do. Something changes that touches data (statistics, an account, ads, a purchase, a permission, a call to the internet, another host, a form, a new question in the questionnaire): the policy changes first, in all languages, with a new date. For a change in the game: before that version ships.
 
-- Before the switch: the lines `privacy.*` in every file of `words`, in the same pull request. After it: the page `privacy` in the admin.
+- It is the page `privacy` in the admin. The lines `privacy.*` in every file of `words` follow it, so that an empty database never begins with an old one.
 - No statistics, no cookies for visitors, nothing loaded from other sites, no mail to third parties.
 - The postal address never stands in a file, an issue or a pull request: the repository is public. It is in the admin, and in `ADDRESS` only while `pnpm fill` runs.
 
@@ -64,7 +58,7 @@ Those of the game, https://github.com/pixbs/krateron-strategy, `docs/words.md`: 
 | Headers, the way to the web game | `next.config.ts` |
 | The planet: a module cut out of the game. `planet/build.sh` makes `public/assets/planet.wasm` and names the commit of the game | `planet` |
 | The letters of the game as web fonts. New characters in Japanese, Korean or Chinese: run `letters/font.py` once more. `letters/can.txt` lists what each font can write | `letters`, `public/assets/*.woff2` |
-| Hosting, cost, the web game behind `/play/` | `docs/switch.md` |
+| Hosting, cost, the web game behind `/play/`, the way back | `docs/hosting.md` |
 
 **`/play/` is the web game and stays at this address**: browsers keep the progress of its players under it. It is a Worker at Cloudflare that the game's own repository deploys.
 
@@ -77,7 +71,7 @@ Those of the game, https://github.com/pixbs/krateron-strategy, `docs/words.md`: 
 ## The database
 
 - The local database is a sandbox: when the migration tool asks a question, wipe it. Several worktrees at once: a database of its own for each, in `DATABASE_URL`.
-- Only `payload migrate` in a build ever touches preview or production. No dev server, test or script does. One exception: `pnpm fill`, once, by the owner, before the switch.
+- Only `payload migrate` in a build ever touches preview or production. No dev server, test or script does. One exception: `pnpm fill`, by the owner, into a database that is new and empty.
 - One migration when the feature is finished. A migration only adds or only removes; a removing one merges alone, and after it production is fixed forward.
 
 ## Commands
@@ -85,7 +79,7 @@ Those of the game, https://github.com/pixbs/krateron-strategy, `docs/words.md`: 
 | Command | Does |
 |---|---|
 | `pnpm dev` | the site and the admin at http://localhost:3000 |
-| `pnpm fill` | today's pages in all languages, into an empty database |
+| `pnpm fill` | the first pages in all languages, into an empty database |
 | `pnpm format`, `pnpm lint`, `pnpm typecheck` | what `ci` checks first |
 | `pnpm generate:types`, `pnpm generate:importmap` | after a change to a collection, a block or a part of the admin |
 | `pnpm payload migrate:create <name>` | the migration for it |
@@ -93,7 +87,6 @@ Those of the game, https://github.com/pixbs/krateron-strategy, `docs/words.md`: 
 | `pnpm build` | the production build |
 | `pnpm test:e2e` | the whole site in a browser, over the production build with what `pnpm fill` wrote. `SITE=https://<address>` before it: looks at a site that is online and writes nothing |
 | `node scripts/lighthouse.mjs <address> /en/ ...` | Lighthouse on phone and desktop for the pages named |
-| `node --test`, `npx wrangler dev` | the site before this one: its tests, and the site at http://localhost:8787. Until the switch |
 
 ## Smallest diff that passes
 

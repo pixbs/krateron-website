@@ -1,8 +1,6 @@
 # The words of krateron.com in Ukrainian.
 
 language: Українська
-nav.legal: Правова інформація
-nav.languages: Мови
 share.picture: Назва Krateron піксельними літерами над крижаною планетою з червоними й синіми загонами.
 
 home.title: Krateron: покрокова стратегія на маленькій планеті
@@ -18,11 +16,6 @@ badge.web: Найновіша версія
 link.privacy: Приватність
 link.imprint: Імпресум
 link.support: Підтримка
-
-missing.title: Сторінку не знайдено: Krateron
-missing.description: Такої сторінки немає.
-missing.name: Загублені в космосі
-missing.text: Сторінки тут немає. Назад до [Krateron]({home}).
 
 support.title: Підтримка Krateron
 support.description: У Krateron щось не так або незрозуміло? Напиши нам листа чи створи звернення на GitHub. Що написати і де зберігається твій прогрес.

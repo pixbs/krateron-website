@@ -1,0 +1,1217 @@
+{
+  "en": {
+    "title": "Krateron: your opinion",
+    "welcome": [
+      "Thank you for playing Krateron. Eight short questions, a few minutes. Skip any you like.",
+      "What you did not like helps the most. Write in your own language.",
+      "Your answers are anonymous. Please write no name and no address in them."
+    ],
+    "thanks": [
+      "Thank you! Your answers help to make Krateron better."
+    ],
+    "questions": [
+      {
+        "name": "overall",
+        "type": "one",
+        "text": "How was Krateron for you?",
+        "choices": {
+          "A1": "Very good",
+          "A2": "Good",
+          "A3": "So-so",
+          "A4": "Bad",
+          "A5": "Very bad"
+        }
+      },
+      {
+        "name": "most",
+        "type": "long",
+        "text": "What did you like most?"
+      },
+      {
+        "name": "least",
+        "type": "long",
+        "text": "What did you like least?"
+      },
+      {
+        "name": "won",
+        "type": "one",
+        "text": "What have you won so far?",
+        "choices": {
+          "A1": "No planet yet",
+          "A2": "A few planets",
+          "A3": "The whole first galaxy",
+          "A4": "More than one galaxy"
+        }
+      },
+      {
+        "name": "hard",
+        "type": "one",
+        "text": "How hard were the planets?",
+        "choices": {
+          "A1": "Far too easy",
+          "A2": "A little too easy",
+          "A3": "Just right",
+          "A4": "A little too hard",
+          "A5": "Far too hard"
+        }
+      },
+      {
+        "name": "unclear",
+        "type": "long",
+        "text": "At which moment was it unclear what to do? What did you try?",
+        "help": "Was it always clear? Then leave this empty."
+      },
+      {
+        "name": "stop",
+        "type": "long",
+        "text": "Think of the last time you played. Why did you stop?"
+      },
+      {
+        "name": "where",
+        "type": "several",
+        "text": "Where did you play?",
+        "help": "You can choose more than one.",
+        "choices": {
+          "D1": "iPhone or iPad",
+          "D2": "Android phone or tablet",
+          "D3": "Browser on a computer",
+          "D4": "Browser on a phone or tablet"
+        }
+      }
+    ]
+  },
+  "de": {
+    "title": "Krateron: deine Meinung",
+    "welcome": [
+      "Danke, dass du Krateron gespielt hast. Acht kurze Fragen, ein paar Minuten. Lass aus, was du nicht beantworten willst.",
+      "Was dir nicht gefallen hat, hilft am meisten. Schreib in deiner Sprache.",
+      "Deine Antworten sind anonym. Bitte schreib keinen Namen und keine Adresse hinein."
+    ],
+    "thanks": [
+      "Danke! Deine Antworten helfen, Krateron besser zu machen."
+    ],
+    "questions": [
+      {
+        "name": "overall",
+        "type": "one",
+        "text": "Wie war Krateron für dich?",
+        "choices": {
+          "A1": "Sehr gut",
+          "A2": "Gut",
+          "A3": "Geht so",
+          "A4": "Schlecht",
+          "A5": "Sehr schlecht"
+        }
+      },
+      {
+        "name": "most",
+        "type": "long",
+        "text": "Was hat dir am besten gefallen?"
+      },
+      {
+        "name": "least",
+        "type": "long",
+        "text": "Was hat dir am wenigsten gefallen?"
+      },
+      {
+        "name": "won",
+        "type": "one",
+        "text": "Was hast du bisher gewonnen?",
+        "choices": {
+          "A1": "Noch keinen Planeten",
+          "A2": "Ein paar Planeten",
+          "A3": "Die ganze erste Galaxie",
+          "A4": "Mehr als eine Galaxie"
+        }
+      },
+      {
+        "name": "hard",
+        "type": "one",
+        "text": "Wie schwer waren die Planeten?",
+        "choices": {
+          "A1": "Viel zu leicht",
+          "A2": "Etwas zu leicht",
+          "A3": "Genau richtig",
+          "A4": "Etwas zu schwer",
+          "A5": "Viel zu schwer"
+        }
+      },
+      {
+        "name": "unclear",
+        "type": "long",
+        "text": "In welchem Moment war unklar, was zu tun ist? Was hast du versucht?",
+        "help": "War immer alles klar? Dann lass das Feld leer."
+      },
+      {
+        "name": "stop",
+        "type": "long",
+        "text": "Denk an das letzte Mal, als du gespielt hast. Warum hast du aufgehört?"
+      },
+      {
+        "name": "where",
+        "type": "several",
+        "text": "Wo hast du gespielt?",
+        "help": "Du kannst mehrere auswählen.",
+        "choices": {
+          "D1": "iPhone oder iPad",
+          "D2": "Handy oder Tablet mit Android",
+          "D3": "Browser am Computer",
+          "D4": "Browser auf Handy oder Tablet"
+        }
+      }
+    ]
+  },
+  "fr": {
+    "title": "Krateron : ton avis",
+    "welcome": [
+      "Merci d’avoir joué à Krateron. Huit questions courtes, quelques minutes. Passe celles que tu veux.",
+      "Ce qui ne t’a pas plu nous aide le plus. Écris dans ta langue.",
+      "Tes réponses sont anonymes. N’y mets ni nom ni adresse, s’il te plaît."
+    ],
+    "thanks": [
+      "Merci ! Tes réponses aident à améliorer Krateron."
+    ],
+    "questions": [
+      {
+        "name": "overall",
+        "type": "one",
+        "text": "Comment as-tu trouvé Krateron ?",
+        "choices": {
+          "A1": "Très bien",
+          "A2": "Bien",
+          "A3": "Moyen",
+          "A4": "Mauvais",
+          "A5": "Très mauvais"
+        }
+      },
+      {
+        "name": "most",
+        "type": "long",
+        "text": "Qu’est-ce qui t’a plu le plus ?"
+      },
+      {
+        "name": "least",
+        "type": "long",
+        "text": "Qu’est-ce qui t’a plu le moins ?"
+      },
+      {
+        "name": "won",
+        "type": "one",
+        "text": "Qu’as-tu gagné jusqu’ici ?",
+        "choices": {
+          "A1": "Encore aucune planète",
+          "A2": "Quelques planètes",
+          "A3": "Toute la première galaxie",
+          "A4": "Plus d’une galaxie"
+        }
+      },
+      {
+        "name": "hard",
+        "type": "one",
+        "text": "Les planètes étaient-elles faciles ou difficiles ?",
+        "choices": {
+          "A1": "Beaucoup trop faciles",
+          "A2": "Un peu trop faciles",
+          "A3": "Juste comme il faut",
+          "A4": "Un peu trop difficiles",
+          "A5": "Beaucoup trop difficiles"
+        }
+      },
+      {
+        "name": "unclear",
+        "type": "long",
+        "text": "À quel moment ne savais-tu pas quoi faire ? Qu’as-tu essayé ?",
+        "help": "Tout était toujours clair ? Alors laisse ce champ vide."
+      },
+      {
+        "name": "stop",
+        "type": "long",
+        "text": "Pense à la dernière fois que tu as joué. Pourquoi as-tu arrêté ?"
+      },
+      {
+        "name": "where",
+        "type": "several",
+        "text": "Où as-tu joué ?",
+        "help": "Tu peux choisir plusieurs réponses.",
+        "choices": {
+          "D1": "iPhone ou iPad",
+          "D2": "Téléphone ou tablette Android",
+          "D3": "Navigateur sur ordinateur",
+          "D4": "Navigateur sur téléphone ou tablette"
+        }
+      }
+    ]
+  },
+  "es": {
+    "title": "Krateron: tu opinión",
+    "welcome": [
+      "Gracias por jugar a Krateron. Ocho preguntas cortas, unos minutos. Sáltate las que quieras.",
+      "Lo que no te gustó es lo que más ayuda. Escribe en tu idioma.",
+      "Tus respuestas son anónimas. Por favor, no pongas nombres ni direcciones."
+    ],
+    "thanks": [
+      "¡Gracias! Tus respuestas ayudan a mejorar Krateron."
+    ],
+    "questions": [
+      {
+        "name": "overall",
+        "type": "one",
+        "text": "¿Qué te pareció Krateron?",
+        "choices": {
+          "A1": "Muy bueno",
+          "A2": "Bueno",
+          "A3": "Regular",
+          "A4": "Malo",
+          "A5": "Muy malo"
+        }
+      },
+      {
+        "name": "most",
+        "type": "long",
+        "text": "¿Qué fue lo que más te gustó?"
+      },
+      {
+        "name": "least",
+        "type": "long",
+        "text": "¿Qué fue lo que menos te gustó?"
+      },
+      {
+        "name": "won",
+        "type": "one",
+        "text": "¿Qué has ganado hasta ahora?",
+        "choices": {
+          "A1": "Ningún planeta todavía",
+          "A2": "Algunos planetas",
+          "A3": "Toda la primera galaxia",
+          "A4": "Más de una galaxia"
+        }
+      },
+      {
+        "name": "hard",
+        "type": "one",
+        "text": "¿Te parecieron fáciles o difíciles los planetas?",
+        "choices": {
+          "A1": "Demasiado fáciles",
+          "A2": "Un poco más fáciles de lo ideal",
+          "A3": "En su punto justo",
+          "A4": "Un poco más difíciles de lo ideal",
+          "A5": "Demasiado difíciles"
+        }
+      },
+      {
+        "name": "unclear",
+        "type": "long",
+        "text": "¿En qué momento no estaba claro qué hacer? ¿Qué intentaste?",
+        "help": "¿Siempre estuvo claro? Entonces deja esto vacío."
+      },
+      {
+        "name": "stop",
+        "type": "long",
+        "text": "Piensa en la última vez que jugaste. ¿Por qué lo dejaste?"
+      },
+      {
+        "name": "where",
+        "type": "several",
+        "text": "¿Dónde jugaste?",
+        "help": "Puedes elegir más de una opción.",
+        "choices": {
+          "D1": "iPhone o iPad",
+          "D2": "Teléfono o tableta Android",
+          "D3": "Navegador en una computadora u ordenador",
+          "D4": "Navegador en un teléfono o tableta"
+        }
+      }
+    ]
+  },
+  "pt": {
+    "title": "Krateron: sua opinião",
+    "welcome": [
+      "Obrigado por jogar Krateron. Oito perguntas curtas, alguns minutos. Pule as que quiser.",
+      "O que você não gostou é o que mais ajuda. Escreva no seu idioma.",
+      "Suas respostas são anônimas. Por favor, não escreva nomes nem endereços."
+    ],
+    "thanks": [
+      "Obrigado! Suas respostas ajudam a melhorar o Krateron."
+    ],
+    "questions": [
+      {
+        "name": "overall",
+        "type": "one",
+        "text": "O que você achou do Krateron?",
+        "choices": {
+          "A1": "Muito bom",
+          "A2": "Bom",
+          "A3": "Mais ou menos",
+          "A4": "Ruim",
+          "A5": "Muito ruim"
+        }
+      },
+      {
+        "name": "most",
+        "type": "long",
+        "text": "Do que você mais gostou?"
+      },
+      {
+        "name": "least",
+        "type": "long",
+        "text": "Do que você menos gostou?"
+      },
+      {
+        "name": "won",
+        "type": "one",
+        "text": "O que você já ganhou até agora?",
+        "choices": {
+          "A1": "Nenhum planeta ainda",
+          "A2": "Alguns planetas",
+          "A3": "Toda a primeira galáxia",
+          "A4": "Mais de uma galáxia"
+        }
+      },
+      {
+        "name": "hard",
+        "type": "one",
+        "text": "Os planetas foram fáceis ou difíceis?",
+        "choices": {
+          "A1": "Fáceis demais",
+          "A2": "Um pouco fáceis demais",
+          "A3": "Na medida certa",
+          "A4": "Um pouco difíceis demais",
+          "A5": "Difíceis demais"
+        }
+      },
+      {
+        "name": "unclear",
+        "type": "long",
+        "text": "Em que momento não ficou claro o que fazer? O que você tentou?",
+        "help": "Sempre ficou claro? Então deixe em branco."
+      },
+      {
+        "name": "stop",
+        "type": "long",
+        "text": "Pense na última vez que você jogou. Por que parou?"
+      },
+      {
+        "name": "where",
+        "type": "several",
+        "text": "Onde você jogou?",
+        "help": "Você pode escolher mais de uma opção.",
+        "choices": {
+          "D1": "iPhone ou iPad",
+          "D2": "Celular ou tablet Android",
+          "D3": "Navegador no computador",
+          "D4": "Navegador no celular ou tablet"
+        }
+      }
+    ]
+  },
+  "it": {
+    "title": "Krateron: la tua opinione",
+    "welcome": [
+      "Grazie per aver giocato a Krateron. Otto domande brevi, pochi minuti. Salta quelle che vuoi.",
+      "Quello che non ti è piaciuto aiuta più di tutto. Scrivi nella tua lingua.",
+      "Le tue risposte sono anonime. Per favore, non scrivere nomi né indirizzi."
+    ],
+    "thanks": [
+      "Grazie! Le tue risposte aiutano a migliorare Krateron."
+    ],
+    "questions": [
+      {
+        "name": "overall",
+        "type": "one",
+        "text": "Come ti è sembrato Krateron?",
+        "choices": {
+          "A1": "Molto bello",
+          "A2": "Bello",
+          "A3": "Così così",
+          "A4": "Brutto",
+          "A5": "Molto brutto"
+        }
+      },
+      {
+        "name": "most",
+        "type": "long",
+        "text": "Che cosa ti è piaciuto di più?"
+      },
+      {
+        "name": "least",
+        "type": "long",
+        "text": "Che cosa ti è piaciuto di meno?"
+      },
+      {
+        "name": "won",
+        "type": "one",
+        "text": "Che cosa hai vinto finora?",
+        "choices": {
+          "A1": "Ancora nessun pianeta",
+          "A2": "Qualche pianeta",
+          "A3": "Tutta la prima galassia",
+          "A4": "Più di una galassia"
+        }
+      },
+      {
+        "name": "hard",
+        "type": "one",
+        "text": "Quanto erano difficili i pianeti?",
+        "choices": {
+          "A1": "Decisamente troppo facili",
+          "A2": "Un po’ troppo facili",
+          "A3": "Giusti così",
+          "A4": "Un po’ troppo difficili",
+          "A5": "Decisamente troppo difficili"
+        }
+      },
+      {
+        "name": "unclear",
+        "type": "long",
+        "text": "In quale momento non era chiaro che cosa fare? Che cosa hai provato a fare?",
+        "help": "È sempre stato tutto chiaro? Allora lascia vuoto."
+      },
+      {
+        "name": "stop",
+        "type": "long",
+        "text": "Pensa all’ultima volta che hai giocato. Perché hai smesso?"
+      },
+      {
+        "name": "where",
+        "type": "several",
+        "text": "Dove hai giocato?",
+        "help": "Puoi scegliere più di una risposta.",
+        "choices": {
+          "D1": "iPhone o iPad",
+          "D2": "Telefono o tablet Android",
+          "D3": "Browser su computer",
+          "D4": "Browser su telefono o tablet"
+        }
+      }
+    ]
+  },
+  "pl": {
+    "title": "Krateron: twoja opinia",
+    "welcome": [
+      "Dziękujemy za grę w Krateron. Osiem krótkich pytań, kilka minut. Możesz pominąć dowolne z nich.",
+      "Najbardziej pomaga to, co ci się nie podobało. Pisz w swoim języku.",
+      "Twoje odpowiedzi są anonimowe. Nie wpisuj, proszę, imion, nazwisk ani adresów."
+    ],
+    "thanks": [
+      "Dziękujemy! Twoje odpowiedzi pomagają ulepszać Krateron."
+    ],
+    "questions": [
+      {
+        "name": "overall",
+        "type": "one",
+        "text": "Jak oceniasz Krateron?",
+        "choices": {
+          "A1": "Bardzo dobrze",
+          "A2": "Dobrze",
+          "A3": "Tak sobie",
+          "A4": "Źle",
+          "A5": "Bardzo źle"
+        }
+      },
+      {
+        "name": "most",
+        "type": "long",
+        "text": "Co podobało ci się najbardziej?"
+      },
+      {
+        "name": "least",
+        "type": "long",
+        "text": "Co podobało ci się najmniej?"
+      },
+      {
+        "name": "won",
+        "type": "one",
+        "text": "Co udało ci się dotąd zdobyć?",
+        "choices": {
+          "A1": "Jeszcze żadnej planety",
+          "A2": "Kilka planet",
+          "A3": "Całą pierwszą galaktykę",
+          "A4": "Więcej niż jedną galaktykę"
+        }
+      },
+      {
+        "name": "hard",
+        "type": "one",
+        "text": "Jak trudne były planety?",
+        "choices": {
+          "A1": "O wiele za łatwe",
+          "A2": "Trochę za łatwe",
+          "A3": "W sam raz",
+          "A4": "Trochę za trudne",
+          "A5": "O wiele za trudne"
+        }
+      },
+      {
+        "name": "unclear",
+        "type": "long",
+        "text": "W którym momencie nie było jasne, co robić? Opisz krótko swoje próby.",
+        "help": "Wszystko było zawsze jasne? Zostaw to pole puste."
+      },
+      {
+        "name": "stop",
+        "type": "long",
+        "text": "Przypomnij sobie ostatnią rozgrywkę w Krateron. Co skłoniło cię do jej zakończenia?"
+      },
+      {
+        "name": "where",
+        "type": "several",
+        "text": "Na czym grasz w Krateron?",
+        "help": "Możesz wybrać więcej niż jedną odpowiedź.",
+        "choices": {
+          "D1": "iPhone lub iPad",
+          "D2": "Telefon lub tablet z Androidem",
+          "D3": "Przeglądarka na komputerze",
+          "D4": "Przeglądarka na telefonie lub tablecie"
+        }
+      }
+    ]
+  },
+  "tr": {
+    "title": "Krateron: senin görüşün",
+    "welcome": [
+      "Krateron’u oynadığın için teşekkürler. Sekiz kısa soru, birkaç dakika. İstediğini atlayabilirsin.",
+      "Beğenmediğin şeyleri bilmek bize en çok yardımcı olur. Kendi dilinde yaz.",
+      "Cevapların anonimdir. Lütfen isim ya da adres yazma."
+    ],
+    "thanks": [
+      "Teşekkürler! Cevapların Krateron’u geliştirmeye yardımcı oluyor."
+    ],
+    "questions": [
+      {
+        "name": "overall",
+        "type": "one",
+        "text": "Krateron’u nasıl buldun?",
+        "choices": {
+          "A1": "Çok iyi",
+          "A2": "İyi",
+          "A3": "Şöyle böyle",
+          "A4": "Kötü",
+          "A5": "Çok kötü"
+        }
+      },
+      {
+        "name": "most",
+        "type": "long",
+        "text": "En çok neyi beğendin?"
+      },
+      {
+        "name": "least",
+        "type": "long",
+        "text": "En az neyi beğendin?"
+      },
+      {
+        "name": "won",
+        "type": "one",
+        "text": "Şimdiye kadar ne kazandın?",
+        "choices": {
+          "A1": "Henüz hiç gezegen kazanmadım",
+          "A2": "Birkaç gezegen",
+          "A3": "İlk galaksinin tamamını",
+          "A4": "Birden fazla galaksi"
+        }
+      },
+      {
+        "name": "hard",
+        "type": "one",
+        "text": "Gezegenler ne kadar zordu?",
+        "choices": {
+          "A1": "Fazlasıyla kolay",
+          "A2": "Biraz fazla kolay",
+          "A3": "Tam kararında",
+          "A4": "Biraz fazla zor",
+          "A5": "Fazlasıyla zor"
+        }
+      },
+      {
+        "name": "unclear",
+        "type": "long",
+        "text": "Hangi anda ne yapacağın belli değildi? Ne denedin?",
+        "help": "Her şey hep açık mıydı? O zaman boş bırak."
+      },
+      {
+        "name": "stop",
+        "type": "long",
+        "text": "Son oynadığın zamanı düşün. Neden bıraktın?"
+      },
+      {
+        "name": "where",
+        "type": "several",
+        "text": "Nerede oynadın?",
+        "help": "Birden fazla seçebilirsin.",
+        "choices": {
+          "D1": "iPhone veya iPad",
+          "D2": "Android telefon veya tablet",
+          "D3": "Bilgisayarda tarayıcı",
+          "D4": "Telefonda veya tablette tarayıcı"
+        }
+      }
+    ]
+  },
+  "id": {
+    "title": "Krateron: pendapatmu",
+    "welcome": [
+      "Terima kasih sudah memainkan Krateron. Delapan pertanyaan singkat, beberapa menit saja. Lewati yang mana pun yang kamu mau.",
+      "Hal yang tidak kamu sukai justru paling membantu. Tulislah dalam bahasamu sendiri.",
+      "Jawabanmu anonim. Mohon jangan menulis nama atau alamat."
+    ],
+    "thanks": [
+      "Terima kasih! Jawabanmu membantu membuat Krateron lebih baik."
+    ],
+    "questions": [
+      {
+        "name": "overall",
+        "type": "one",
+        "text": "Bagaimana Krateron menurutmu?",
+        "choices": {
+          "A1": "Sangat bagus",
+          "A2": "Bagus",
+          "A3": "Biasa saja",
+          "A4": "Buruk",
+          "A5": "Sangat buruk"
+        }
+      },
+      {
+        "name": "most",
+        "type": "long",
+        "text": "Apa yang paling kamu sukai?"
+      },
+      {
+        "name": "least",
+        "type": "long",
+        "text": "Apa yang paling tidak kamu sukai?"
+      },
+      {
+        "name": "won",
+        "type": "one",
+        "text": "Apa yang sudah kamu menangkan sejauh ini?",
+        "choices": {
+          "A1": "Belum ada planet",
+          "A2": "Beberapa planet",
+          "A3": "Seluruh galaksi pertama",
+          "A4": "Lebih dari satu galaksi"
+        }
+      },
+      {
+        "name": "hard",
+        "type": "one",
+        "text": "Seberapa sulit planet-planetnya?",
+        "choices": {
+          "A1": "Terlalu mudah",
+          "A2": "Agak terlalu mudah",
+          "A3": "Pas",
+          "A4": "Agak terlalu sulit",
+          "A5": "Terlalu sulit"
+        }
+      },
+      {
+        "name": "unclear",
+        "type": "long",
+        "text": "Pada saat apa kamu tidak tahu harus berbuat apa? Apa yang kamu coba?",
+        "help": "Selalu jelas? Kosongkan saja."
+      },
+      {
+        "name": "stop",
+        "type": "long",
+        "text": "Ingat terakhir kali kamu bermain. Kenapa kamu berhenti?"
+      },
+      {
+        "name": "where",
+        "type": "several",
+        "text": "Di mana kamu bermain?",
+        "help": "Kamu boleh memilih lebih dari satu.",
+        "choices": {
+          "D1": "iPhone atau iPad",
+          "D2": "Ponsel atau tablet Android",
+          "D3": "Browser di komputer",
+          "D4": "Browser di ponsel atau tablet"
+        }
+      }
+    ]
+  },
+  "uk": {
+    "title": "Krateron: твоя думка",
+    "welcome": [
+      "Дякуємо за гру в Krateron. Вісім коротких запитань, кілька хвилин. Можна пропустити будь-яке.",
+      "Найбільше допомагає те, що тобі не сподобалося. Пиши своєю мовою.",
+      "Відповіді анонімні. Будь ласка, не вказуй імен та адрес."
+    ],
+    "thanks": [
+      "Дякуємо! Твої відповіді допомагають зробити Krateron кращим."
+    ],
+    "questions": [
+      {
+        "name": "overall",
+        "type": "one",
+        "text": "Як тобі Krateron?",
+        "choices": {
+          "A1": "Дуже добре",
+          "A2": "Добре",
+          "A3": "Так собі",
+          "A4": "Погано",
+          "A5": "Дуже погано"
+        }
+      },
+      {
+        "name": "most",
+        "type": "long",
+        "text": "Що сподобалося найбільше?"
+      },
+      {
+        "name": "least",
+        "type": "long",
+        "text": "Що сподобалося найменше?"
+      },
+      {
+        "name": "won",
+        "type": "one",
+        "text": "Що вже вдалося здобути?",
+        "choices": {
+          "A1": "Ще жодної планети",
+          "A2": "Кілька планет",
+          "A3": "Усю першу галактику",
+          "A4": "Більше ніж одну галактику"
+        }
+      },
+      {
+        "name": "hard",
+        "type": "one",
+        "text": "Наскільки складними були планети?",
+        "choices": {
+          "A1": "Занадто легкими",
+          "A2": "Трохи залегкими",
+          "A3": "Саме такими, як треба",
+          "A4": "Трохи заскладними",
+          "A5": "Занадто складними"
+        }
+      },
+      {
+        "name": "unclear",
+        "type": "long",
+        "text": "У який момент було незрозуміло, що робити? Опиши свої спроби розібратися.",
+        "help": "Усе завжди було зрозуміло? Тоді залиш поле порожнім."
+      },
+      {
+        "name": "stop",
+        "type": "long",
+        "text": "Згадай свою останню гру в Krateron. Що спонукало тебе зупинитися?"
+      },
+      {
+        "name": "where",
+        "type": "several",
+        "text": "Де ти граєш у Krateron?",
+        "help": "Можна вибрати кілька варіантів.",
+        "choices": {
+          "D1": "iPhone або iPad",
+          "D2": "Телефон або планшет з Android",
+          "D3": "Браузер на комп’ютері",
+          "D4": "Браузер на телефоні або планшеті"
+        }
+      }
+    ]
+  },
+  "ru": {
+    "title": "Krateron: твоё мнение",
+    "welcome": [
+      "Спасибо за игру в Krateron. Восемь коротких вопросов, несколько минут. Любой можно пропустить.",
+      "Больше всего помогает то, что тебе не понравилось. Пиши на своём языке.",
+      "Ответы анонимны. Пожалуйста, не указывай имён и адресов."
+    ],
+    "thanks": [
+      "Спасибо! Твои ответы помогают сделать Krateron лучше."
+    ],
+    "questions": [
+      {
+        "name": "overall",
+        "type": "one",
+        "text": "Как тебе Krateron?",
+        "choices": {
+          "A1": "Очень хорошо",
+          "A2": "Хорошо",
+          "A3": "Так себе",
+          "A4": "Плохо",
+          "A5": "Очень плохо"
+        }
+      },
+      {
+        "name": "most",
+        "type": "long",
+        "text": "Что понравилось больше всего?"
+      },
+      {
+        "name": "least",
+        "type": "long",
+        "text": "Что понравилось меньше всего?"
+      },
+      {
+        "name": "won",
+        "type": "one",
+        "text": "Что уже удалось пройти?",
+        "choices": {
+          "A1": "Пока ни одной планеты",
+          "A2": "Несколько планет",
+          "A3": "Всю первую галактику",
+          "A4": "Больше одной галактики"
+        }
+      },
+      {
+        "name": "hard",
+        "type": "one",
+        "text": "Насколько сложными были планеты?",
+        "choices": {
+          "A1": "Слишком лёгкими",
+          "A2": "Чуть легче, чем надо",
+          "A3": "В самый раз",
+          "A4": "Чуть сложнее, чем надо",
+          "A5": "Слишком сложными"
+        }
+      },
+      {
+        "name": "unclear",
+        "type": "long",
+        "text": "В какой момент было непонятно, что делать? Опиши свои попытки разобраться.",
+        "help": "Всё всегда было понятно? Тогда оставь поле пустым."
+      },
+      {
+        "name": "stop",
+        "type": "long",
+        "text": "Вспомни свою последнюю игру в Krateron. Что побудило тебя остановиться?"
+      },
+      {
+        "name": "where",
+        "type": "several",
+        "text": "Где ты играешь в Krateron?",
+        "help": "Можно выбрать несколько вариантов.",
+        "choices": {
+          "D1": "iPhone или iPad",
+          "D2": "Телефон или планшет с Android",
+          "D3": "Браузер на компьютере",
+          "D4": "Браузер на телефоне или планшете"
+        }
+      }
+    ]
+  },
+  "ja": {
+    "title": "Krateron：ご意見をお聞かせください",
+    "welcome": [
+      "Krateronを遊んでいただき、ありがとうございます。短い質問が8つ、数分で終わります。答えたくない質問は飛ばしてかまいません。",
+      "気に入らなかった点が、いちばん参考になります。日本語でそのままお書きください。",
+      "回答は匿名です。名前や住所は書かないでください。"
+    ],
+    "thanks": [
+      "ありがとうございました。いただいた回答は、Krateronの改善に役立てます。"
+    ],
+    "questions": [
+      {
+        "name": "overall",
+        "type": "one",
+        "text": "Krateronはいかがでしたか？",
+        "choices": {
+          "A1": "とても良い",
+          "A2": "良い",
+          "A3": "どちらとも言えない",
+          "A4": "悪い",
+          "A5": "とても悪い"
+        }
+      },
+      {
+        "name": "most",
+        "type": "long",
+        "text": "いちばん良かったのは何ですか？"
+      },
+      {
+        "name": "least",
+        "type": "long",
+        "text": "いちばん良くなかったのは何ですか？"
+      },
+      {
+        "name": "won",
+        "type": "one",
+        "text": "これまでに獲得した星は？",
+        "choices": {
+          "A1": "まだひとつもない",
+          "A2": "いくつかの星",
+          "A3": "最初の銀河の星すべて",
+          "A4": "2つ以上の銀河"
+        }
+      },
+      {
+        "name": "hard",
+        "type": "one",
+        "text": "星の難しさはどうでしたか？",
+        "choices": {
+          "A1": "簡単すぎる",
+          "A2": "少し簡単すぎる",
+          "A3": "ちょうどよい",
+          "A4": "少し難しすぎる",
+          "A5": "難しすぎる"
+        }
+      },
+      {
+        "name": "unclear",
+        "type": "long",
+        "text": "何をすればよいか分からなかったのは、どんな場面ですか？ そのとき何を試しましたか？",
+        "help": "いつも分かりやすかった場合は、空欄のままにしてください。"
+      },
+      {
+        "name": "stop",
+        "type": "long",
+        "text": "最後に遊んだときのことを思い出してください。なぜやめましたか？"
+      },
+      {
+        "name": "where",
+        "type": "several",
+        "text": "どの端末で遊びましたか？",
+        "help": "いくつでも選べます。",
+        "choices": {
+          "D1": "iPhoneまたはiPad",
+          "D2": "Androidのスマートフォンまたはタブレット",
+          "D3": "パソコンのブラウザー",
+          "D4": "スマートフォンまたはタブレットのブラウザー"
+        }
+      }
+    ]
+  },
+  "ko": {
+    "title": "Krateron: 의견을 들려주세요",
+    "welcome": [
+      "Krateron을 플레이해 주셔서 감사합니다. 짧은 질문 8개, 몇 분이면 끝납니다. 원하지 않는 질문은 건너뛰어도 됩니다.",
+      "마음에 들지 않았던 점이 가장 큰 도움이 됩니다. 한국어로 편하게 써 주세요.",
+      "답변은 익명입니다. 이름이나 주소는 쓰지 말아 주세요."
+    ],
+    "thanks": [
+      "감사합니다! 보내 주신 답변은 Krateron을 더 좋게 만드는 데 쓰입니다."
+    ],
+    "questions": [
+      {
+        "name": "overall",
+        "type": "one",
+        "text": "Krateron은 어땠나요?",
+        "choices": {
+          "A1": "아주 좋았어요",
+          "A2": "좋았어요",
+          "A3": "그저 그랬어요",
+          "A4": "별로였어요",
+          "A5": "아주 별로였어요"
+        }
+      },
+      {
+        "name": "most",
+        "type": "long",
+        "text": "가장 마음에 든 점은 무엇인가요?"
+      },
+      {
+        "name": "least",
+        "type": "long",
+        "text": "가장 마음에 들지 않은 점은 무엇인가요?"
+      },
+      {
+        "name": "won",
+        "type": "one",
+        "text": "지금까지 별을 얼마나 얻었나요?",
+        "choices": {
+          "A1": "아직 하나도 없어요",
+          "A2": "별 몇 개",
+          "A3": "첫 번째 은하 전체",
+          "A4": "은하 두 개 이상"
+        }
+      },
+      {
+        "name": "hard",
+        "type": "one",
+        "text": "별의 난이도는 어땠나요?",
+        "choices": {
+          "A1": "너무 쉬웠어요",
+          "A2": "조금 쉬웠어요",
+          "A3": "딱 좋았어요",
+          "A4": "조금 어려웠어요",
+          "A5": "너무 어려웠어요"
+        }
+      },
+      {
+        "name": "unclear",
+        "type": "long",
+        "text": "무엇을 해야 할지 알 수 없었던 순간은 언제였나요? 그때 무엇을 해 보았나요?",
+        "help": "항상 분명했다면 비워 두세요."
+      },
+      {
+        "name": "stop",
+        "type": "long",
+        "text": "마지막으로 플레이했을 때를 떠올려 보세요. 왜 그만두었나요?"
+      },
+      {
+        "name": "where",
+        "type": "several",
+        "text": "어떤 기기에서 플레이했나요?",
+        "help": "여러 개를 선택할 수 있습니다.",
+        "choices": {
+          "D1": "iPhone 또는 iPad",
+          "D2": "Android 휴대폰 또는 태블릿",
+          "D3": "컴퓨터 브라우저",
+          "D4": "휴대폰 또는 태블릿 브라우저"
+        }
+      }
+    ]
+  },
+  "zh-hans": {
+    "title": "Krateron：说说你的看法",
+    "welcome": [
+      "感谢你玩 Krateron。一共八个小问题，几分钟就好。不想答的可以跳过。",
+      "你不喜欢的地方，对我们帮助最大。用中文写就行。",
+      "回答是匿名的。请不要写姓名和地址。"
+    ],
+    "thanks": [
+      "谢谢！你的回答会让 Krateron 变得更好。"
+    ],
+    "questions": [
+      {
+        "name": "overall",
+        "type": "one",
+        "text": "你觉得 Krateron 怎么样？",
+        "choices": {
+          "A1": "很好",
+          "A2": "好",
+          "A3": "一般",
+          "A4": "不好",
+          "A5": "很不好"
+        }
+      },
+      {
+        "name": "most",
+        "type": "long",
+        "text": "你最喜欢这个游戏的哪一点？"
+      },
+      {
+        "name": "least",
+        "type": "long",
+        "text": "你最不喜欢这个游戏的哪一点？"
+      },
+      {
+        "name": "won",
+        "type": "one",
+        "text": "到目前为止，你赢下了多少？",
+        "choices": {
+          "A1": "还没有赢下星球",
+          "A2": "几个星球",
+          "A3": "整个第一个星系",
+          "A4": "不止一个星系"
+        }
+      },
+      {
+        "name": "hard",
+        "type": "one",
+        "text": "这些星球的难度怎么样？",
+        "choices": {
+          "A1": "太简单",
+          "A2": "有点太简单",
+          "A3": "刚刚好",
+          "A4": "有点太难",
+          "A5": "太难"
+        }
+      },
+      {
+        "name": "unclear",
+        "type": "long",
+        "text": "什么时候你不清楚该做什么？你当时试了什么？",
+        "help": "一直都很清楚？那就留空。"
+      },
+      {
+        "name": "stop",
+        "type": "long",
+        "text": "回想你上一次玩的时候。为什么停下来了？"
+      },
+      {
+        "name": "where",
+        "type": "several",
+        "text": "你用什么设备玩的？",
+        "help": "可以选多项。",
+        "choices": {
+          "D1": "iPhone 或 iPad",
+          "D2": "安卓手机或平板",
+          "D3": "电脑浏览器",
+          "D4": "手机或平板浏览器"
+        }
+      }
+    ]
+  },
+  "zh-hant": {
+    "title": "Krateron：說說你的看法",
+    "welcome": [
+      "感謝你玩 Krateron。一共八個小問題，幾分鐘就好。不想答的可以跳過。",
+      "你不喜歡的地方，對我們幫助最大。用中文寫就行。",
+      "回答是匿名的。請不要寫姓名和地址。"
+    ],
+    "thanks": [
+      "謝謝！你的回答會讓 Krateron 變得更好。"
+    ],
+    "questions": [
+      {
+        "name": "overall",
+        "type": "one",
+        "text": "你覺得 Krateron 怎麼樣？",
+        "choices": {
+          "A1": "很好",
+          "A2": "好",
+          "A3": "普通",
+          "A4": "不好",
+          "A5": "很不好"
+        }
+      },
+      {
+        "name": "most",
+        "type": "long",
+        "text": "你最喜歡這個遊戲的哪一點？"
+      },
+      {
+        "name": "least",
+        "type": "long",
+        "text": "你最不喜歡這個遊戲的哪一點？"
+      },
+      {
+        "name": "won",
+        "type": "one",
+        "text": "到目前為止，你攻下了多少？",
+        "choices": {
+          "A1": "還沒有攻下星球",
+          "A2": "幾個星球",
+          "A3": "整個第一個星系",
+          "A4": "不只一個星系"
+        }
+      },
+      {
+        "name": "hard",
+        "type": "one",
+        "text": "這些星球的難度怎麼樣？",
+        "choices": {
+          "A1": "太簡單",
+          "A2": "有點太簡單",
+          "A3": "剛剛好",
+          "A4": "有點太難",
+          "A5": "太難"
+        }
+      },
+      {
+        "name": "unclear",
+        "type": "long",
+        "text": "什麼時候你不清楚該做什麼？你當時試了什麼？",
+        "help": "一直都很清楚？那就留空。"
+      },
+      {
+        "name": "stop",
+        "type": "long",
+        "text": "回想你上一次玩的時候。為什麼停下來了？"
+      },
+      {
+        "name": "where",
+        "type": "several",
+        "text": "你用什麼裝置玩的？",
+        "help": "可複選。",
+        "choices": {
+          "D1": "iPhone 或 iPad",
+          "D2": "Android 手機或平板",
+          "D3": "電腦瀏覽器",
+          "D4": "手機或平板瀏覽器"
+        }
+      }
+    ]
+  }
+}

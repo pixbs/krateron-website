@@ -1,0 +1,55 @@
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--snow);
+  font: var(--small);
+  font-synthesis: none;
+  -webkit-font-smoothing: none;
+  -webkit-text-size-adjust: none;
+}
+
+:where(h1, h2, h3, p, ul, ol, dl, dd) {
+  margin: 0;
+  padding: 0;
+}
+
+/* Korean breaks at its blanks, not within a word. The others break anywhere, but by the rules for their signs. */
+:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+:lang(ja),
+:lang(zh-Hans),
+:lang(zh-Hant) {
+  line-break: strict;
+}
+
+/* A text that names the places where it may break. */
+.whole {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: var(--underline);
+  text-decoration-thickness: var(--k);
+}
+
+a:focus-visible {
+  outline: var(--k) solid currentColor;
+  outline-offset: var(--underline);
+}
+
+/* The letters have one weight and do not lean, so bold is drawn here, and what leans elsewhere takes a softer tone. */
+strong {
+  font-weight: inherit;
+  letter-spacing: var(--k);
+  text-shadow: var(--bold);
+}
+
+em {
+  color: var(--shade);
+  font-style: inherit;
+}

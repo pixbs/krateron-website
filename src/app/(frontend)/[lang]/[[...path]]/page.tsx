@@ -7,7 +7,7 @@ import { forSharing, getEditor, getPage, getSite, getSlugs, getSpoken } from '@/
 import { Frame } from '@/ds/templates/Frame'
 import { Lost } from '@/ds/templates/Lost'
 import { Section } from '@/ds/templates/Section'
-import { hasLanguage, HOME, languages, tagOf, toAddress } from '@/i18n/address'
+import { hasLanguage, HOME, languages, tagOf } from '@/i18n/address'
 import { headOf, lostHead } from '@/seo/head'
 
 import { asScript, structuredData } from './structured'
@@ -96,10 +96,10 @@ async function Gone({ lang }: { lang: string }) {
   // A page made at each request, in draft mode or in development, sends its status before the boundary below fails.
   if (process.env.NODE_ENV === 'development' || (await draftMode()).isEnabled) notFound()
   const language = hasLanguage(lang) ? lang : languages[0]
-  const [{ lost }, { name }] = await Promise.all([getSpoken(language), getSite(language)])
+  const [words, { links, name }] = await Promise.all([getSpoken(language), getSite(language)])
   return (
     <>
-      <Lost home={toAddress(language, '/')} name={name} words={lost} />
+      <Lost labels={words} language={language} links={links} name={name} words={words.lost} />
       <noscript>
         <Suspense>
           <Missing />

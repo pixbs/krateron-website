@@ -1,0 +1,17 @@
+/* A line at the foot of the window, and after the end of the page, so that it never covers the last of it. */
+.draft {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  padding: var(--s-2) var(--m);
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s-5);
+  border-top: var(--k) solid var(--quiet);
+  background: var(--night);
+  color: var(--quiet);
+}
+
+.draft a {
+  color: var(--snow);
+}

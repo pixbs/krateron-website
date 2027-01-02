@@ -1,2 +1,14 @@
-@import './site.css';
-@import './parts.css';
+@import './atoms/tokens.css';
+@import './atoms/base.css';
+@import './molecules/Button.css';
+@import './molecules/Field.css';
+@import './molecules/Heading.css';
+@import './molecules/Links.css';
+@import './organisms/Facts.css';
+@import './organisms/Form.css';
+@import './organisms/Header.css';
+@import './organisms/RichText.css';
+@import './templates/Draft.css';
+@import './templates/Frame.css';
+@import './templates/Hero.css';
+@import './templates/Text.css';

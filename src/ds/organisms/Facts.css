@@ -1,0 +1,24 @@
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: var(--w-name) minmax(0, 1fr);
+  column-gap: var(--s-3);
+}
+
+.facts dd {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  color: var(--shade);
+}
+
+@media (width <= 599px) {
+  .facts > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

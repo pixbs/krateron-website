@@ -1,6 +1,7 @@
 import type { Language } from '@/i18n/address'
 import type { TextBlock } from '@/payload-types'
 
+import { wholeOf } from '../molecules/Heading'
 import { RichText } from '../organisms/RichText'
 
 // Running text, whose parts stand in the sheet one under the other.
@@ -8,9 +9,13 @@ export function Text({ language, section }: { language: Language; section: TextB
   const { anchor, body, heading, note } = section
   return (
     <>
-      {heading && <h2 id={anchor ?? undefined}>{heading}</h2>}
+      {heading && (
+        <h2 className={wholeOf(heading)} id={anchor ?? undefined}>
+          {heading}
+        </h2>
+      )}
       {note && (
-        <p className="aside" id={heading ? undefined : (anchor ?? undefined)}>
+        <p className="note" id={heading ? undefined : (anchor ?? undefined)}>
           {note}
         </p>
       )}

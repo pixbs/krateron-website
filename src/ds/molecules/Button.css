@@ -1,0 +1,48 @@
+/* The plate of a badge in the tones turned round, for it stands on a bright sheet. */
+.button {
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  min-height: var(--plate);
+  padding: var(--s-2) var(--s-3);
+  border: 0;
+  background: var(--night);
+  color: var(--snow);
+  font: var(--small);
+  text-align: center;
+  clip-path: var(--cut);
+  cursor: pointer;
+}
+
+.button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: var(--k);
+  background: inherit;
+  clip-path: var(--cut);
+}
+
+/* The focus is seen by the tones, as at a badge: the cut corners would cut an outline away. */
+.button:hover,
+.button:focus-visible {
+  color: var(--night);
+  outline: 0;
+}
+
+.button:hover::before,
+.button:focus-visible::before {
+  background: var(--snow);
+}
+
+.button:active {
+  transform: scale(0.95);
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  color: var(--quiet);
+  cursor: default;
+}

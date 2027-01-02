@@ -118,7 +118,7 @@ privacy.survey.why.text: 게임을 개선하기 위해서입니다. 이는 저�
 privacy.survey.long: 보관 기간
 privacy.survey.long.text: 365일입니다. 그 뒤에는 자동으로 삭제됩니다.
 privacy.survey.where: 보관하는 곳
-privacy.survey.where.text: 답변은 다른 요청과 같이 Vercel을 통해 이 사이트의 데이터 저장소로 전달됩니다. 이 저장소는 Databricks, Inc.(One Sansome St., Suite 2900, San Francisco, CA 94104, 미국)가 Neon이라는 이름으로 계약에 따라 저희를 위해 운영합니다(GDPR 제28조). Databricks는 EU-미국 데이터 프라이버시 프레임워크 인증을 받았습니다(GDPR 제45조). 표준계약조항이 이를 뒷받침합니다(GDPR 제46조). 자세한 내용: [Databricks 개인정보 처리방침](https://www.databricks.com/legal/privacynotice).
+privacy.survey.where.text: 답변은 다른 요청과 같이 Vercel을 통해 이 사이트의 데이터베이스로 전달됩니다. 이 데이터베이스는 Databricks, Inc.(One Sansome St., Suite 2900, San Francisco, CA 94104, 미국)가 Neon이라는 이름으로 계약에 따라 저희를 위해 운영합니다(GDPR 제28조). Databricks는 EU-미국 데이터 프라이버시 프레임워크 인증을 받았습니다(GDPR 제45조). 표준계약조항이 이를 뒷받침합니다(GDPR 제46조). 자세한 내용: [Databricks 개인정보 처리방침](https://www.databricks.com/legal/privacynotice).
 
 privacy.write: 저희에게 연락하는 경우
 privacy.write.mail: 이메일

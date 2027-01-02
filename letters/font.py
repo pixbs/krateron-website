@@ -10,6 +10,7 @@ https://github.com/TakWolf/fusion-pixel-font/releases/tag/2026.11.10
 sha256 a578bd89ef70f7b17dd8208046de12e70925a4fbda7142242c03de6d8334a275
 Needs fonttools and brotli.
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -54,7 +55,10 @@ def pairs(file):
 
 
 def used(language):
+    """The characters of the pages, of the questionnaire and of the interface."""
     text = (ROOT / f'words/{language}.txt').read_text('utf8')
+    text += (ROOT / f'src/i18n/{language.lower()}.ts').read_text('utf8')
+    text += json.dumps(json.loads((ROOT / 'words/survey.json').read_text('utf8'))[language.lower()], ensure_ascii=False)
     wide = '' if language == 'ko' else WIDE
     return {c for c in text if ord(c) >= 0x2E80 or c in wide}
 
@@ -206,4 +210,4 @@ for language in spoken:
     own = dict(sorted(fusion(bdf(language), used(language)).items()))
     can += build(f'Krateron {language}', own, {}, 1, f'krateron-{language}')
     can += build(f'Krateron Big {language}', {c: twice(rows) for c, rows in own.items()}, {}, 2, f'krateron-big-{language}')
-(ROOT / 'letters/can.txt').write_text(can, 'utf8')
+(ROOT / 'letters/can.txt').write_text(can, 'utf8', newline='\n')

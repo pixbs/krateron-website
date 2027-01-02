@@ -98,16 +98,27 @@ privacy.stores.test: Se você testa uma versão antes do lançamento, a Apple e 
 privacy.stores.review: Uma avaliação que você escreve é pública, com o nome que você escolheu lá.
 
 privacy.site: Este site e o jogo na web
-privacy.site.text: A Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, EUA, os distribui por nós. A cada solicitação, o seu navegador envia:
+privacy.site.text: A Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, EUA, os distribui por nós a partir de muitos países. As funções de servidor deste site são executadas em Frankfurt, na Alemanha. O jogo na web fica na Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, EUA, e a Vercel o repassa. A cada solicitação, o seu navegador envia:
 privacy.site.what: O quê
-privacy.site.what.text: O seu endereço IP, a hora, o endereço da página ou do arquivo, a página de onde você veio, os idiomas que você prefere e o tipo de navegador e de sistema. Se não for possível acessar o site, o seu navegador pode informar esse erro à Cloudflare.
+privacy.site.what.text: O seu endereço IP, a hora, o endereço da página ou do arquivo, a página de onde você veio, os idiomas que você prefere e o tipo de navegador e de sistema. Quando você abre o jogo na web, a Vercel repassa a solicitação à Cloudflare, com o seu endereço IP. Se não for possível acessar o site, o seu navegador pode informar esse erro à Cloudflare.
 privacy.site.why: Para quê
 privacy.site.why.text: Para entregar o site, abri-lo no seu idioma e manter ataques longe. Esse é o nosso interesse legítimo (art. 6º, § 1º, f, do GDPR).
 privacy.site.long: Por quanto tempo
-privacy.site.long.text: Não guardamos logs. A Cloudflare apaga os dela quando não precisa mais deles para isso.
+privacy.site.long.text: Não guardamos logs. Nos da Vercel, podemos voltar no máximo um dia. A Vercel e a Cloudflare apagam os delas quando não precisam mais deles.
 privacy.site.usa: EUA
-privacy.site.usa.text: A Cloudflare trabalha para nós com base em um contrato (art. 28 do GDPR) e é certificada pelo Quadro de Privacidade de Dados UE-EUA, o Data Privacy Framework (art. 45 do GDPR). Cláusulas-padrão contratuais servem de respaldo (art. 46 do GDPR).
-privacy.site.cookies: Não gravamos cookies e não carregamos nada de outros sites. A Cloudflare pode pedir uma verificação e gravar um cookie que lembra o resultado, mas só se tomar uma visita por um ataque. Saiba mais: [política de privacidade da Cloudflare]({cloudflare}).
+privacy.site.usa.text: A Vercel e a Cloudflare são certificadas pelo Quadro de Privacidade de Dados UE-EUA, o Data Privacy Framework (art. 45 do GDPR). A Cloudflare trabalha para nós com base em um contrato (art. 28 do GDPR). Cláusulas-padrão contratuais servem de respaldo (art. 46 do GDPR).
+privacy.site.cookies: Não gravamos cookies e não carregamos nada de outros sites. As nossas imagens ficam na Vercel e podem vir de um endereço de lá. A Vercel ou a Cloudflare pode pedir uma verificação e gravar um cookie que lembra o resultado, mas só se tomar uma visita por um ataque. Saiba mais: [aviso de privacidade da Vercel](https://vercel.com/legal/privacy-notice), [política de privacidade da Cloudflare]({cloudflare}).
+
+privacy.survey: Questionário
+privacy.survey.text: Uma página deste site tem um questionário sobre o jogo. Ele é voluntário e anônimo. Por favor, não escreva nele nomes nem endereços.
+privacy.survey.what: O que guardamos
+privacy.survey.what.text: As suas respostas, de qual questionário se trata, o idioma e o dia. Não guardamos o seu nome, o seu endereço de e-mail, o seu endereço IP nem o seu navegador. Por isso, não temos como saber quais respostas são suas.
+privacy.survey.why: Para quê
+privacy.survey.why.text: Para melhorar o jogo. Esse é o nosso interesse legítimo (art. 6º, § 1º, f, do GDPR). Nós nos baseamos nele se, mesmo assim, as suas respostas revelarem quem você é.
+privacy.survey.long: Por quanto tempo
+privacy.survey.long.text: 365 dias. Depois, as respostas são apagadas automaticamente.
+privacy.survey.where: Onde
+privacy.survey.where.text: Como qualquer solicitação, as suas respostas passam pela Vercel e de lá vão para o banco de dados deste site. A Databricks, Inc., One Sansome St., Suite 2900, San Francisco, CA 94104, EUA, o opera para nós com o nome Neon, com base em um contrato (art. 28 do GDPR). A Databricks é certificada pelo Data Privacy Framework UE-EUA (art. 45 do GDPR). Cláusulas-padrão contratuais servem de respaldo (art. 46 do GDPR). Saiba mais: [aviso de privacidade da Databricks](https://www.databricks.com/legal/privacynotice).
 
 privacy.write: Se você nos escrever
 privacy.write.mail: E-mail

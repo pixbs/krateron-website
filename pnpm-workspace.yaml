@@ -1,7 +1,5 @@
 # Dependencies allowed to run install scripts; any other one fails the install.
 allowBuilds:
-  # Under posthog-js; its script only prints a notice.
-  core-js: false
   esbuild: true
   sharp: true
   unrs-resolver: true
@@ -18,6 +16,9 @@ overrides:
   dompurify@<3.5.0: ^3.5.0
   # cross-env and eslint ask for ^7; 7.1.1 is the first without a command injection on Windows.
   cross-spawn@<7.1.1: ^7.1.1
+  # Under @payloadcms/db-postgres, each with a high advisory.
+  js-yaml@>=4 <4.3.3: ^4.3.3
+  ws@>=8 <8.23.4: ^8.23.4
 auditConfig:
   ignoreGhsas:
     # picomatch ReDoS, no patched version; reached only through Payload's type generation, never visitor input.

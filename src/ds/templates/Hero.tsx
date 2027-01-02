@@ -23,6 +23,8 @@ export function Hero(props: {
   const lines = (section.lines ?? []).filter(({ text }) => text)
   const links = (section.links ?? []).filter(({ label }) => label)
   const heading = section.heading?.trim() || title
+  // The letters are drawn as capitals, so the name may be written in them too.
+  const isName = heading.toLowerCase() === name.toLowerCase()
   const pieces = piecesOf(heading, language)
   const scene = !section.scene || section.scene === 'none' ? null : section.scene
 
@@ -31,9 +33,9 @@ export function Hero(props: {
       <HeroStage key={scene} scene={scene} />
       <HeroHeading
         high={highOf(pieces)}
-        isName={heading === name}
+        isName={isName}
         id={anchor ?? undefined}
-        label={heading.replace(/[\u00ad\u200b]/g, '')}
+        label={isName ? name : heading.replace(/[\u00ad\u200b]/g, '')}
         pieces={pieces}
         sizes={sizesOf(pieces)}
       />

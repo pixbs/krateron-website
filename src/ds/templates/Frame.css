@@ -9,28 +9,11 @@
   overflow-wrap: break-word;
 }
 
-.text > header,
+.header,
 .sheet {
   box-sizing: border-box;
   max-width: var(--w-sheet);
   margin: auto;
-}
-
-.text > header {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  column-gap: var(--s-5);
-}
-
-.text > header > a {
-  min-height: var(--touch);
-  max-width: 100%;
-  display: flex;
-  align-items: center;
-  font: var(--big);
-  text-decoration: none;
 }
 
 .sheet {

@@ -6,6 +6,7 @@
 @import './molecules/Links.css';
 @import './organisms/Facts.css';
 @import './organisms/Form.css';
+@import './organisms/Header.css';
 @import './organisms/RichText.css';
 @import './templates/Draft.css';
 @import './templates/Frame.css';

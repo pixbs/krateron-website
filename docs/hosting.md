@@ -31,10 +31,19 @@ What runs where, how it is set, what it costs, and the way back. Checked on 2027
 | `CRON_SECRET` | yes | no | long and random. [Only production runs the cleanup](https://vercel.com/docs/cron-jobs) |
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | yes | yes | the first admin, made at the first start |
 | `SITE_URL` | yes | no | `https://krateron.com` |
+| `SHEET_SECRET` | yes | no | long and random. Opens the answers of an anonymous form to Google Sheets; a new one closes every old address |
 
 Not at Vercel: `ADDRESS`, which only `pnpm fill` reads. No mail service, no statistics.
 
 An agent gets a user of its own in the admin, with the role Content and an API key.
+
+## The answers in Google Sheets
+
+An anonymous form shows an admin a formula, "For Google Sheets". In the first cell of a sheet it shows all answers, the newest first, and Google looks for new ones about once an hour. A sheet asks once to "Allow access".
+
+- Whoever knows the address in the formula reads the answers, so the sheet is shared with nobody who should not.
+- The nightly cleanup deletes an old answer here, and so it is gone from the sheet.
+- The policy names Google for it. A form that is not anonymous has no formula.
 
 ## A new, empty database
 

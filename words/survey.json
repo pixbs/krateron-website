@@ -15,11 +15,11 @@
         "type": "step",
         "text": "How was Krateron for you?",
         "choices": {
-          "A1": "Very good",
-          "A2": "Good",
-          "A3": "So-so",
+          "A5": "Very bad",
           "A4": "Bad",
-          "A5": "Very bad"
+          "A3": "So-so",
+          "A2": "Good",
+          "A1": "Very good"
         }
       },
       {
@@ -96,11 +96,11 @@
         "type": "step",
         "text": "Wie war Krateron für dich?",
         "choices": {
-          "A1": "Sehr gut",
-          "A2": "Gut",
-          "A3": "Geht so",
+          "A5": "Sehr schlecht",
           "A4": "Schlecht",
-          "A5": "Sehr schlecht"
+          "A3": "Geht so",
+          "A2": "Gut",
+          "A1": "Sehr gut"
         }
       },
       {
@@ -177,11 +177,11 @@
         "type": "step",
         "text": "Comment as-tu trouvé Krateron ?",
         "choices": {
-          "A1": "Très bien",
-          "A2": "Bien",
-          "A3": "Moyen",
+          "A5": "Très mauvais",
           "A4": "Mauvais",
-          "A5": "Très mauvais"
+          "A3": "Moyen",
+          "A2": "Bien",
+          "A1": "Très bien"
         }
       },
       {
@@ -258,11 +258,11 @@
         "type": "step",
         "text": "¿Qué te pareció Krateron?",
         "choices": {
-          "A1": "Muy bueno",
-          "A2": "Bueno",
-          "A3": "Regular",
+          "A5": "Muy malo",
           "A4": "Malo",
-          "A5": "Muy malo"
+          "A3": "Regular",
+          "A2": "Bueno",
+          "A1": "Muy bueno"
         }
       },
       {
@@ -339,11 +339,11 @@
         "type": "step",
         "text": "O que você achou do Krateron?",
         "choices": {
-          "A1": "Muito bom",
-          "A2": "Bom",
-          "A3": "Mais ou menos",
+          "A5": "Muito ruim",
           "A4": "Ruim",
-          "A5": "Muito ruim"
+          "A3": "Mais ou menos",
+          "A2": "Bom",
+          "A1": "Muito bom"
         }
       },
       {
@@ -420,11 +420,11 @@
         "type": "step",
         "text": "Come ti è sembrato Krateron?",
         "choices": {
-          "A1": "Molto bello",
-          "A2": "Bello",
-          "A3": "Così così",
+          "A5": "Molto brutto",
           "A4": "Brutto",
-          "A5": "Molto brutto"
+          "A3": "Così così",
+          "A2": "Bello",
+          "A1": "Molto bello"
         }
       },
       {
@@ -501,11 +501,11 @@
         "type": "step",
         "text": "Jak oceniasz Krateron?",
         "choices": {
-          "A1": "Bardzo dobrze",
-          "A2": "Dobrze",
-          "A3": "Tak sobie",
+          "A5": "Bardzo źle",
           "A4": "Źle",
-          "A5": "Bardzo źle"
+          "A3": "Tak sobie",
+          "A2": "Dobrze",
+          "A1": "Bardzo dobrze"
         }
       },
       {
@@ -582,11 +582,11 @@
         "type": "step",
         "text": "Krateron’u nasıl buldun?",
         "choices": {
-          "A1": "Çok iyi",
-          "A2": "İyi",
-          "A3": "Şöyle böyle",
+          "A5": "Çok kötü",
           "A4": "Kötü",
-          "A5": "Çok kötü"
+          "A3": "Şöyle böyle",
+          "A2": "İyi",
+          "A1": "Çok iyi"
         }
       },
       {
@@ -663,11 +663,11 @@
         "type": "step",
         "text": "Bagaimana Krateron menurutmu?",
         "choices": {
-          "A1": "Sangat bagus",
-          "A2": "Bagus",
-          "A3": "Biasa saja",
+          "A5": "Sangat buruk",
           "A4": "Buruk",
-          "A5": "Sangat buruk"
+          "A3": "Biasa saja",
+          "A2": "Bagus",
+          "A1": "Sangat bagus"
         }
       },
       {
@@ -744,11 +744,11 @@
         "type": "step",
         "text": "Як тобі Krateron?",
         "choices": {
-          "A1": "Дуже добре",
-          "A2": "Добре",
-          "A3": "Так собі",
+          "A5": "Дуже погано",
           "A4": "Погано",
-          "A5": "Дуже погано"
+          "A3": "Так собі",
+          "A2": "Добре",
+          "A1": "Дуже добре"
         }
       },
       {
@@ -825,11 +825,11 @@
         "type": "step",
         "text": "Как тебе Krateron?",
         "choices": {
-          "A1": "Очень хорошо",
-          "A2": "Хорошо",
-          "A3": "Так себе",
+          "A5": "Очень плохо",
           "A4": "Плохо",
-          "A5": "Очень плохо"
+          "A3": "Так себе",
+          "A2": "Хорошо",
+          "A1": "Очень хорошо"
         }
       },
       {
@@ -906,11 +906,11 @@
         "type": "step",
         "text": "Krateronはいかがでしたか？",
         "choices": {
-          "A1": "とても良い",
-          "A2": "良い",
-          "A3": "どちらとも言えない",
+          "A5": "とても悪い",
           "A4": "悪い",
-          "A5": "とても悪い"
+          "A3": "どちらとも言えない",
+          "A2": "良い",
+          "A1": "とても良い"
         }
       },
       {
@@ -987,11 +987,11 @@
         "type": "step",
         "text": "Krateron은 어땠나요?",
         "choices": {
-          "A1": "아주 좋았어요",
-          "A2": "좋았어요",
-          "A3": "그저 그랬어요",
+          "A5": "아주 별로였어요",
           "A4": "별로였어요",
-          "A5": "아주 별로였어요"
+          "A3": "그저 그랬어요",
+          "A2": "좋았어요",
+          "A1": "아주 좋았어요"
         }
       },
       {
@@ -1068,11 +1068,11 @@
         "type": "step",
         "text": "你觉得 Krateron 怎么样？",
         "choices": {
-          "A1": "很好",
-          "A2": "好",
-          "A3": "一般",
+          "A5": "很不好",
           "A4": "不好",
-          "A5": "很不好"
+          "A3": "一般",
+          "A2": "好",
+          "A1": "很好"
         }
       },
       {
@@ -1149,11 +1149,11 @@
         "type": "step",
         "text": "你覺得 Krateron 怎麼樣？",
         "choices": {
-          "A1": "很好",
-          "A2": "好",
-          "A3": "普通",
+          "A5": "很不好",
           "A4": "不好",
-          "A5": "很不好"
+          "A3": "普通",
+          "A2": "好",
+          "A1": "很好"
         }
       },
       {

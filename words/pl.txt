@@ -98,16 +98,27 @@ privacy.stores.test: Jeśli testują Państwo wersję przed jej wydaniem, Apple 
 privacy.stores.review: Recenzja, którą Państwo napiszą, jest publiczna i widoczna pod nazwą, którą Państwo tam wybrali.
 
 privacy.site: Ta witryna i gra w przeglądarce
-privacy.site.text: Dostarcza je dla nas Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA. Z każdym zapytaniem Państwa przeglądarka wysyła:
+privacy.site.text: Dostarcza je dla nas Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, USA, z wielu krajów. Funkcje serwerowe tej witryny działają we Frankfurcie nad Menem w Niemczech. Gra w przeglądarce znajduje się w Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA, a Vercel przekazuje ją dalej. Z każdym zapytaniem Państwa przeglądarka wysyła:
 privacy.site.what: Co
-privacy.site.what.text: Państwa adres IP, czas, adres strony lub pliku, stronę, z której Państwo przyszli, języki, które Państwo preferują, oraz rodzaj przeglądarki i systemu. Jeśli witryna jest nieosiągalna, Państwa przeglądarka może zgłosić ten błąd do Cloudflare.
+privacy.site.what.text: Państwa adres IP, czas, adres strony lub pliku, stronę, z której Państwo przyszli, języki, które Państwo preferują, oraz rodzaj przeglądarki i systemu. Gdy otwierają Państwo grę w przeglądarce, Vercel przekazuje zapytanie do Cloudflare razem z Państwa adresem IP. Jeśli witryna jest nieosiągalna, Państwa przeglądarka może zgłosić ten błąd do Cloudflare.
 privacy.site.why: Po co
 privacy.site.why.text: Aby dostarczyć witrynę, otworzyć ją w Państwa języku i chronić ją przed atakami. To nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO).
 privacy.site.long: Jak długo
-privacy.site.long.text: Nie prowadzimy logów. Cloudflare usuwa swoje, gdy nie są już do tego potrzebne.
+privacy.site.long.text: Nie prowadzimy logów. W logach Vercel możemy cofnąć się najwyżej o jeden dzień. Vercel i Cloudflare usuwają swoje, gdy nie są już potrzebne.
 privacy.site.usa: USA
-privacy.site.usa.text: Cloudflare pracuje dla nas na podstawie umowy (art. 28 RODO) i ma certyfikat programu EU-US Data Privacy Framework (art. 45 RODO). Dodatkowym zabezpieczeniem są standardowe klauzule umowne (art. 46 RODO).
-privacy.site.cookies: Nie ustawiamy plików cookie i nie wczytujemy niczego z innych witryn. Tylko jeśli Cloudflare uzna wizytę za atak, może poprosić o weryfikację i ustawić plik cookie, który zapamięta jej wynik. Więcej: [polityka prywatności Cloudflare]({cloudflare}).
+privacy.site.usa.text: Vercel i Cloudflare mają certyfikat programu EU-US Data Privacy Framework (art. 45 RODO). Cloudflare pracuje dla nas na podstawie umowy (art. 28 RODO). Dodatkowym zabezpieczeniem są standardowe klauzule umowne (art. 46 RODO).
+privacy.site.cookies: Nie ustawiamy plików cookie i nie wczytujemy niczego z innych witryn. Nasze obrazy znajdują się w Vercel i mogą pochodzić z adresu tej firmy. Tylko jeśli Vercel lub Cloudflare uzna wizytę za atak, może poprosić o weryfikację i ustawić plik cookie, który zapamięta jej wynik. Więcej: [informacja o prywatności Vercel](https://vercel.com/legal/privacy-notice), [polityka prywatności Cloudflare]({cloudflare}).
+
+privacy.survey: Ankieta
+privacy.survey.text: Na jednej ze stron tej witryny jest ankieta o grze. Jest dobrowolna i anonimowa. Prosimy nie wpisywać w niej imion, nazwisk ani adresów.
+privacy.survey.what: Co przechowujemy
+privacy.survey.what.text: Państwa odpowiedzi, to, której ankiety dotyczą, język i dzień. Nie przechowujemy Państwa imienia i nazwiska, adresu e-mail, adresu IP ani danych o przeglądarce. Dlatego nie możemy ustalić, które odpowiedzi są Państwa.
+privacy.survey.why: Po co
+privacy.survey.why.text: Aby ulepszać grę. To nasz prawnie uzasadniony interes (art. 6 ust. 1 lit. f RODO). Opieramy się na nim, jeśli z odpowiedzi mimo wszystko wynika, kim Państwo są.
+privacy.survey.long: Jak długo
+privacy.survey.long.text: 365 dni. Potem odpowiedzi są usuwane automatycznie.
+privacy.survey.where: Gdzie
+privacy.survey.where.text: Jak każde zapytanie, Państwa odpowiedzi przechodzą przez Vercel, a stamtąd trafiają do bazy danych tej witryny. Prowadzi ją dla nas pod nazwą Neon firma Databricks, Inc., One Sansome St., Suite 2900, San Francisco, CA 94104, USA, na podstawie umowy (art. 28 RODO). Databricks ma certyfikat programu EU-US Data Privacy Framework (art. 45 RODO). Dodatkowym zabezpieczeniem są standardowe klauzule umowne (art. 46 RODO). Więcej: [informacja o prywatności Databricks](https://www.databricks.com/legal/privacynotice).
 
 privacy.write: Jeśli Państwo do nas piszą
 privacy.write.mail: E-mail

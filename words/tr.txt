@@ -98,16 +98,27 @@ privacy.stores.test: Bir sürümü yayımlanmadan önce denerseniz Apple ve Goog
 privacy.stores.review: Yazdığınız yorum, orada seçtiğiniz adla herkese açıktır.
 
 privacy.site: Bu web sitesi ve web oyunu
-privacy.site.text: Bunları bizim için Cloudflare, Inc. (101 Townsend Street, San Francisco, CA 94107, ABD) ulaştırır. Tarayıcınız her istekte şunları gönderir:
+privacy.site.text: Bunları bizim için Vercel Inc. (440 N Barranca Avenue #4133, Covina, CA 91723, ABD) birçok ülkeden ulaştırır. Bu sitenin sunucu işlevleri Almanya'nın Frankfurt kentinde çalışır. Web oyunu Cloudflare, Inc. (101 Townsend Street, San Francisco, CA 94107, ABD) şirketinde durur ve Vercel onu iletir. Tarayıcınız her istekte şunları gönderir:
 privacy.site.what: Neler
-privacy.site.what.text: IP adresiniz, zaman, sayfanın veya dosyanın adresi, geldiğiniz sayfa, tercih ettiğiniz diller, tarayıcınızın ve sisteminizin türü. Siteye ulaşılamazsa tarayıcınız bu hatayı Cloudflare'e bildirebilir.
+privacy.site.what.text: IP adresiniz, zaman, sayfanın veya dosyanın adresi, geldiğiniz sayfa, tercih ettiğiniz diller, tarayıcınızın ve sisteminizin türü. Web oyununu açtığınızda Vercel isteği IP adresinizle birlikte Cloudflare'e iletir. Siteye ulaşılamazsa tarayıcınız bu hatayı Cloudflare'e bildirebilir.
 privacy.site.why: Ne için
 privacy.site.why.text: Siteyi ulaştırmak, sizin dilinizde açmak ve saldırıları uzak tutmak için. Bu bizim meşru menfaatimizdir (GDPR madde 6(1)(f)).
 privacy.site.long: Ne kadar süre
-privacy.site.long.text: Biz günlük kaydı tutmayız. Cloudflare kendi kayıtlarını, bu amaç için artık gerekmediğinde siler.
+privacy.site.long.text: Biz günlük kaydı tutmayız. Vercel'in kayıtlarında en fazla bir gün geriye bakabiliriz. Vercel ve Cloudflare kendi kayıtlarını, artık gerekmediğinde siler.
 privacy.site.usa: ABD
-privacy.site.usa.text: Cloudflare bizim için bir sözleşme kapsamında çalışır (GDPR madde 28) ve AB-ABD Veri Gizliliği Çerçevesi sertifikasına sahiptir (GDPR madde 45). Bunu standart sözleşme maddeleri destekler (GDPR madde 46).
-privacy.site.cookies: Çerez yerleştirmeyiz ve başka sitelerden hiçbir şey yüklemeyiz. Cloudflare ancak bir ziyareti saldırı sayarsa doğrulama isteyebilir ve sonucu hatırlayan bir çerez yerleştirebilir. Daha fazlası: [Cloudflare gizlilik politikası]({cloudflare}).
+privacy.site.usa.text: Vercel ve Cloudflare, AB-ABD Veri Gizliliği Çerçevesi sertifikasına sahiptir (GDPR madde 45). Cloudflare bizim için bir sözleşme kapsamında çalışır (GDPR madde 28). Bunu standart sözleşme maddeleri destekler (GDPR madde 46).
+privacy.site.cookies: Çerez yerleştirmeyiz ve başka sitelerden hiçbir şey yüklemeyiz. Görsellerimiz Vercel'de durur ve oradaki bir adresten gelebilir. Vercel veya Cloudflare ancak bir ziyareti saldırı sayarsa doğrulama isteyebilir ve sonucu hatırlayan bir çerez yerleştirebilir. Daha fazlası: [Vercel gizlilik bildirimi](https://vercel.com/legal/privacy-notice), [Cloudflare gizlilik politikası]({cloudflare}).
+
+privacy.survey: Anket
+privacy.survey.text: Bu sitenin bir sayfasında oyunla ilgili bir anket vardır. Anket isteğe bağlı ve anonimdir. Lütfen ankete ad veya adres yazmayın.
+privacy.survey.what: Neleri saklarız
+privacy.survey.what.text: Yanıtlarınız, hangi anket olduğu, dil ve gün. Adınızı, e-posta adresinizi, IP adresinizi veya tarayıcınızı saklamayız. Bu yüzden hangi yanıtların sizin olduğunu bilemeyiz.
+privacy.survey.why: Ne için
+privacy.survey.why.text: Oyunu daha iyi yapmak için. Bu bizim meşru menfaatimizdir (GDPR madde 6(1)(f)). Yanıtlarınız yine de kim olduğunuzu belli ederse buna dayanırız.
+privacy.survey.long: Ne kadar süre
+privacy.survey.long.text: 365 gün. Sonra yanıtlar kendiliğinden silinir.
+privacy.survey.where: Nerede
+privacy.survey.where.text: Her istek gibi yanıtlarınız da Vercel üzerinden geçer ve oradan bu sitenin veritabanına gider. Veritabanını bizim için Neon adıyla Databricks, Inc. (One Sansome St., Suite 2900, San Francisco, CA 94104, ABD) bir sözleşme kapsamında işletir (GDPR madde 28). Databricks, AB-ABD Veri Gizliliği Çerçevesi sertifikasına sahiptir (GDPR madde 45). Bunu standart sözleşme maddeleri destekler (GDPR madde 46). Daha fazlası: [Databricks gizlilik bildirimi](https://www.databricks.com/legal/privacynotice).
 
 privacy.write: Bize yazarsanız
 privacy.write.mail: E-posta

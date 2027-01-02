@@ -9,6 +9,7 @@ const en = {
     sent: 'Thank you.',
     missing: 'Fill in: {list}.',
     address: 'The email address is not complete.',
+    empty: 'The form is still empty. One field is enough.',
     limited: 'Too many messages from here. Try again in an hour.',
     failed: 'It was not sent. Try again.',
     choose: 'Choose',

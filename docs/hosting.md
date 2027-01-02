@@ -9,6 +9,7 @@ What runs where, how it is set, what it costs, and the way back. Checked on 2027
 | Pictures of the admin | Vercel Blob, public, Frankfurt |
 | The web game, https://krateron.com/play/ | Cloudflare, Worker `krateron`, deployed by the game's own repository. Vercel passes it on |
 | The DNS of krateron.com, and www | Cloudflare |
+| Mail of the admin, such as a new password | [Resend](https://resend.com/domains), Ireland, the owner's own account |
 
 - **A merge into `main` goes online.** Vercel builds it: `pnpm run ci` runs the migrations, then the build, which makes the pages from the database. A pull request gets a preview.
 - Live and previews have a database and a Blob store each, `krateron-website` and `krateron-website-preview`. So no preview reaches the live data, and no answer of a player is copied. All previews share one.
@@ -32,8 +33,10 @@ What runs where, how it is set, what it costs, and the way back. Checked on 2027
 | `ADMIN_EMAIL`, `ADMIN_PASSWORD` | yes | yes | the first admin, made at the first start |
 | `SITE_URL` | yes | no | `https://krateron.com` |
 | `SHEET_SECRET` | yes | no | long and random. Opens the answers of an anonymous form to Google Sheets; a new one closes every old address |
+| `RESEND_API_KEY` | yes | no | made at Resend, "Sending access" only. Without it mail goes to the log |
+| `RESEND_FROM_ADDRESS`, `RESEND_FROM_NAME` | yes | no | `noreply@krateron.com`, `Krateron` |
 
-Not at Vercel: `ADDRESS`, which only `pnpm fill` reads. No mail service, no statistics.
+Not at Vercel: `ADDRESS`, which only `pnpm fill` reads. No statistics. Players get no mail: that would need the policy first.
 
 An agent gets a user of its own in the admin, with the role Content and an API key.
 
@@ -69,6 +72,7 @@ The nameservers stay at Cloudflare. Nothing of Cloudflare stands in front of the
 | What | Why |
 |---|---|
 | DNS: `A`, name `@`, the value Vercel shows under Domains, **DNS only** (grey cloud). Nothing else for `@` | Leads to Vercel |
+| DNS: `resend._domainkey` (TXT), `send` and `rsend` (CNAME), `_dmarc` (TXT), **DNS only** | Resend may send as krateron.com. The values stand at Resend, Domains |
 | Redirect rule and record for www | www leads to krateron.com |
 | "Always Use HTTPS" on | For www. For krateron.com [Vercel does it by itself](https://vercel.com/docs/cdn-security/encryption) |
 | Web Analytics off | No statistics, as the policy says |
@@ -131,6 +135,7 @@ Free plans, a month:
 | [Vercel cron](https://vercel.com/docs/cron-jobs/usage-and-pricing) | Once a day, some time within the hour. Enough for the cleanup | |
 | [Vercel Blob](https://vercel.com/docs/vercel-blob/usage-and-pricing) | 1 GB, 10 GB to visitors, 10,000 reads, 2,000 writes | No pictures for 30 days |
 | [Neon Free](https://neon.com/docs/introduction/plans) | 1 GB, 100 hours of a whole processor (400 of the smallest), 5 GB out, 10 branches, sleeps after 5 minutes | The database stops until the next month. Ready pages stay, admin and questionnaire do not |
+| [Resend Free](https://resend.com/pricing) | 3,000 mails, 100 a day, 3 domains, for the whole account | Resend writes to the owner and offers a paid plan |
 | [Cloudflare Workers Free](https://developers.cloudflare.com/workers/platform/limits/) | Files without limit | |
 
 With [Vercel Pro](https://vercel.com/docs/plans/pro-plan): $20 a month with one seat, $20 of use included, then more costs more. Set a limit under [Spend Management](https://vercel.com/docs/spend-management). Neon and Blob can stay as they are.

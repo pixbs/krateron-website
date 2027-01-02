@@ -544,7 +544,7 @@
           "A2": "Birkaç gezegen",
           "A3": "Bir güneş sistemi",
           "A4": "Birkaç güneş sistemi",
-          "A5": "Bütün gezegenler"
+          "A5": "Hepsi"
         }
       },
       {
@@ -615,7 +615,7 @@
         "type": "step",
         "text": "Sudah sejauh mana kamu bermain?",
         "choices": {
-          "A1": "Belum memenangkan satu planet pun",
+          "A1": "Belum satu pun",
           "A2": "Beberapa planet",
           "A3": "Satu tata surya",
           "A4": "Beberapa tata surya",

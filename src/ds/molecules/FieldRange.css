@@ -214,10 +214,11 @@
   text-wrap: balance;
 }
 
-/* Longer ones are read whole over the handle. */
+/* As wide as the longest word at least. Longer texts are read whole over the handle. */
 .range__ends > span {
   display: -webkit-box;
-  overflow: hidden;
+  overflow: clip;
+  overflow-wrap: break-word;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
 }

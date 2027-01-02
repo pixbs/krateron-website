@@ -197,6 +197,8 @@ export const mcp: MCPPluginConfig = {
     users: off,
     senders: off,
     'form-submissions': off,
+    exports: off,
+    imports: off,
     'payload-kv': off,
     'payload-jobs': off,
     'payload-locked-documents': off,

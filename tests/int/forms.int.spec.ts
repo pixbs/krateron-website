@@ -96,6 +96,8 @@ describe('an answer', () => {
       ['several', 'one, three'],
       ['text', 'Hi'],
     ])
+    // An id that Payload makes begins with the second it was made, which rows made together share.
+    expect(new Set(submissionData?.map((row) => row.id?.slice(0, 8))).size).toBe(3)
     expect(await senders()).toBe(before)
     expect(mail).not.toHaveBeenCalled()
   })

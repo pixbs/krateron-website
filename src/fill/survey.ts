@@ -2,7 +2,7 @@ import type { Language } from '@/i18n/address'
 import type { Form, FormBlock } from '@/payload-types'
 
 import { paragraph, plain, richText } from './rich'
-import { read } from './words'
+import { breaks, read } from './words'
 
 type Question = {
   name: string
@@ -51,8 +51,9 @@ export const surveyPage = (language: Language, form: Form['id']) => {
   const { title, welcome } = all[language]
   const section: FormBlock = { blockType: 'form', form, text: welcome.join('\n') }
   return {
-    title,
-    searchTitle: title,
+    // `~` is where a heading may break, as in the other words.
+    title: title.replaceAll('~', breaks(language)),
+    searchTitle: title.replaceAll('~', ''),
     description: welcome[0],
     hidden: true,
     sections: [section],

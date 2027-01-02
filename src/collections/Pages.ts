@@ -8,6 +8,7 @@ import { Text } from '@/blocks/text/config'
 import { noteDraft, revalidateChange, revalidateDelete } from '@/hooks/revalidate'
 import { HOME, languages, origin, system } from '@/i18n/address'
 import { forAgents } from '@/mcp'
+import { structured } from '@/seo/fields'
 
 // A page is published in a language only with a description in it, and the answer names that language, which Payload
 // sets for each one it checks, also when it publishes all at once.
@@ -76,6 +77,7 @@ export const Pages: CollectionConfig = {
     '- A page that does not start with a hero shows its title first.',
     '- Use each block for what its name says, and leave out what there is no fact for.',
     '- searchTitle and description are for search results and shared links: no two pages share either, in any language.',
+    '- structured is filled on the one page that is about the thing itself, as a rule the first. Every other page leaves it out.',
     `- After a write, hand the owner the address of the draft: ${preview}?locale={locale}&slug={slug}, with the locale written and the page's slug. It opens for someone signed in alone.`,
   ),
   fields: [
@@ -116,6 +118,7 @@ export const Pages: CollectionConfig = {
         description: 'For shared links, cut to 1200 by 630. Without it: the picture of Site.',
       },
     },
+    structured,
     {
       name: 'hidden',
       type: 'checkbox',

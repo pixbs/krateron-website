@@ -17,6 +17,8 @@ const en = {
   },
   lost: {
     title: 'Lost in space',
+    tab: 'No such page: {name}',
+    description: 'This page does not exist.',
     text: 'There is no page here. Back to [{name}].',
   },
   error: {

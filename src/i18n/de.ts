@@ -19,6 +19,8 @@ const words: Dictionary = {
   },
   lost: {
     title: 'Verloren im All',
+    tab: 'Seite nicht gefunden: {name}',
+    description: 'Diese Seite gibt es nicht.',
     text: 'Hier ist keine Seite. Zurück zu [{name}].',
   },
   error: {

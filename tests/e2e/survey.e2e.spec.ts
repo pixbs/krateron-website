@@ -56,7 +56,7 @@ test('the questionnaire is filled by keyboard and sent, and nothing of the sende
     expect(Object.keys(answer).sort()).toEqual(['field', 'id', 'value'])
   // A slider sends the value of its step, as a radio button does.
   expect(submissionData).toContainEqual(
-    expect.objectContaining({ field: 'overall', value: 'very good' }),
+    expect.objectContaining({ field: 'overall', value: 'very bad' }),
   )
 })
 
@@ -82,9 +82,9 @@ test('a slider is tapped, moved by the keyboard and cleared, and then sends noth
   await expect(words).toHaveText('So-so')
   await expect(words).toBeVisible()
   await slider.press('ArrowRight')
-  await says('Bad')
+  await says('Good')
   await slider.press('End')
-  await says('Very bad')
+  await says('Very good')
   const { violations } = await new AxeBuilder({ page }).analyze()
   expect(violations.map(({ id }) => id)).toEqual([])
   await slider.click({ position: await middle(0) })
@@ -98,7 +98,7 @@ test('a slider is tapped, moved by the keyboard and cleared, and then sends noth
     },
     (await middle(2)).x,
   )
-  await says('Good')
+  await says('Bad')
   await slider.press('Home')
   await says(en.form.choose)
 

@@ -81,6 +81,7 @@ export default async function Page({ params }: PageProps<'/[lang]/[[...path]]'>)
           <Section
             key={section.id}
             language={language}
+            name={site.name}
             section={section}
             title={page.title}
             words={words}

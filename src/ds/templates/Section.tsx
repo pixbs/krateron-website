@@ -9,14 +9,16 @@ import { Text } from './Text'
 // Draws a block of the admin with the template of its name.
 export function Section(props: {
   language: Language
+  // The name of the site.
+  name: string
   section: NonNullable<Page['sections']>[number]
   title: string
   words: Dictionary
 }) {
-  const { language, section, title, words } = props
+  const { language, name, section, title, words } = props
   switch (section.blockType) {
     case 'hero':
-      return <Hero language={language} section={section} title={title} />
+      return <Hero language={language} name={name} section={section} title={title} />
     case 'text':
       return <Text language={language} section={section} />
     case 'form':

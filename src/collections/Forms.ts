@@ -1,14 +1,52 @@
-import type { PluginConfig } from '@payloadcms/plugin-form-builder/types'
-import { type CollectionBeforeValidateHook, ValidationError } from 'payload'
+import { fields as blocks } from '@payloadcms/plugin-form-builder'
+import type { FieldConfig, PluginConfig } from '@payloadcms/plugin-form-builder/types'
+import {
+  HeadingFeature,
+  InlineToolbarFeature,
+  lexicalEditor,
+  ParagraphFeature,
+} from '@payloadcms/richtext-lexical'
+import { type Block, type CollectionBeforeValidateHook, type Field, ValidationError } from 'payload'
 
 import { isAdmin, isSite, signedIn, signedInOrSite } from '@/access'
 import type { Form } from '@/payload-types'
 import { forAgents } from '@/mcp'
 
-// The site says what happens after a send and mails Site's address, so a form holds only its fields and its button.
-const owned = ['confirmationType', 'confirmationMessage', 'redirect', 'emails']
+// An answer takes the place of every form and Site's address gets the mail, so a form has no say in these.
+const owned = ['confirmationType', 'redirect', 'emails']
+
+// How long an answer is kept on a form that says nothing of it and is not anonymous.
+export const KEEP_DAYS = 90
+
+// An answer carries the day alone, in UTC and always at noon, so that it is the same day in every time zone.
+export const dayOf = (time: number) => `${new Date(time).toISOString().slice(0, 10)}T12:00:00.000Z`
+
+const help: Field = {
+  name: 'help',
+  type: 'text',
+  localized: true,
+  admin: { description: 'A line under the label. Empty: none.' },
+}
+
+// The plugin's own block, with a line of help after its name and label.
+const helped = (slug: 'checkbox' | 'email' | 'radio' | 'select' | 'text' | 'textarea') => {
+  const [names, ...rest] = (blocks[slug] as Block).fields
+  return { fields: [names, help, ...rest] } as FieldConfig
+}
+
+// The plugin has no choice of several: its email's name, label, width and required with the options of its radio.
+const [names, ...rest] = (blocks.email as Block).fields
+const options = (blocks.radio as Block).fields.find(
+  (one) => 'name' in one && one.name === 'options',
+)
+const checkboxes: Block = {
+  slug: 'checkboxes',
+  labels: { singular: 'Checkboxes', plural: 'Checkboxes' },
+  fields: [names, help, ...rest, { ...options, label: 'Checkbox Options' } as Field],
+}
 
 type Row = NonNullable<Form['fields']>[number]
+type Words = { label?: string; help?: string; defaultValue?: unknown }
 type Option = { id?: null | string; value: string }
 const optionsOf = (row: Row): Option[] => ('options' in row && row.options) || []
 const shape = (rows: Row[]) =>
@@ -46,9 +84,9 @@ const keepRows: CollectionBeforeValidateHook<Form> = ({ data, originalDoc, req }
     if (!same) continue
     // Outside English only the words change, so what a write leaves out keeps the value every language shares.
     if (other) {
-      const { label, defaultValue } = row as { label?: string; defaultValue?: unknown }
+      const { label, help, defaultValue } = row as Words
       const options = optionsOf(row)
-      data.fields[at] = row = { ...same, label, defaultValue } as Row
+      data.fields[at] = row = { ...same, label, help, defaultValue } as Row
       if (options.length)
         Object.assign(row, {
           options: optionsOf(same).map((one, n) => ({
@@ -73,17 +111,29 @@ const keepRows: CollectionBeforeValidateHook<Form> = ({ data, originalDoc, req }
   return data
 }
 
+// What nobody can be told by has no place for an address.
+const noAddress: CollectionBeforeValidateHook<Form> = ({ data, originalDoc }) => {
+  const { anonymous, fields } = { ...originalDoc, ...data }
+  if (anonymous && fields?.some(({ blockType }) => blockType === 'email'))
+    throw new ValidationError({
+      collection: 'forms',
+      errors: [{ path: 'anonymous', message: 'An anonymous form asks for no email address.' }],
+    })
+  return data
+}
+
 export const forms: PluginConfig = {
   // Each field the form organism draws.
   fields: {
-    text: true,
-    email: true,
-    textarea: true,
-    select: true,
-    checkbox: true,
+    text: helped('text'),
+    email: helped('email'),
+    textarea: helped('textarea'),
+    select: helped('select'),
+    checkbox: helped('checkbox'),
+    radio: helped('radio'),
+    checkboxes: checkboxes as FieldConfig,
     number: false,
     date: false,
-    radio: false,
     message: false,
     country: false,
     state: false,
@@ -94,24 +144,82 @@ export const forms: PluginConfig = {
     access: { read: signedInOrSite, create: signedIn, update: signedIn, delete: signedIn },
     admin: { group: 'Content' },
     authorship: false,
-    hooks: { beforeValidate: [keepRows] },
+    hooks: { beforeValidate: [keepRows, noAddress] },
     llmInstructions: forAgents(
       'Forms',
       '',
-      '- A form holds its title, which only the admin shows and which is the same in every language, its fields, and submitButtonLabel, the words on its button. What happens after a send is the site’s.',
-      '- The fields drawn are text, email, textarea, select and checkbox.',
-      '- A field’s name is the key a message is sent under: small letters, the same in every language. Its label is a noun of one to three words.',
+      '- A form holds its title, which only the admin shows and which is the same in every language, its fields, submitButtonLabel, the words on its button, and confirmationMessage, the thanks after a send: a heading (tag h2) and paragraphs. Without it the site’s own words stand there.',
+      '- The fields drawn are text, email, textarea, select (one of a list), radio (one of several, all seen), checkbox (one box) and checkboxes (several of several).',
+      '- help is a line under a field’s label, per language. An option’s value is what is kept of an answer: short words in small letters, the same in every language, without a comma.',
+      '- anonymous true keeps an answer with the form, the language and the day alone and mails nobody; such a form has no email field. keepDays is how many days answers are kept.',
+      '- A field’s name is the key a message is sent under: small letters, the same in every language. Its label is a noun of one to three words, or a question.',
       '- width 50 sets a field beside the next one of width 50; without it a field takes the full width.',
     ),
     versions: false,
-    fields: ({ defaultFields }) =>
-      defaultFields.filter((field) => !('name' in field) || !owned.includes(field.name)),
+    fields: ({ defaultFields }) => [
+      ...defaultFields
+        .filter((field) => !('name' in field) || !owned.includes(field.name))
+        .map((field) =>
+          'name' in field && field.name === 'confirmationMessage'
+            ? ({
+                ...field,
+                required: false,
+                admin: { description: 'The thanks after a send. Empty: the words of the site.' },
+                editor: lexicalEditor({
+                  features: [
+                    ParagraphFeature(),
+                    HeadingFeature({ enabledHeadingSizes: ['h2'] }),
+                    InlineToolbarFeature(),
+                  ],
+                }),
+              } as Field)
+            : field,
+        ),
+      {
+        name: 'anonymous',
+        type: 'checkbox',
+        defaultValue: false,
+        admin: {
+          description:
+            'Keeps an answer with the form, the language and the day alone: no time, no address, no sender, and no mail goes out.',
+          position: 'sidebar',
+        },
+      },
+      {
+        name: 'keepDays',
+        type: 'number',
+        label: 'Days to keep answers',
+        min: 1,
+        admin: {
+          description: `Older answers are deleted every night. Empty: after ${KEEP_DAYS} days, or never on an anonymous form.`,
+          position: 'sidebar',
+          step: 1,
+        },
+        validate: (value: null | number | undefined) =>
+          value == null || (Number.isInteger(value) && value > 0) || 'A whole number of days.',
+      },
+    ],
   },
   formSubmissionOverrides: {
     // Written by the site's own code alone, read by the admin alone, and never changed.
     access: { create: isSite, read: isAdmin, update: () => false, delete: isAdmin },
-    admin: { group: 'Records' },
+    admin: { group: 'Records', defaultColumns: ['form', 'language', 'day'] },
     authorship: false,
+    defaultSort: '-day',
+    fields: ({ defaultFields: [form, ...rest] }) => [
+      form,
+      { name: 'language', type: 'text', required: true },
+      {
+        name: 'day',
+        type: 'date',
+        required: true,
+        index: true,
+        admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'yyyy-MM-dd' } },
+      },
+      ...rest,
+    ],
+    // No moment is kept, only the day.
+    timestamps: false,
     versions: false,
   },
 }

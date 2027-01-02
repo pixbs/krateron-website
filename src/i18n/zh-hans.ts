@@ -11,6 +11,7 @@ const words: Dictionary = {
     sent: '谢谢。',
     missing: '请填写：{list}。',
     address: '邮箱地址不完整。',
+    empty: '表单还是空的。填一项就行。',
     limited: '从这里发送的消息太多了。请一小时后再试。',
     failed: '没有发送成功。请再试一次。',
     choose: '请选择',

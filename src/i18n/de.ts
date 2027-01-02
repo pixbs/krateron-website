@@ -11,6 +11,7 @@ const words: Dictionary = {
     sent: 'Danke.',
     missing: 'Bitte ausfüllen: {list}.',
     address: 'Die Mailadresse ist nicht vollständig.',
+    empty: 'Das Formular ist noch leer. Ein Feld genügt.',
     limited: 'Zu viele Nachrichten von hier. Versuch es in einer Stunde noch einmal.',
     failed: 'Das wurde nicht gesendet. Versuch es noch einmal.',
     choose: 'Auswählen',
@@ -19,6 +20,8 @@ const words: Dictionary = {
   },
   lost: {
     title: 'Verloren im All',
+    tab: 'Seite nicht gefunden: {name}',
+    description: 'Diese Seite gibt es nicht.',
     text: 'Hier ist keine Seite. Zurück zu [{name}].',
   },
   error: {

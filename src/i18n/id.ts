@@ -11,6 +11,7 @@ const words: Dictionary = {
     sent: 'Terima kasih.',
     missing: 'Harap isi: {list}.',
     address: 'Alamat email belum lengkap.',
+    empty: 'Formulir masih kosong. Satu kolom saja sudah cukup.',
     limited: 'Terlalu banyak pesan dari sini. Coba lagi satu jam lagi.',
     failed: 'Tidak terkirim. Coba lagi.',
     choose: 'Pilih',
@@ -19,6 +20,8 @@ const words: Dictionary = {
   },
   lost: {
     title: 'Tersesat di luar angkasa',
+    tab: 'Halaman tidak ada: {name}',
+    description: 'Halaman ini tidak ada.',
     text: 'Tidak ada halaman di sini. Kembali ke [{name}].',
   },
   error: {

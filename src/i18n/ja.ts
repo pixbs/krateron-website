@@ -11,6 +11,7 @@ const words: Dictionary = {
     sent: 'ありがとうございました。',
     missing: '未入力の項目：{list}',
     address: 'メールアドレスが正しくありません。',
+    empty: 'まだ何も入力されていません。1項目だけでもかまいません。',
     limited: '送信が多すぎます。1時間後にもう一度お試しください。',
     failed: '送信できませんでした。もう一度お試しください。',
     choose: '選んでください',
@@ -19,6 +20,8 @@ const words: Dictionary = {
   },
   lost: {
     title: '宇宙で迷子',
+    tab: 'ページが見つかりません：{name}',
+    description: 'このページは存在しません。',
     text: 'ここにページはありません。[{name}]に戻る。',
   },
   error: {

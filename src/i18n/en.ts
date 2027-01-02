@@ -9,6 +9,7 @@ const en = {
     sent: 'Thank you.',
     missing: 'Fill in: {list}.',
     address: 'The email address is not complete.',
+    empty: 'The form is still empty. One field is enough.',
     limited: 'Too many messages from here. Try again in an hour.',
     failed: 'It was not sent. Try again.',
     choose: 'Choose',
@@ -17,6 +18,8 @@ const en = {
   },
   lost: {
     title: 'Lost in space',
+    tab: 'No such page: {name}',
+    description: 'This page does not exist.',
     text: 'There is no page here. Back to [{name}].',
   },
   error: {

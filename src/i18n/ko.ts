@@ -11,6 +11,7 @@ const words: Dictionary = {
     sent: '감사합니다.',
     missing: '입력해 주세요: {list}.',
     address: '이메일 주소가 완전하지 않습니다.',
+    empty: '아직 아무것도 입력하지 않았습니다. 한 항목만 입력해도 됩니다.',
     limited: '이곳에서 보낸 메시지가 너무 많습니다. 한 시간 뒤에 다시 시도해 주세요.',
     failed: '보내지 못했습니다. 다시 시도해 주세요.',
     choose: '선택',
@@ -19,6 +20,8 @@ const words: Dictionary = {
   },
   lost: {
     title: '우주 미아',
+    tab: '없는 페이지: {name}',
+    description: '이 페이지는 없다.',
     text: '여기에는 페이지가 없다. [{name}] 첫 화면으로 돌아가자.',
   },
   error: {

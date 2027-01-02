@@ -11,6 +11,7 @@ const words: Dictionary = {
     sent: 'Teşekkürler.',
     missing: 'Doldurulacak: {list}.',
     address: 'E-posta adresi eksik.',
+    empty: 'Form hâlâ boş. Bir alan yeter.',
     limited: 'Buradan çok fazla mesaj geldi. Bir saat sonra yeniden dene.',
     failed: 'Gönderilemedi. Yeniden dene.',
     choose: 'Seç',
@@ -19,6 +20,8 @@ const words: Dictionary = {
   },
   lost: {
     title: 'Uzayda kayboldun',
+    tab: 'Böyle bir sayfa yok: {name}',
+    description: 'Böyle bir sayfa yok.',
     text: 'Burada sayfa yok. [{name}] ana sayfasına dön.',
   },
   error: {

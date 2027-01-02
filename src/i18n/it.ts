@@ -11,6 +11,7 @@ const words: Dictionary = {
     sent: 'Grazie.',
     missing: 'Da compilare: {list}.',
     address: 'L’indirizzo mail non è completo.',
+    empty: 'Il modulo è ancora vuoto. Basta un campo.',
     limited: 'Troppi messaggi da qui. Riprova tra un’ora.',
     failed: 'L’invio non è riuscito. Riprova.',
     choose: 'Scegli',
@@ -19,6 +20,8 @@ const words: Dictionary = {
   },
   lost: {
     title: 'Alla deriva nello spazio',
+    tab: 'Pagina non trovata: {name}',
+    description: 'Questa pagina non esiste.',
     text: "Qui non c'è nessuna pagina. Torna a [{name}].",
   },
   error: {

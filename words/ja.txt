@@ -98,16 +98,27 @@ privacy.stores.test: 公開前のバージョンを試す場合、AppleとGoogle
 privacy.stores.review: お客様が書いたレビューは、ストアで選んだ名前とともに公開されます。
 
 privacy.site: このウェブサイトと~ウェブ版のゲーム
-privacy.site.text: どちらも、Cloudflare, Inc.（101 Townsend Street, San Francisco, CA 94107, 米国）が当方のために配信しています。リクエストのたびに、お客様のブラウザは次の情報を送ります。
+privacy.site.text: どちらも、Vercel Inc.（440 N Barranca Avenue #4133, Covina, CA 91723, 米国）が、多くの国から当方のために配信しています。このサイトのサーバー処理は、ドイツのフランクフルトで行われます。ウェブ版のゲームはCloudflare, Inc.（101 Townsend Street, San Francisco, CA 94107, 米国）にあり、Vercelがそれを届けます。リクエストのたびに、お客様のブラウザは次の情報を送ります。
 privacy.site.what: 情報の内容
-privacy.site.what.text: IPアドレス、時刻、ページまたはファイルのアドレス、参照元のページ、優先する言語、ブラウザとシステムの種類。サイトに接続できない場合、ブラウザがそのエラーをCloudflareに報告することがあります。
+privacy.site.what.text: IPアドレス、時刻、ページまたはファイルのアドレス、参照元のページ、優先する言語、ブラウザとシステムの種類。ウェブ版のゲームを開くと、Vercelがリクエストを、お客様のIPアドレスとともにCloudflareに送ります。サイトに接続できない場合、ブラウザがそのエラーをCloudflareに報告することがあります。
 privacy.site.why: 目的
 privacy.site.why.text: サイトを配信し、お客様の言語で開き、攻撃を防ぐためです。これは当方の正当な利益です（GDPR第6条第1項(f)）。
 privacy.site.long: 保管期間
-privacy.site.long.text: 当方はログを保管しません。Cloudflareは、この目的に必要がなくなった時点で、自社のログを削除します。
+privacy.site.long.text: 当方はログを保管しません。Vercelのログで当方に見えるのは、1日前までです。VercelとCloudflareは、必要がなくなった時点で、自社のログを削除します。
 privacy.site.usa: 米国
-privacy.site.usa.text: Cloudflareは、契約に基づいて当方のために業務を行い（GDPR第28条）、EU-米国データプライバシーフレームワークの認証を受けています（GDPR第45条）。その裏付けとして、標準契約条項があります（GDPR第46条）。
-privacy.site.cookies: 当方はCookieを設定せず、ほかのサイトから何も読み込みません。Cloudflareがアクセスを攻撃と見なした場合にのみ、確認を求め、その結果を記憶するCookieを設定することがあります。詳しくは[Cloudflareのプライバシーポリシー]({cloudflare})をご覧ください。
+privacy.site.usa.text: VercelとCloudflareは、EU-米国データプライバシーフレームワークの認証を受けています（GDPR第45条）。Cloudflareは、契約に基づいて当方のために業務を行います（GDPR第28条）。その裏付けとして、標準契約条項があります（GDPR第46条）。
+privacy.site.cookies: 当方はCookieを設定せず、ほかのサイトから何も読み込みません。当方の画像はVercelにあり、そのアドレスから読み込まれることがあります。VercelまたはCloudflareがアクセスを攻撃と見なした場合にのみ、確認を求め、その結果を記憶するCookieを設定することがあります。詳しくは[Vercelのプライバシーポリシー](https://vercel.com/legal/privacy-notice)と[Cloudflareのプライバシーポリシー]({cloudflare})をご覧ください。
+
+privacy.survey: ゲームへの~ご意見
+privacy.survey.text: このサイトには、ゲームについてのご意見をうかがう質問のページが1つあります。書くかどうかは自由です。お名前は要らず、どなたが書いたかは当方には分かりません。名前や住所は書かないでください。
+privacy.survey.what: 保管するもの
+privacy.survey.what.text: お書きいただいた内容、どの質問のページか、言語、日付。お名前、メールアドレス、IPアドレス、ブラウザは保管しません。そのため、どれがお客様の書いたものか、当方には分かりません。
+privacy.survey.why: 目的
+privacy.survey.why.text: ゲームをよりよくするためです。これは当方の正当な利益です（GDPR第6条第1項(f)）。それでも内容からお客様がどなたか分かる場合、当方はこれを根拠とします。
+privacy.survey.long: 保管期間
+privacy.survey.long.text: 365日です。その後、自動で削除されます。
+privacy.survey.where: 保管場所
+privacy.survey.where.text: お書きいただいた内容は、ほかのリクエストと同じようにVercelを経て、このサイトのデータの保管先に入ります。この保管先は、Databricks, Inc.（One Sansome St., Suite 2900, San Francisco, CA 94104, 米国）が、Neonという名前で、契約に基づいて当方のために運営しています（GDPR第28条）。Databricksは、EU-米国データプライバシーフレームワークの認証を受けています（GDPR第45条）。その裏付けとして、標準契約条項があります（GDPR第46条）。詳しくは[Databricksのプライバシーポリシー](https://www.databricks.com/legal/privacynotice)をご覧ください。
 
 privacy.write: 当方に~連絡する場合
 privacy.write.mail: メール

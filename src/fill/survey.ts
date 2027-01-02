@@ -50,5 +50,11 @@ export const surveyForm = (language: Language) => {
 export const surveyPage = (language: Language, form: Form['id']) => {
   const { title, welcome } = all[language]
   const section: FormBlock = { blockType: 'form', form, text: welcome.join('\n') }
-  return { title, searchTitle: title, description: welcome[0], sections: [section] }
+  return {
+    title,
+    searchTitle: title,
+    description: welcome[0],
+    hidden: true,
+    sections: [section],
+  }
 }

@@ -9,7 +9,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest'
 
 import { fill } from '@/fill'
 import { type Language, languages, toHref } from '@/i18n/address'
-import type { FactsBlock, HeroBlock, Page, TextBlock } from '@/payload-types'
+import type { FactsBlock, FormBlock, HeroBlock, Page, TextBlock } from '@/payload-types'
 
 let payload: Payload
 let written: string[]
@@ -86,7 +86,11 @@ beforeAll(async () => {
   const { build } = await import('../../scripts/build.mjs')
   build(pathToFileURL(`${today}/`))
   payload = await getPayload({ config })
-  await payload.delete({ ...trusted, collection: 'pages', where: { slug: { in: names } } })
+  await payload.delete({
+    ...trusted,
+    collection: 'pages',
+    where: { slug: { in: [...names, 'survey'] } },
+  })
   await payload.db.drizzle.delete(payload.db.tables.site)
   written = await fill(payload)
 }, 120_000)
@@ -95,7 +99,7 @@ afterAll(() => rmSync(today, { recursive: true }))
 
 describe('the site of today in the database', () => {
   it('is written whole', () => {
-    expect(written).toEqual(['site', ...names])
+    expect(written).toEqual(['site', ...names, 'survey'])
   })
 
   it.each(languages)('has every line, link and description of its pages, in %s', async (one) => {
@@ -144,6 +148,49 @@ describe('the site of today in the database', () => {
     expect(site.share).toMatchObject({ alt: metaOf(html, 'og:image:alt'), width: 1200 })
     expect([site.icon, site.touchIcon]).toMatchObject([{ width: 192 }, { width: 180 }])
     expect(site.sitemap).toMatchObject([{ url: '/play/' }])
+  })
+
+  it.each(languages)('has the hidden questionnaire, in %s', async (one) => {
+    const asked = JSON.parse(readFileSync('words/survey.json', 'utf8'))[one]
+    const page = await pageOf('survey', one)
+    expect(page).toMatchObject({
+      _status: 'published',
+      description: asked.welcome[0],
+      hidden: true,
+      searchTitle: asked.title,
+      title: asked.title,
+    })
+    const { form: id, text } = page.sections![0] as FormBlock
+    expect(text!.split('\n')).toEqual(asked.welcome)
+    const form = await payload.findByID({
+      ...trusted,
+      id: id as number,
+      collection: 'forms',
+      depth: 0,
+      locale: one,
+    })
+    expect(form).toMatchObject({ anonymous: true, keepDays: 365 })
+    expect(linesOf(form.confirmationMessage as TextBlock['body'])).toEqual(asked.thanks)
+    const fields = form.fields!.map((field) => ({
+      name: field.name,
+      type: field.blockType,
+      text: field.label,
+      help: field.help ?? undefined,
+      choices: 'options' in field ? field.options!.map(({ label }) => label) : undefined,
+      required: Boolean(field.required),
+    }))
+    const kinds: Record<string, string> = { long: 'textarea', one: 'radio', several: 'checkboxes' }
+    expect(fields).toEqual(
+      asked.questions.map(
+        (question: { choices?: object; help?: string; name: string; text: string; type: string }) => ({
+          ...question,
+          type: kinds[question.type],
+          help: question.help,
+          choices: question.choices && Object.values(question.choices),
+          required: false,
+        }),
+      ),
+    )
   })
 })
 

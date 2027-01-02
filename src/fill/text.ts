@@ -4,6 +4,8 @@ import type { FactsBlock, TextBlock } from '@/payload-types'
 import { box, id, link, type Node, paragraph, plain, richText } from './rich'
 import { placesOf, read, wordsOf } from './words'
 
+type Draft = { nodes: Node[]; anchor?: string; heading?: string; note?: string }
+
 // The sections of a page of text, out of its template of today and the words of a language.
 export function textPage(name: string, language: Language) {
   const say = wordsOf(language)
@@ -52,7 +54,7 @@ export function textPage(name: string, language: Language) {
   })
 
   const [, main] = read(`today/${name}.html`).match(/\{\{parts\/top\}\}(.*)<\/main>/s) ?? []
-  const sections = [{ nodes: [] as Node[], anchor: '', heading: '', note: '' }]
+  const sections: Draft[] = [{ nodes: [] }]
   const rest = main?.replace(
     /<(h1|h2|p|dl)([^>]*)>(.*?)<\/\1>/gs,
     (_, tag: string, attributes: string, html: string) => {
@@ -61,7 +63,7 @@ export function textPage(name: string, language: Language) {
       // The title stands in the page itself.
       if (tag === 'h1') return ''
       // Only a section has a name in a link.
-      if (anchor) sections.push({ nodes: [], anchor, heading: said(html), note: '' })
+      if (anchor) sections.push({ nodes: [], anchor, heading: said(html) })
       else if (attributes.includes('aside')) last.note = said(html)
       else if (tag === 'h2')
         last.nodes.push({ ...box, type: 'heading', version: 1, children: inline(html), tag: 'h2' })

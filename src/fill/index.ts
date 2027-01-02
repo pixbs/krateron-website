@@ -1,24 +1,38 @@
 import { fileURLToPath } from 'node:url'
-import type { Payload } from 'payload'
+import type { DataFromCollectionSlug, Payload } from 'payload'
 
 import { type Language, languages } from '@/i18n/address'
 import type { Page } from '@/payload-types'
 
 import { homePage } from './home'
+import { surveyForm, surveyPage } from './survey'
 import { textPage } from './text'
 import { read, wordsOf } from './words'
+
+type Slug = 'forms' | 'media' | 'pages'
+type Writer = {
+  <T extends Slug>(
+    collection: T,
+    write: (language: Language) => Partial<DataFromCollectionSlug<T>>,
+    filePath?: string,
+  ): Promise<number>
+}
 
 const [english, ...others] = languages
 
 // All of it or nothing: what a stopped run left half done would count as written by somebody the next time.
 async function whole(
   payload: Payload,
-  write: (req: { transactionID: number | string }) => Promise<void>,
+  write: (shared: {
+    depth: 0
+    overrideAccess: true
+    req: { transactionID: number | string }
+  }) => Promise<unknown>,
 ) {
   const transactionID = await payload.db.beginTransaction()
   if (transactionID === null) throw new Error('The database has no transactions.')
   try {
-    await write({ transactionID })
+    await write({ depth: 0, overrideAccess: true, req: { transactionID } })
     await payload.db.commitTransaction(transactionID)
   } catch (error) {
     await payload.db.rollbackTransaction(transactionID)
@@ -26,11 +40,26 @@ async function whole(
   }
 }
 
-// Writes a page in every language, unless there is one at its address.
+// Writes a document in English, then the same one in every other language.
+const writer = (payload: Payload, shared: Parameters<Parameters<typeof whole>[1]>[0]): Writer =>
+  async function (collection, write, filePath) {
+    const { id } = await payload.create({
+      ...shared,
+      collection,
+      data: write(english) as never,
+      filePath,
+      locale: english,
+    })
+    for (const locale of others)
+      await payload.update({ ...shared, id, collection, data: write(locale) as never, locale })
+    return id
+  }
+
+// Writes a page, unless there is one at its address.
 async function page(
   payload: Payload,
   slug: string,
-  write: (language: Language) => Partial<Page>,
+  prepare: (write: Writer) => Promise<(language: Language) => Partial<Page>>,
 ): Promise<boolean> {
   const { totalDocs } = await payload.count({
     collection: 'pages',
@@ -38,22 +67,10 @@ async function page(
     where: { slug: { equals: slug } },
   })
   if (totalDocs) return false
-  await whole(payload, async (req) => {
-    const shared = { depth: 0, overrideAccess: true, req } as const
-    const { id } = await payload.create({
-      ...shared,
-      collection: 'pages',
-      data: { ...write(english), slug, _status: 'published' } as Page,
-      locale: english,
-    })
-    for (const locale of others)
-      await payload.update({
-        ...shared,
-        id,
-        collection: 'pages',
-        data: { ...write(locale), _status: 'published' },
-        locale,
-      })
+  await whole(payload, async (shared) => {
+    const write = writer(payload, shared)
+    const content = await prepare(write)
+    await write('pages', (language) => ({ ...content(language), slug, _status: 'published' }))
   })
   return true
 }
@@ -73,26 +90,14 @@ async function site(payload: Payload): Promise<boolean> {
   })
   if (before.name) return false
   const name = homePage(english).title
-  await whole(payload, async (req) => {
-    const shared = { depth: 0, overrideAccess: true, req } as const
-    const picture = async (file: string, alt: (language: Language) => string) => {
-      const { id } = await payload.create({
-        ...shared,
-        collection: 'media',
-        data: { alt: alt(english) },
-        filePath: fileURLToPath(new URL(`../../public/assets/${file}`, import.meta.url)),
-        locale: english,
-      })
-      for (const locale of others)
-        await payload.update({
-          ...shared,
-          id,
-          collection: 'media',
-          data: { alt: alt(locale) },
-          locale,
-        })
-      return id
-    }
+  await whole(payload, async (shared) => {
+    const write = writer(payload, shared)
+    const picture = (file: string, alt: (language: Language) => string) =>
+      write(
+        'media',
+        (language) => ({ alt: alt(language) }),
+        fileURLToPath(new URL(`../../public/assets/${file}`, import.meta.url)),
+      )
     const labelled = (language: Language) =>
       links.map(({ url, word }) => ({ label: wordsOf(language)(word), url }))
     const { links: rows } = await payload.updateGlobal({
@@ -125,8 +130,14 @@ async function site(payload: Payload): Promise<boolean> {
 export async function fill(payload: Payload): Promise<string[]> {
   const written: string[] = []
   if (await site(payload)) written.push('site')
-  if (await page(payload, 'home', homePage)) written.push('home')
+  if (await page(payload, 'home', async () => homePage)) written.push('home')
   for (const name of ['privacy', 'imprint', 'support'])
-    if (await page(payload, name, (language) => textPage(name, language))) written.push(name)
+    if (await page(payload, name, async () => (language) => textPage(name, language)))
+      written.push(name)
+  const survey = async (write: Writer) => {
+    const form = await write('forms', surveyForm)
+    return (language: Language) => surveyPage(language, form)
+  }
+  if (await page(payload, 'survey', survey)) written.push('survey')
   return written
 }

@@ -17,11 +17,14 @@ export default defineConfig({
   retries: CI ? 1 : 0,
   workers: 3,
   reporter: 'list',
+  // A write makes every page anew, so the first visit to each waits for the database.
+  timeout: 60_000,
+  expect: { timeout: 15_000 },
   use: {
     ...devices['Desktop Chrome'],
     channel: 'chromium',
     baseURL,
-    trace: 'retain-on-failure',
+    trace: 'on-first-retry',
   },
   // The production build, with what `pnpm fill` wrote before it.
   webServer: SITE

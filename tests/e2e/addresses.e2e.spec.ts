@@ -1,19 +1,20 @@
 import { expect, languages, pages, test } from './test'
 
-const everywhere = languages.flatMap((language) => pages.map((page) => `/${language}${page}`))
 const still = { maxRedirects: 0 }
 
 test('every page answers in every language, and no two share a title or a description', async ({
   request,
 }) => {
   const heads: string[] = []
-  for (const address of everywhere) {
+  const read = async (address: string) => {
     const answer = await request.get(address, still)
     expect(answer.status(), address).toBe(200)
     const html = await answer.text()
     for (const pattern of [/<title>(.+?)<\/title>/, /<meta name="description" content="(.+?)"/])
       heads.push(html.match(pattern)?.[1] ?? `nothing at ${address}`)
   }
+  for (const page of pages)
+    await Promise.all(languages.map((language) => read(`/${language}${page}`)))
   expect(heads.filter((one, at) => heads.indexOf(one) !== at)).toEqual([])
 })
 

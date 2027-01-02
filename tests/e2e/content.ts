@@ -32,17 +32,18 @@ const kinds = ['text', 'email', 'textarea', 'select', 'checkbox', 'radio', 'chec
 // What a reader meets of them, where each choice has two options.
 export const controls = { textbox: 3, combobox: 1, radio: 2, checkbox: 3 } as const
 
-const formOf = (language: Spoken) => {
-  const { label, long, text } = words[language]
+const formOf = (language: Spoken, long: boolean) => {
+  const { label, text, ...say } = words[language]
+  const end = long ? ` ${say.long}` : ''
   return {
     title: 'blocks',
     fields: kinds.map((blockType) => ({
       blockType,
       name: blockType,
-      label: `${label} ${blockType}`,
-      help: text,
+      label: `${label} ${blockType}${end}`,
+      help: text + end,
       ...(['select', 'radio', 'checkboxes'].includes(blockType) && {
-        options: [label, long].map((one, at) => ({ label: one, value: `value-${at}` })),
+        options: [1, 2].map((at) => ({ label: `${label} ${at}${end}`, value: `value-${at}` })),
       }),
     })),
   }
@@ -105,8 +106,11 @@ const remove = async (api: APIRequestContext) => {
 }
 
 // Payload's REST API, as the first admin reaches it.
-export const asAdmin = (baseURL: string, token = process.env.ADMIN_TOKEN) =>
-  request.newContext({ baseURL, extraHTTPHeaders: { Authorization: `JWT ${token}` } })
+export const asAdmin = (baseURL: string) =>
+  request.newContext({
+    baseURL,
+    extraHTTPHeaders: { Authorization: `JWT ${process.env.ADMIN_TOKEN}` },
+  })
 
 // Writes the pages of the tests once for the whole run, on top of what `pnpm fill` wrote, and takes them away after it.
 export default async function content(config: FullConfig) {
@@ -122,9 +126,10 @@ export default async function content(config: FullConfig) {
   // What a run that was stopped has left.
   await remove(api)
 
-  const { id: form } = await write(api, 'post', '/forms?locale=en', formOf('en'))
-  await write(api, 'patch', `/forms/${form}?locale=ja`, formOf('ja'))
   for (const slug of Object.keys(cases) as (keyof typeof cases)[]) {
+    const { long } = cases[slug]
+    const { id: form } = await write(api, 'post', '/forms?locale=en', formOf('en', long))
+    await write(api, 'patch', `/forms/${form}?locale=ja`, formOf('ja', long))
     const { id } = await write(api, 'post', '/pages?locale=en', pageOf(slug, 'en', form))
     await write(api, 'patch', `/pages/${id}?locale=ja`, pageOf(slug, 'ja', form))
   }

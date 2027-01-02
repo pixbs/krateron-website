@@ -98,16 +98,27 @@ privacy.stores.test: Wenn Sie eine Version vor ihrer Veröffentlichung testen, z
 privacy.stores.review: Eine Rezension, die Sie schreiben, ist öffentlich und steht unter dem Namen, den Sie dort gewählt haben.
 
 privacy.site: Diese Website und das Spiel im Web
-privacy.site.text: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA, liefert beides für uns aus. Mit jeder Anfrage sendet Ihr Browser:
+privacy.site.text: Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, USA, liefert beides für uns aus vielen Ländern aus. Die Serverfunktionen dieser Website laufen in Frankfurt am Main. Das Spiel im Web liegt bei Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA, und Vercel reicht es weiter. Mit jeder Anfrage sendet Ihr Browser:
 privacy.site.what: Was
-privacy.site.what.text: Ihre IP-Adresse, den Zeitpunkt, die Adresse der Seite oder Datei, die Seite, von der Sie kommen, die Sprachen, die Sie bevorzugen, und die Art des Browsers und des Systems. Ist die Website nicht erreichbar, kann Ihr Browser diesen Fehler an Cloudflare melden.
+privacy.site.what.text: Ihre IP-Adresse, den Zeitpunkt, die Adresse der Seite oder Datei, die Seite, von der Sie kommen, die Sprachen, die Sie bevorzugen, und die Art des Browsers und des Systems. Wenn Sie das Spiel im Web öffnen, gibt Vercel die Anfrage mit Ihrer IP-Adresse an Cloudflare weiter. Ist die Website nicht erreichbar, kann Ihr Browser diesen Fehler an Cloudflare melden.
 privacy.site.why: Wozu
 privacy.site.why.text: Um die Website auszuliefern, sie in Ihrer Sprache zu öffnen und Angriffe abzuwehren. Das ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO).
 privacy.site.long: Wie lange
-privacy.site.long.text: Wir führen keine Protokolle. Cloudflare löscht die eigenen, wenn sie dafür nicht mehr gebraucht werden.
+privacy.site.long.text: Wir führen keine Protokolle. In denen von Vercel können wir höchstens einen Tag zurückblicken. Vercel und Cloudflare löschen die eigenen, wenn sie nicht mehr gebraucht werden.
 privacy.site.usa: USA
-privacy.site.usa.text: Cloudflare arbeitet für uns auf Grundlage eines Vertrags (Art. 28 DSGVO) und ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Zusätzlich abgesichert ist das durch Standardvertragsklauseln (Art. 46 DSGVO).
-privacy.site.cookies: Wir setzen keine Cookies und laden nichts von anderen Websites. Nur wenn Cloudflare einen Besuch für einen Angriff hält, kann es eine Prüfung verlangen und ein Cookie setzen, das sich das Ergebnis merkt. Mehr dazu: [Datenschutzerklärung von Cloudflare]({cloudflare}).
+privacy.site.usa.text: Vercel und Cloudflare sind nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Cloudflare arbeitet für uns auf Grundlage eines Vertrags (Art. 28 DSGVO). Zusätzlich abgesichert ist das durch Standardvertragsklauseln (Art. 46 DSGVO).
+privacy.site.cookies: Wir setzen keine Cookies und laden nichts von anderen Websites. Unsere Bilder liegen bei Vercel und können von einer Adresse dort kommen. Nur wenn Vercel oder Cloudflare einen Besuch für einen Angriff hält, kann der jeweilige Dienst eine Prüfung verlangen und ein Cookie setzen, das sich das Ergebnis merkt. Mehr dazu: [Datenschutzhinweise von Vercel](https://vercel.com/legal/privacy-notice), [Datenschutzerklärung von Cloudflare]({cloudflare}).
+
+privacy.survey: Fragebogen
+privacy.survey.text: Auf einer Seite dieser Website steht ein Fragebogen zum Spiel. Er ist freiwillig und anonym. Bitte schreiben Sie keine Namen und keine Adressen hinein.
+privacy.survey.what: Was wir aufbewahren
+privacy.survey.what.text: Ihre Antworten, welcher Fragebogen es war, die Sprache und den Tag. Nicht Ihren Namen, Ihre E-Mail-Adresse, Ihre IP-Adresse oder Ihren Browser. Deshalb können wir nicht erkennen, welche Antworten von Ihnen sind.
+privacy.survey.why: Wozu
+privacy.survey.why.text: Um das Spiel zu verbessern. Das ist unser berechtigtes Interesse (Art. 6 Abs. 1 lit. f DSGVO). Darauf stützen wir uns, falls Ihre Antworten doch verraten, wer Sie sind.
+privacy.survey.long: Wie lange
+privacy.survey.long.text: 365 Tage. Danach werden die Antworten von selbst gelöscht.
+privacy.survey.where: Wo
+privacy.survey.where.text: Wie jede Anfrage gehen Ihre Antworten über Vercel und von dort in die Datenbank dieser Website. Databricks, Inc., One Sansome St., Suite 2900, San Francisco, CA 94104, USA, betreibt sie für uns unter dem Namen Neon, auf Grundlage eines Vertrags (Art. 28 DSGVO). Databricks ist nach dem EU-US Data Privacy Framework zertifiziert (Art. 45 DSGVO). Zusätzlich abgesichert ist das durch Standardvertragsklauseln (Art. 46 DSGVO). Mehr dazu: [Datenschutzhinweise von Databricks](https://www.databricks.com/legal/privacynotice).
 
 privacy.write: Wenn Sie uns schreiben
 privacy.write.mail: E-Mail

@@ -98,16 +98,27 @@ privacy.stores.test: Jika Anda mencoba sebuah versi sebelum dirilis, Apple dan G
 privacy.stores.review: Ulasan yang Anda tulis terbuka untuk umum, dengan nama yang Anda pilih di sana.
 
 privacy.site: Situs web ini dan game di web
-privacy.site.text: Keduanya dikirimkan untuk kami oleh Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, Amerika Serikat. Pada setiap permintaan, browser Anda mengirim:
+privacy.site.text: Keduanya dikirimkan untuk kami oleh Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, Amerika Serikat, dari banyak negara. Fungsi server situs ini berjalan di Frankfurt, Jerman. Game di web berada di Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, Amerika Serikat, dan Vercel meneruskannya. Pada setiap permintaan, browser Anda mengirim:
 privacy.site.what: Apa saja
-privacy.site.what.text: Alamat IP Anda, waktu, alamat halaman atau file, halaman asal Anda, bahasa pilihan Anda, serta jenis browser dan sistem. Jika situs tidak bisa dijangkau, browser Anda mungkin melaporkan kesalahan itu ke Cloudflare.
+privacy.site.what.text: Alamat IP Anda, waktu, alamat halaman atau file, halaman asal Anda, bahasa pilihan Anda, serta jenis browser dan sistem. Saat Anda membuka game di web, Vercel meneruskan permintaan itu ke Cloudflare, beserta alamat IP Anda. Jika situs tidak bisa dijangkau, browser Anda mungkin melaporkan kesalahan itu ke Cloudflare.
 privacy.site.why: Untuk apa
 privacy.site.why.text: Untuk mengirimkan situs ini, membukanya dalam bahasa Anda, dan menangkal serangan. Itu adalah kepentingan sah kami (Pasal 6 ayat (1) huruf f GDPR).
 privacy.site.long: Berapa lama
-privacy.site.long.text: Kami tidak menyimpan log. Cloudflare menghapus lognya sendiri ketika tidak lagi membutuhkannya untuk tujuan ini.
+privacy.site.long.text: Kami tidak menyimpan log. Di log Vercel, kami bisa melihat paling lama satu hari ke belakang. Vercel dan Cloudflare menghapus lognya sendiri ketika tidak lagi membutuhkannya.
 privacy.site.usa: Amerika Serikat
-privacy.site.usa.text: Cloudflare bekerja untuk kami berdasarkan kontrak (Pasal 28 GDPR) dan tersertifikasi dalam Kerangka Kerja Privasi Data UE-AS (Pasal 45 GDPR). Hal ini ditopang oleh klausul kontrak standar (Pasal 46 GDPR).
-privacy.site.cookies: Kami tidak memasang cookie dan tidak memuat apa pun dari situs lain. Hanya jika Cloudflare menganggap suatu kunjungan sebagai serangan, Cloudflare dapat meminta pemeriksaan dan memasang cookie yang mengingat hasilnya. Selengkapnya: [kebijakan privasi Cloudflare]({cloudflare}).
+privacy.site.usa.text: Vercel dan Cloudflare tersertifikasi dalam Kerangka Kerja Privasi Data UE-AS (Pasal 45 GDPR). Cloudflare bekerja untuk kami berdasarkan kontrak (Pasal 28 GDPR). Hal ini ditopang oleh klausul kontrak standar (Pasal 46 GDPR).
+privacy.site.cookies: Kami tidak memasang cookie dan tidak memuat apa pun dari situs lain. Gambar kami berada di Vercel dan bisa dimuat dari alamat di sana. Hanya jika Vercel atau Cloudflare menganggap suatu kunjungan sebagai serangan, layanan itu dapat meminta pemeriksaan dan memasang cookie yang mengingat hasilnya. Selengkapnya: [pemberitahuan privasi Vercel](https://vercel.com/legal/privacy-notice), [kebijakan privasi Cloudflare]({cloudflare}).
+
+privacy.survey: Kuesioner
+privacy.survey.text: Satu halaman di situs ini berisi kuesioner tentang game. Kuesioner ini sukarela dan anonim. Mohon jangan menulis nama atau alamat di dalamnya.
+privacy.survey.what: Apa yang kami simpan
+privacy.survey.what.text: Jawaban Anda, kuesioner yang mana, bahasa, dan harinya. Kami tidak menyimpan nama, alamat email, alamat IP, atau browser Anda. Karena itu, kami tidak bisa mengetahui jawaban mana yang milik Anda.
+privacy.survey.why: Untuk apa
+privacy.survey.why.text: Untuk membuat game lebih baik. Itu adalah kepentingan sah kami (Pasal 6 ayat (1) huruf f GDPR). Kepentingan ini menjadi dasar kami jika jawaban Anda tetap menunjukkan siapa Anda.
+privacy.survey.long: Berapa lama
+privacy.survey.long.text: 365 hari. Setelah itu, jawaban terhapus secara otomatis.
+privacy.survey.where: Di mana
+privacy.survey.where.text: Seperti setiap permintaan, jawaban Anda melewati Vercel, lalu masuk ke basis data situs ini. Basis data itu dikelola untuk kami oleh Databricks, Inc., One Sansome St., Suite 2900, San Francisco, CA 94104, Amerika Serikat, dengan nama Neon, berdasarkan kontrak (Pasal 28 GDPR). Databricks tersertifikasi dalam Kerangka Kerja Privasi Data UE-AS (Pasal 45 GDPR). Hal ini ditopang oleh klausul kontrak standar (Pasal 46 GDPR). Selengkapnya: [pemberitahuan privasi Databricks](https://www.databricks.com/legal/privacynotice).
 
 privacy.write: Jika Anda menulis kepada kami
 privacy.write.mail: Email

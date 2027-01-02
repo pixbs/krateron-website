@@ -10,12 +10,13 @@ import { wordsOf } from '@/i18n/words'
 
 import { Editing } from './editing'
 
-export const metadata: Metadata = {
-  metadataBase: origin(),
-  icons: {
-    icon: { sizes: '192x192', type: 'image/png', url: '/assets/icon.png' },
-    apple: '/assets/icon-apple.png',
-  },
+export async function generateMetadata({ params }: LayoutProps<'/[lang]'>): Promise<Metadata> {
+  const { lang } = await params
+  const site = await getSite(hasLanguage(lang) ? lang : languages[0]).catch(() => null)
+  return {
+    metadataBase: origin(),
+    icons: { icon: site?.icon ?? undefined, apple: site?.touchIcon ?? undefined },
+  }
 }
 export const viewport: Viewport = { themeColor: theme }
 

@@ -1,5 +1,9 @@
 import { fields as blocks } from '@payloadcms/plugin-form-builder'
 import type { FieldConfig, PluginConfig } from '@payloadcms/plugin-form-builder/types'
+import type {
+  ExportBeforeHook,
+  ImportExportPluginConfig,
+} from '@payloadcms/plugin-import-export/types'
 import {
   HeadingFeature,
   InlineToolbarFeature,
@@ -9,7 +13,7 @@ import {
 import { type Block, type CollectionBeforeValidateHook, type Field, ValidationError } from 'payload'
 
 import { isAdmin, isSite, signedIn, signedInOrSite } from '@/access'
-import type { Form } from '@/payload-types'
+import type { Form, FormSubmission } from '@/payload-types'
 import { forAgents } from '@/mcp'
 
 // An answer takes the place of every form and Site's address gets the mail, so a form has no say in these.
@@ -122,6 +126,52 @@ const noAddress: CollectionBeforeValidateHook<Form> = ({ data, originalDoc }) =>
   return data
 }
 
+// One row for each answer with a column for each field, and not one for each place in the list of what was typed. A
+// spreadsheet would run a text that starts as a formula, so in its file such a text starts with an apostrophe.
+const asTable: ExportBeforeHook = ({ format, originalData }) => {
+  const answers = originalData as FormSubmission[]
+  const safe = (value: string) =>
+    format === 'csv' && /^[=+\-@\t\r]/.test(value) ? `'${value}` : value
+  // A field may have the name of one of the first three columns.
+  const column = (name: string) =>
+    ['form', 'language', 'day'].includes(name) ? `${name} (field)` : name
+  const columns = answers.flatMap(({ form }) =>
+    form && typeof form === 'object' ? (form.fields ?? []).map(({ name }) => column(name)) : [],
+  )
+  return answers.map(({ day, form, language, submissionData }) => ({
+    form: form && typeof form === 'object' ? safe(form.title) : form,
+    language,
+    day: day?.slice(0, 10),
+    ...Object.fromEntries(columns.map((name) => [name, ''])),
+    ...Object.fromEntries(
+      (submissionData ?? []).map(({ field, value }) => [column(field), safe(value)]),
+    ),
+  }))
+}
+
+// Payload's own export, for answers alone. A file is only downloaded: one kept here would outlive the days of its form.
+export const answers: ImportExportPluginConfig = {
+  collections: [
+    {
+      slug: 'form-submissions',
+      // The columns are those of the first batch, so one batch holds all.
+      export: { batchSize: 10_000, disableSave: true, hooks: { before: asTable } },
+      import: false,
+    },
+  ],
+  overrideExportCollection: ({ collection }) => ({
+    ...collection,
+    // Without the right to create, the settings of an export are locked, a download's too.
+    access: { create: isAdmin, read: isAdmin, update: () => false, delete: isAdmin },
+    admin: { ...collection.admin, hidden: true },
+  }),
+  overrideImportCollection: ({ collection }) => ({
+    ...collection,
+    access: { create: () => false, read: () => false, update: () => false, delete: () => false },
+    admin: { ...collection.admin, hidden: true },
+  }),
+}
+
 export const forms: PluginConfig = {
   // Each field the form organism draws.
   fields: {
@@ -203,7 +253,12 @@ export const forms: PluginConfig = {
   formSubmissionOverrides: {
     // Written by the site's own code alone, read by the admin alone, and never changed.
     access: { create: isSite, read: isAdmin, update: () => false, delete: isAdmin },
-    admin: { group: 'Records', defaultColumns: ['form', 'language', 'day'] },
+    admin: {
+      group: 'Records',
+      // An export begins with the columns and the number of rows of the list.
+      defaultColumns: ['form', 'language', 'day', 'submissionData'],
+      pagination: { defaultLimit: 100 },
+    },
     authorship: false,
     defaultSort: '-day',
     fields: ({ defaultFields: [form, ...rest] }) => [

@@ -182,7 +182,13 @@ describe('the site of today in the database', () => {
     const kinds: Record<string, string> = { long: 'textarea', one: 'radio', several: 'checkboxes' }
     expect(fields).toEqual(
       asked.questions.map(
-        (question: { choices?: object; help?: string; name: string; text: string; type: string }) => ({
+        (question: {
+          choices?: object
+          help?: string
+          name: string
+          text: string
+          type: string
+        }) => ({
           ...question,
           type: kinds[question.type],
           help: question.help,

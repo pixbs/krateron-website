@@ -1,0 +1,24 @@
+/* What the site of today does not have. Issue 23 gives it its look. */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(12 * var(--k));
+}
+.form__trap {
+  position: absolute;
+  left: -100vw;
+}
+.field {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.draft {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 2;
+  padding: calc(6 * var(--k)) var(--m);
+  display: flex;
+  gap: calc(16 * var(--k));
+  background: var(--snow);
+  color: var(--night);
+}

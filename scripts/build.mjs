@@ -1,4 +1,4 @@
-// Makes the pages: each template of `pages` in each language of `words`, into `dist`, beside all of `public`.
+// Makes the pages: each template of `today` in each language of `words`, into `dist`, beside all of `public`.
 //   node scripts/build.mjs     wrangler runs it by itself before it serves, previews or deploys
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -49,7 +49,7 @@ function page(name, language) {
   const text = words(language), open = places(language), key = { index: 'home', 404: 'missing' }[name] ?? name;
   const given = {
     address, mail: open.mail, lang: written(language), locale: locale(language), root: root(language), url: SITE + root(language) + path(name),
-    seen: read(`pages/parts/${name === '404' ? 'unseen' : 'seen'}.html`).trimEnd(),
+    seen: read(`today/parts/${name === '404' ? 'unseen' : 'seen'}.html`).trimEnd(),
     // The same page in each language, for search engines, for shared links and for people. The address without a language
     // is for all who speak none of them.
     alternates: [...LANGUAGES.map((other) => [other, SITE + root(other) + path(name)]), ['x-default', SITE + path(name)]]
@@ -67,18 +67,19 @@ function page(name, language) {
     .replace(/\{([a-z]+)\}/g, (_, place) => open[place] ?? assert(`${language}: nothing for {${place}}`));
   Object.assign(given, { title: say(text[`${key}.title`]), description: say(text[`${key}.description`]), size: size(text[`${key}.name`] ?? '') });
   const fill = (template) => template.replace(/\{\{([a-z/.-]+)\}\}/g, (_, asked) => {
-    if (asked.startsWith('parts/')) return fill(read(`pages/${asked}.html`).trimEnd());
+    if (asked.startsWith('parts/')) return fill(read(`today/${asked}.html`).trimEnd());
     if (asked in given) return fill(given[asked]);
     return say(text[asked] ?? assert(`words/${language}.txt has no ${asked}`));
   });
   const here = `href="${root(language)}/${name}"`;
-  return fill(read(`pages/${name}.html`)).replace(`<a ${here}`, `<a ${here} aria-current="page"`);
+  return fill(read(`today/${name}.html`)).replace(`<a ${here}`, `<a ${here} aria-current="page"`);
 }
 
 /** Writes the whole site into a folder. */
 export function build(dist) {
   rmSync(dist, { recursive: true, force: true });
   cpSync(new URL('public/', here), dist, { recursive: true });
+  cpSync(new URL('today/robots.txt', here), new URL('robots.txt', dist));
   for (const language of LANGUAGES) {
     mkdirSync(new URL(`.${root(language)}/`, dist));
     for (const name of FILES) writeFileSync(new URL(`.${root(language)}/${name}.html`, dist), page(name, language));
@@ -86,7 +87,7 @@ export function build(dist) {
   cpSync(new URL(`.${root(ENGLISH)}/404.html`, dist), new URL('404.html', dist));
   // The language of each page once more as a header, for search engines that do not read hreflang.
   const headers = LANGUAGES.map((language) => `${root(language)}/*\n  Content-Language: ${written(language)}\n`);
-  writeFileSync(new URL('_headers', dist), [readFileSync(new URL('_headers', dist), 'utf8'), ...headers].join('\n'));
+  writeFileSync(new URL('_headers', dist), [read('today/_headers'), ...headers].join('\n'));
   const all = LANGUAGES.flatMap((language) => PAGES.map((page) => root(language) + page));
   writeFileSync(new URL('sitemap.xml', dist), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

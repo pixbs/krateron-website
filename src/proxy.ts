@@ -1,19 +1,30 @@
 import { type NextRequest, NextResponse } from 'next/server'
 
-import { fromAddress, toRoute } from './i18n/address'
+import { chosen, fromAddress } from './i18n/address'
 
-// Every language has its own segment inside the app, and English has none in its address.
+// Every address names its language. One without leads to the language the browser asks for; nothing is kept, so no
+// cookie is needed. The first page ends in a slash, every other one does not.
 export function proxy(request: NextRequest) {
-  const url = request.nextUrl.clone()
+  const { pathname, search } = new URL(request.url)
   // A file's address has a dot, and stands outside the languages.
-  if (url.pathname.includes('.')) return NextResponse.next()
+  if (pathname.includes('.') || pathname === '/play/') return NextResponse.next()
 
-  const { language, path } = fromAddress(url.pathname)
-  url.pathname = toRoute(language, path)
-  return NextResponse.rewrite(url)
+  const to = (path: string, status: number, headers?: HeadersInit) =>
+    NextResponse.redirect(new URL(path + search, request.url), { headers, status })
+  if (pathname === '/play') return to('/play/', 301)
+  const { language, path } = fromAddress(pathname)
+  if (!language)
+    return to(`/${chosen(request.headers.get('accept-language'))}${path}`, 302, {
+      'Cache-Control': 'no-store',
+      Vary: 'Accept-Language',
+    })
+  if (path === '/') {
+    if (!pathname.endsWith('/')) return to(`/${language}/`, 308)
+  } else if (path.endsWith('/')) return to(pathname.replace(/\/+$/, ''), 308)
+  return NextResponse.next()
 }
 
 export const config = {
-  // Payload's routes, the framework's files and what forms post to pass untouched.
-  matcher: ['/((?!(?:api|admin|_next|send)(?:/|$)).*)'],
+  // Payload's routes, the framework's files, the game and what forms post to pass untouched.
+  matcher: ['/((?!(?:api|admin|_next|assets|play|send)(?:/|$)).*)', '/play'],
 }

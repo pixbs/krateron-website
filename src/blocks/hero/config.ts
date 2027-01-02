@@ -1,50 +1,35 @@
 import type { Block } from 'payload'
 
-import { button, percent, picture, preview } from '@/fields/block'
+import { anchor, heading, preview, url } from '@/fields/block'
 
-// The first screen of the site.
+// The first screen of a page: a name, what it is about, and the ways on.
 export const Hero: Block = {
   slug: 'hero',
   interfaceName: 'HeroBlock',
   custom: {
     forAgents:
-      'The first screen of the site, and only as the first block of a page: a heading of one or two short lines, a few sentences, a person or a thing cut out of its ground, and one button. A photograph of a sky may lie behind it all; without one the sky is a flat blue. The block after it slides over it.',
+      'The first screen of a page: a large heading, one or more lines under it, and links with a second line each.',
   },
   admin: preview('hero'),
   fields: [
+    heading,
+    anchor,
     {
-      name: 'heading',
-      type: 'textarea',
-      required: true,
-      admin: {
-        description: 'Each line stands on its own line. Two short lines fill the screen best.',
-      },
+      name: 'lines',
+      type: 'array',
+      labels: { singular: 'Line', plural: 'Lines' },
+      admin: { description: 'The first one is large.' },
+      fields: [{ name: 'text', type: 'text', required: true }],
     },
-    { name: 'text', type: 'textarea' },
-    { name: 'note', type: 'text', admin: { description: 'One bold line above the button.' } },
-    button(),
-    picture({ description: 'A person or a thing cut out of its ground, as WebP or PNG.' }),
     {
-      name: 'subject',
-      type: 'group',
-      admin: {
-        description:
-          'The part of the picture that always stays in view, such as a face, in percent of the picture.',
-      },
+      name: 'links',
+      type: 'array',
+      labels: { singular: 'Link', plural: 'Links' },
       fields: [
-        {
-          type: 'row',
-          fields: [
-            percent('x', 'Middle from the left', 50),
-            percent('top', 'From the top', 20),
-            percent('height', 'Height', 20),
-          ],
-        },
+        { name: 'label', type: 'text', required: true },
+        { name: 'note', type: 'text', admin: { description: 'The second line.' } },
+        url({ required: true }),
       ],
     },
-    picture({
-      name: 'sky',
-      description: 'A sky behind it all. Without one the sky is a flat blue.',
-    }),
   ],
 }

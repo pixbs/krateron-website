@@ -1,58 +1,32 @@
-import type { Dictionary } from './en'
+import en, { type Dictionary } from './en'
 
-const de: Dictionary = {
-  soon: 'Eine neue Website ist unterwegs.',
+const words: Dictionary = {
   languages: 'Sprachen',
-  links: 'Links',
-  main: 'Hauptmenü',
-  menu: 'Menü',
-  skip: 'Zum Inhalt springen',
-  contents: 'Auf dieser Seite',
-  privacy: 'Was mit Ihren Daten geschieht',
-  top: 'Nach oben',
-  slides: {
-    label: 'Bilder',
-    back: 'Vorheriges Bild',
-    on: 'Nächstes Bild',
-  },
+  links: 'Rechtliches',
+  skip: 'Zum Inhalt',
   form: {
     send: 'Senden',
-    sending: 'Wird gesendet…',
-    sentTitle: 'Nachricht gesendet',
-    sent: 'Ich melde mich bei Ihnen.',
+    sending: 'Wird gesendet …',
+    sentTitle: 'Gesendet',
+    sent: 'Danke.',
     missing: 'Bitte ausfüllen: {list}.',
-    address: 'Die E-Mail-Adresse ist nicht vollständig.',
-    limited: 'Zu viele Nachrichten von hier. Versuchen Sie es in einer Stunde erneut.',
-    failed: 'Die Nachricht wurde nicht gesendet. Versuchen Sie es erneut.',
+    address: 'Die Mailadresse ist nicht vollständig.',
+    limited: 'Zu viele Nachrichten von hier. Versuch es in einer Stunde noch einmal.',
+    failed: 'Das wurde nicht gesendet. Versuch es noch einmal.',
     choose: 'Auswählen',
     required: 'Pflichtfeld',
-    incomplete: 'Unvollständig',
+    incomplete: 'Nicht vollständig',
   },
   lost: {
-    title: 'Diese Seite ist davongeflogen',
-    text: 'Die Adresse ist vielleicht falsch, oder die Seite ist umgezogen.',
-    back: 'Zurück zur Website',
-  },
-  consent: {
-    accept: 'Zustimmen',
-    decline: 'Ablehnen',
-    settings: 'Cookie-Einstellungen',
-    close: 'Schließen',
-    save: 'Auswahl speichern',
-    needed: 'Für die Website nötig',
-    always: 'Immer an',
-    kept: 'Ihre Antwort wird sechs Monate lang nur auf Ihrem Gerät gespeichert.',
-  },
-  draft: {
-    text: 'Sie sehen Entwürfe, die Besucher nicht sehen.',
-    leave: 'Veröffentlichte Website ansehen',
+    title: 'Verloren im All',
+    text: 'Hier ist keine Seite. Zurück zu [{name}].',
   },
   error: {
-    title: 'Etwas ist schiefgelaufen',
-    text: 'Diese Seite konnte nicht angezeigt werden. Versuchen Sie es gleich noch einmal.',
-    retry: 'Erneut versuchen',
-    back: 'Zurück zur Website',
+    title: 'Etwas ging schief',
+    text: 'Diese Seite konnte nicht gezeigt werden. Versuch es gleich noch einmal.',
+    retry: 'Noch einmal',
   },
+  draft: en.draft,
 }
 
-export default de
+export default words

@@ -3,7 +3,7 @@
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from 'react'
 
 import type { FormField } from '@/blocks/form/view'
-import { type Language, tags } from '@/i18n/address'
+import { type Language, tagOf } from '@/i18n/address'
 import type { Dictionary } from '@/i18n/en'
 
 import { Button } from '../molecules/Button'
@@ -80,7 +80,7 @@ export function Form(props: {
   }
 
   const labels = fields.filter(({ name }) => wrong.missing.includes(name)).map(({ label }) => label)
-  const list = new Intl.ListFormat(tags[props.language], { type: 'conjunction' }).format(labels)
+  const list = new Intl.ListFormat(tagOf(props.language), { type: 'conjunction' }).format(labels)
   const status =
     state === 'idle'
       ? [

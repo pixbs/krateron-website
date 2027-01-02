@@ -39,9 +39,6 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules",
-    "references",
-    "design-kit",
-    "content"
+    "node_modules"
   ]
 }

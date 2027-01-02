@@ -1,0 +1,32 @@
+import en, { type Dictionary } from './en'
+
+const words: Dictionary = {
+  languages: 'Diller',
+  links: 'Yasal bilgiler',
+  skip: 'İçeriğe geç',
+  form: {
+    send: 'Gönder',
+    sending: 'Gönderiliyor…',
+    sentTitle: 'Gönderildi',
+    sent: 'Teşekkürler.',
+    missing: 'Doldurulacak: {list}.',
+    address: 'E-posta adresi eksik.',
+    limited: 'Buradan çok fazla mesaj geldi. Bir saat sonra yeniden dene.',
+    failed: 'Gönderilemedi. Yeniden dene.',
+    choose: 'Seç',
+    required: 'Zorunlu',
+    incomplete: 'Eksik',
+  },
+  lost: {
+    title: 'Uzayda kayboldun',
+    text: 'Burada sayfa yok. [{name}] ana sayfasına dön.',
+  },
+  error: {
+    title: 'Bir şeyler ters gitti',
+    text: 'Bu sayfa gösterilemedi. Birazdan yeniden dene.',
+    retry: 'Yeniden dene',
+  },
+  draft: en.draft,
+}
+
+export default words

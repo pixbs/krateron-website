@@ -43,7 +43,7 @@ describe('who reads what', () => {
   })
 
   it('the site reads what is published, in the languages it is published in', async () => {
-    const read = async (locale: 'en' | 'de' | 'zh') => {
+    const read = async (locale: 'en' | 'de' | 'ja') => {
       const { docs } = await payload.find({
         collection: 'pages',
         context: { site: true },
@@ -58,6 +58,6 @@ describe('who reads what', () => {
     }
     expect(await read('en')).toEqual(['access-shown'])
     expect(await read('de')).toEqual([])
-    expect(await read('zh')).toEqual([])
+    expect(await read('ja')).toEqual([])
   })
 })

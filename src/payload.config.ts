@@ -14,6 +14,7 @@ import { Media } from './collections/Media'
 import { Pages } from './collections/Pages'
 import { Senders } from './collections/Senders'
 import { Users } from './collections/Users'
+import { languages, names } from './i18n/address'
 import { mcp } from './mcp'
 import { Site } from './globals/Site'
 import { Words } from './globals/Words'
@@ -87,13 +88,9 @@ export default buildConfig({
     ],
   },
   localization: {
-    locales: [
-      { code: 'en', label: 'English' },
-      { code: 'de', label: 'Deutsch' },
-      { code: 'zh', label: '繁體中文' },
-    ],
+    locales: languages.map((one) => ({ code: one, label: names[one] })),
     fallback: false,
-    defaultLocale: 'en',
+    defaultLocale: languages[0],
   },
   // Only the Next.js server loads src/data: the CLI runs onInit too, without the server-only condition.
   onInit: async (payload) => {

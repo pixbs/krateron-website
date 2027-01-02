@@ -2,28 +2,9 @@ import type { CollectionConfig, TextareaFieldValidation } from 'payload'
 import { textarea } from 'payload/shared'
 
 import { signedIn, signedInOrPublished } from '@/access'
-import { Answers } from '@/blocks/answers/config'
-import { Areas } from '@/blocks/areas/config'
-import { Call } from '@/blocks/call/config'
-import { Cases } from '@/blocks/cases/config'
-import { Closing } from '@/blocks/closing/config'
-import { Description } from '@/blocks/description/config'
-import { Entries } from '@/blocks/entries/config'
-import { Fact } from '@/blocks/fact/config'
 import { Form } from '@/blocks/form/config'
 import { Hero } from '@/blocks/hero/config'
-import { Lists } from '@/blocks/lists/config'
-import { Next } from '@/blocks/next/config'
-import { Passage } from '@/blocks/passage/config'
-import { Pictures } from '@/blocks/pictures/config'
-import { Rail } from '@/blocks/rail/config'
-import { Roles } from '@/blocks/roles/config'
-import { SmallPictures } from '@/blocks/smallPictures/config'
-import { Stage } from '@/blocks/stage/config'
-import { Story } from '@/blocks/story/config'
 import { Text } from '@/blocks/text/config'
-import { Title } from '@/blocks/title/config'
-import { Topics } from '@/blocks/topics/config'
 import { noteDraft, revalidateChange, revalidateDelete } from '@/hooks/revalidate'
 import { HOME, languages, origin, system } from '@/i18n/address'
 import { forAgents } from '@/mcp'
@@ -91,10 +72,10 @@ export const Pages: CollectionConfig = {
   llmInstructions: forAgents(
     'Pages',
     '',
-    `- The page with the slug "${HOME}" is the first page, at /.`,
-    '- A page starts with a hero or a title block; without one its title is shown. A fact follows a title.',
+    `- The page with the slug "${HOME}" is the first page, at /en/.`,
+    '- A page that does not start with a hero shows its title first.',
     '- Use each block for what its name says, and leave out what there is no fact for.',
-    '- searchTitle and description are for search results and shared links: no two pages share either, in any language. The first page needs a searchTitle, or its title in results is the bare name.',
+    '- searchTitle and description are for search results and shared links: no two pages share either, in any language.',
     `- After a write, hand the owner the address of the draft: ${preview}?locale={locale}&slug={slug}, with the locale written and the page's slug. It opens for someone signed in alone.`,
   ),
   fields: [
@@ -104,30 +85,7 @@ export const Pages: CollectionConfig = {
       type: 'blocks',
       localized: true,
       labels: { singular: 'Section', plural: 'Sections' },
-      blocks: [
-        Hero,
-        Title,
-        Topics,
-        Areas,
-        Cases,
-        Roles,
-        Lists,
-        Entries,
-        Description,
-        Passage,
-        Story,
-        Pictures,
-        SmallPictures,
-        Fact,
-        Rail,
-        Stage,
-        Answers,
-        Text,
-        Form,
-        Next,
-        Call,
-        Closing,
-      ],
+      blocks: [Hero, Text, Form],
     },
     {
       name: 'searchTitle',
@@ -156,6 +114,15 @@ export const Pages: CollectionConfig = {
       relationTo: 'media',
       admin: {
         description: 'For shared links, cut to 1200 by 630. Without it: the picture of Site.',
+      },
+    },
+    {
+      name: 'hidden',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        description: 'Reached by its address alone: no search engine and no sitemap names it.',
+        position: 'sidebar',
       },
     },
     {

@@ -20,6 +20,8 @@ const words: Dictionary = {
   },
   lost: {
     title: 'À deriva no espaço',
+    tab: 'Página não encontrada: {name}',
+    description: 'Esta página não existe.',
     text: 'Não há nenhuma página aqui. Voltar para [{name}].',
   },
   error: {

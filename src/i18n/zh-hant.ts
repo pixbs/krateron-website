@@ -20,6 +20,8 @@ const words: Dictionary = {
   },
   lost: {
     title: '在太空中迷路了',
+    tab: '找不到頁面：{name}',
+    description: '這個頁面不存在。',
     text: '這裡沒有頁面。回到[{name}]。',
   },
   error: {

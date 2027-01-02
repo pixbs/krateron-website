@@ -20,6 +20,8 @@ const words: Dictionary = {
   },
   lost: {
     title: 'Zagubieni w kosmosie',
+    tab: 'Nie ma takiej strony: {name}',
+    description: 'Ta strona nie istnieje.',
     text: 'Tu nie ma żadnej strony. Wróć do [{name}].',
   },
   error: {

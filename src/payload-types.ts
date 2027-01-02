@@ -301,6 +301,79 @@ export interface Page {
    */
   image?: (number | null) | Media;
   /**
+   * What search engines are told of the thing this page is about. Filled on one page, as a rule the first.
+   */
+  structured?: {
+    kind?: ('website' | 'app' | 'game') | null;
+    /**
+     * The same in every language. Without it: the name of the site.
+     */
+    name?: string | null;
+    /**
+     * What it is, in one or two sentences. Without it: the description of the page.
+     */
+    about?: string | null;
+    /**
+     * For example: Turn-based strategy.
+     */
+    genre?: string | null;
+    runs?: ('MobileApplication' | 'WebApplication' | 'SoftwareApplication') | null;
+    category?:
+      | (
+          | 'GameApplication'
+          | 'SocialNetworkingApplication'
+          | 'TravelApplication'
+          | 'ShoppingApplication'
+          | 'SportsApplication'
+          | 'LifestyleApplication'
+          | 'BusinessApplication'
+          | 'DesignApplication'
+          | 'DeveloperApplication'
+          | 'DriverApplication'
+          | 'EducationalApplication'
+          | 'HealthApplication'
+          | 'FinanceApplication'
+          | 'SecurityApplication'
+          | 'BrowserApplication'
+          | 'CommunicationApplication'
+          | 'DesktopEnhancementApplication'
+          | 'EntertainmentApplication'
+          | 'MultimediaApplication'
+          | 'HomeApplication'
+          | 'UtilitiesApplication'
+          | 'ReferenceApplication'
+        )
+      | null;
+    /**
+     * What it runs on, for example iOS.
+     */
+    systems?: string[] | null;
+    /**
+     * The devices it is played on, for example iPhone.
+     */
+    platforms?: string[] | null;
+    playMode?: ('SinglePlayer' | 'MultiPlayer' | 'CoOp')[] | null;
+    /**
+     * 0 is free. Empty: no offer is named.
+     */
+    price?: number | null;
+    /**
+     * Three letters, such as EUR.
+     */
+    currency?: string | null;
+    /**
+     * Who makes it. Without a name, nobody is named.
+     */
+    author?: {
+      kind?: ('Person' | 'Organization') | null;
+      name?: string | null;
+      /**
+       * Their own website.
+       */
+      url?: string | null;
+    };
+  };
+  /**
    * Reached by its address alone: no search engine and no sitemap names it.
    */
   hidden?: boolean | null;
@@ -317,13 +390,16 @@ export interface Page {
  * via the `definition` "HeroBlock".
  */
 export interface HeroBlock {
+  /**
+   * In large capitals. Without it: the title of the page.
+   */
   heading?: string | null;
   /**
    * Its name in a link: “work” is reached by /#work.
    */
   anchor?: string | null;
   /**
-   * The first one is large.
+   * The first one is large, the last one quiet.
    */
   lines?:
     | {
@@ -342,9 +418,14 @@ export interface HeroBlock {
          * A page of this site starts with /, without a language.
          */
         url: string;
+        icon?: ('none' | 'phone' | 'android' | 'star') | null;
         id?: string | null;
       }[]
     | null;
+  /**
+   * What moves behind the words.
+   */
+  scene?: ('none' | 'planet') | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'hero';
@@ -919,6 +1000,28 @@ export interface PagesSelect<T extends boolean = true> {
   searchTitle?: T;
   description?: T;
   image?: T;
+  structured?:
+    | T
+    | {
+        kind?: T;
+        name?: T;
+        about?: T;
+        genre?: T;
+        runs?: T;
+        category?: T;
+        systems?: T;
+        platforms?: T;
+        playMode?: T;
+        price?: T;
+        currency?: T;
+        author?:
+          | T
+          | {
+              kind?: T;
+              name?: T;
+              url?: T;
+            };
+      };
   hidden?: T;
   slug?: T;
   updatedAt?: T;
@@ -944,8 +1047,10 @@ export interface HeroBlockSelect<T extends boolean = true> {
         label?: T;
         note?: T;
         url?: T;
+        icon?: T;
         id?: T;
       };
+  scene?: T;
   id?: T;
   blockName?: T;
 }
@@ -1331,6 +1436,23 @@ export interface Site {
    * The picture of a shared link for a page without its own, cut to 1200 by 630.
    */
   share?: (number | null) | Media;
+  /**
+   * In the tab and in search results: a square PNG, 192 by 192.
+   */
+  icon?: (number | null) | Media;
+  /**
+   * On the home screen of a phone: a square PNG without transparency, 180 by 180.
+   */
+  touchIcon?: (number | null) | Media;
+  /**
+   * What this site has beside its pages, for example an app at /app/. Pages are in the sitemap by themselves.
+   */
+  sitemap?:
+    | {
+        url: string;
+        id?: string | null;
+      }[]
+    | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1410,9 +1532,17 @@ export interface Word {
    */
   lost?: {
     /**
-     * Its heading, and the title of the tab. Empty: “Lost in space”
+     * Its heading. Empty: “Lost in space”
      */
     title?: string | null;
+    /**
+     * The title of the tab; {name} becomes the name of the site. Empty: “No such page: {name}”
+     */
+    tab?: string | null;
+    /**
+     * What it says of itself to a machine that reads it. Empty: “This page does not exist.”
+     */
+    description?: string | null;
     /**
      * The sentence under it; [{name}] becomes the link to the first page. Empty: “There is no page here. Back to [{name}].”
      */
@@ -1484,6 +1614,14 @@ export interface SiteSelect<T extends boolean = true> {
         id?: T;
       };
   share?: T;
+  icon?: T;
+  touchIcon?: T;
+  sitemap?:
+    | T
+    | {
+        url?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1516,6 +1654,8 @@ export interface WordsSelect<T extends boolean = true> {
     | T
     | {
         title?: T;
+        tab?: T;
+        description?: T;
         text?: T;
       };
   error?:

@@ -20,6 +20,8 @@ const words: Dictionary = {
   },
   lost: {
     title: 'À la dérive dans l’espace',
+    tab: 'Page introuvable : {name}',
+    description: 'Cette page n’existe pas.',
     text: 'Il n’y a pas de page ici. Retour à [{name}].',
   },
   error: {

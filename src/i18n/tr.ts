@@ -20,6 +20,8 @@ const words: Dictionary = {
   },
   lost: {
     title: 'Uzayda kayboldun',
+    tab: 'Böyle bir sayfa yok: {name}',
+    description: 'Böyle bir sayfa yok.',
     text: 'Burada sayfa yok. [{name}] ana sayfasına dön.',
   },
   error: {

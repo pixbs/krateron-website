@@ -20,6 +20,8 @@ const words: Dictionary = {
   },
   lost: {
     title: 'Tersesat di luar angkasa',
+    tab: 'Halaman tidak ada: {name}',
+    description: 'Halaman ini tidak ada.',
     text: 'Tidak ada halaman di sini. Kembali ke [{name}].',
   },
   error: {

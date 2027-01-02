@@ -18,6 +18,9 @@ export type Headed = {
 
 const unseen = { index: false } as const
 
+// A title without the places where its heading may break.
+export const plain = (title: string) => title.replace(/[\u00ad\u200b]/g, '')
+
 // A title in a tab and a search result, followed by the name of the site.
 const named = (title: string, name: string) =>
   name && title !== name ? `${title}: ${name}` : title
@@ -34,7 +37,7 @@ export function headOf(props: {
   const { draft, name, page, picture, slug } = props
   const { language, written } = page
   const address = (one: Language) => toAddress(one, pathOf(slug))
-  const title = page.searchTitle || named(page.title, name)
+  const title = page.searchTitle || named(plain(page.title), name)
   const description = page.description || undefined
   const listed = !page.hidden && !draft
   return {

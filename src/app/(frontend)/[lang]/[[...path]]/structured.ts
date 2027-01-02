@@ -1,6 +1,6 @@
 import { HOME, origin, pathOf, tagOf, toAddress } from '@/i18n/address'
 import type { Page } from '@/payload-types'
-import type { Headed, Picture } from '@/seo/head'
+import { type Headed, type Picture, plain } from '@/seo/head'
 
 type Value = null | number | string | string[] | Thing | Thing[] | undefined
 type Thing = { [key: string]: Value }
@@ -54,7 +54,7 @@ export function structuredData(props: {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name, item: at(HOME) },
-      { '@type': 'ListItem', position: 2, name: page.title, item: at(slug) },
+      { '@type': 'ListItem', position: 2, name: plain(page.title), item: at(slug) },
     ],
   }
   const runs = told.runs || 'SoftwareApplication'
@@ -62,7 +62,7 @@ export function structuredData(props: {
     // Google shows a game only where it is named as an app too.
     '@type': game ? ['VideoGame', runs] : runs,
     '@id': `${at(slug)}#${told.kind}`,
-    name: told.name || name || page.title,
+    name: told.name || name || plain(page.title),
     url: at(slug),
     ...common,
     genre: told.genre,

@@ -56,6 +56,7 @@ describe('the head of a page', () => {
     expect(head({ searchTitle: 'Hilfe und Kontakt' }).title).toBe('Hilfe und Kontakt')
     expect(head({ title: 'Site' }).title).toBe('Site')
     expect(head({}, { name: '' }).title).toBe('Hilfe')
+    expect(head({ title: 'Daten\u00adschutz\u200bseite' }).title).toBe('Datenschutzseite: Site')
   })
 
   it('gives the first page the address of its language, with a slash', () => {

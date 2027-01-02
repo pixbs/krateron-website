@@ -193,7 +193,12 @@ describe('the site of today in the database', () => {
       choices: 'options' in field ? field.options!.map(({ label }) => label) : undefined,
       required: Boolean(field.required),
     }))
-    const kinds: Record<string, string> = { long: 'textarea', one: 'radio', several: 'checkboxes' }
+    const kinds: Record<string, string> = {
+      long: 'textarea',
+      one: 'radio',
+      several: 'checkboxes',
+      step: 'range',
+    }
     expect(fields).toEqual(
       asked.questions.map(
         (question: {

@@ -2,6 +2,7 @@
 @import './atoms/base.css';
 @import './molecules/Button.css';
 @import './molecules/Field.css';
+@import './molecules/FieldRange.css';
 @import './molecules/Heading.css';
 @import './molecules/Links.css';
 @import './organisms/Facts.css';

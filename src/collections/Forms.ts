@@ -39,7 +39,8 @@ const helped = (slug: 'checkbox' | 'email' | 'radio' | 'select' | 'text' | 'text
   return { fields: [names, help, ...rest] } as FieldConfig
 }
 
-// The plugin has no choice of several: its email's name, label, width and required with the options of its radio.
+// The plugin has no choice of several and no slider: its email's name, label, width and required with the options of its
+// radio.
 const [names, ...rest] = (blocks.email as Block).fields
 const options = (blocks.radio as Block).fields.find(
   (one) => 'name' in one && one.name === 'options',
@@ -48,6 +49,16 @@ const checkboxes: Block = {
   slug: 'checkboxes',
   labels: { singular: 'Checkboxes', plural: 'Checkboxes' },
   fields: [names, help, ...rest, { ...options, label: 'Checkbox Options' } as Field],
+}
+const range: Block = {
+  slug: 'range',
+  labels: { singular: 'Range', plural: 'Ranges' },
+  fields: [
+    names,
+    help,
+    ...rest,
+    { ...options, label: 'Range Steps', required: true, minRows: 2, maxRows: 10 } as Field,
+  ],
 }
 
 type Row = NonNullable<Form['fields']>[number]
@@ -183,6 +194,7 @@ export const forms: PluginConfig = {
     checkbox: helped('checkbox'),
     radio: helped('radio'),
     checkboxes: checkboxes as FieldConfig,
+    range: range as FieldConfig,
     number: false,
     date: false,
     message: false,
@@ -204,7 +216,7 @@ export const forms: PluginConfig = {
       'Forms',
       '',
       '- A form holds its title, which only the admin shows and which is the same in every language, its fields, submitButtonLabel, the words on its button, and confirmationMessage, the thanks after a send: a heading (tag h2) and paragraphs. Without it the site’s own words stand there.',
-      '- The fields drawn are text, email, textarea, select (one of a list), radio (one of several, all seen), checkbox (one box) and checkboxes (several of several).',
+      '- The fields drawn are text, email, textarea, select (one of a list), radio (one of several, all seen), range (one of 2 to 10 steps in an order, as a slider: from very good to very bad), checkbox (one box) and checkboxes (several of several).',
       '- help is a line under a field’s label, per language. An option’s value is what is kept of an answer: short words in small letters, the same in every language, without a comma.',
       '- anonymous true keeps an answer with the form, the language and the day alone and mails nobody; such a form has no email field. keepDays is how many days answers are kept.',
       '- A field’s name is the key a message is sent under: small letters, the same in every language. Its label is a noun of one to three words, or a question.',

@@ -1,3 +1,5 @@
+import AxeBuilder from '@axe-core/playwright'
+
 import en from '../../src/i18n/en'
 import { asAdmin } from './content'
 import { expect, PATIENCE, test } from './visitor'
@@ -22,6 +24,7 @@ test('the questionnaire is filled by keyboard and sent, and nothing of the sende
     if (kind === 'submit') break
     if (kind === 'textarea') await page.keyboard.type(mark)
     if (['radio', 'checkbox'].includes(kind) && open) await page.keyboard.press('Space')
+    if (kind === 'range') await page.keyboard.press('ArrowRight')
   }
   await expect(focused).toHaveText(en.form.send)
   const form = page.locator('form')
@@ -29,6 +32,7 @@ test('the questionnaire is filled by keyboard and sent, and nothing of the sende
     .getByRole('radiogroup')
     .or(form.getByRole('group'))
     .or(form.getByRole('textbox'))
+    .or(form.getByRole('slider'))
     .count()
   expect(questions).toBeGreaterThan(5)
   await page.keyboard.press('Enter')
@@ -50,6 +54,57 @@ test('the questionnaire is filled by keyboard and sent, and nothing of the sende
   expect(submissionData).toHaveLength(questions)
   for (const answer of submissionData)
     expect(Object.keys(answer).sort()).toEqual(['field', 'id', 'value'])
+  // A slider sends the value of its step, as a radio button does.
+  expect(submissionData).toContainEqual(
+    expect.objectContaining({ field: 'overall', value: 'very good' }),
+  )
+})
+
+test('a slider is tapped, moved by the keyboard and cleared, and then sends nothing', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 844 })
+  await page.goto('/en/survey')
+  const slider = page.getByRole('slider', { name: 'How was Krateron for you?' })
+  const says = (words: string) => expect(slider).toHaveAttribute('aria-valuetext', words)
+  await says(en.form.choose)
+  await expect(slider).toHaveValue('0')
+  const words = page.locator('.field', { has: slider }).locator('.range__words > [data-on]')
+
+  // The middle of the third step and of the cross, as the drawing has them.
+  const steps = page.locator('.field', { has: slider }).locator('.range__step')
+  const middle = async (at: number) => {
+    const [step, whole] = [await steps.nth(at).boundingBox(), await slider.boundingBox()]
+    return { x: step!.x + step!.width / 2 - whole!.x, y: whole!.height / 2 }
+  }
+  await slider.click({ position: await middle(3) })
+  await says('So-so')
+  await expect(words).toHaveText('So-so')
+  await expect(words).toBeVisible()
+  await slider.press('ArrowRight')
+  await says('Bad')
+  await slider.press('End')
+  await says('Very bad')
+  const { violations } = await new AxeBuilder({ page }).analyze()
+  expect(violations.map(({ id }) => id)).toEqual([])
+  await slider.click({ position: await middle(0) })
+  await says(en.form.choose)
+
+  // Safari on a phone tells of a tap beside the handle, and does not move the slider itself.
+  await slider.evaluate(
+    (one, x) => {
+      const clientX = one.getBoundingClientRect().left + x
+      one.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX }))
+    },
+    (await middle(2)).x,
+  )
+  await says('Good')
+  await slider.press('Home')
+  await says(en.form.choose)
+
+  await page.waitForTimeout(PATIENCE)
+  await page.getByRole('button', { name: en.form.send }).click()
+  await expect(page.getByRole('status')).toHaveText(en.form.empty)
 })
 
 test('a questionnaire sent empty is answered kindly and stays open', async ({ page }) => {

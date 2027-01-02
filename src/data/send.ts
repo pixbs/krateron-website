@@ -35,6 +35,7 @@ const valueOf = (field: NonNullable<Form['fields']>[number], raw: unknown) => {
     case 'checkboxes':
       return offered.filter((value) => Array.isArray(raw) && raw.includes(value)).join(', ')
     case 'radio':
+    case 'range':
     case 'select':
       return offered.find((value) => value === raw) ?? ''
     default:

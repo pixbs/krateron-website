@@ -28,9 +28,9 @@ export const words = {
 }
 export type Spoken = keyof typeof words
 
-const kinds = ['text', 'email', 'textarea', 'select', 'checkbox', 'radio', 'checkboxes']
+const kinds = ['text', 'email', 'textarea', 'select', 'checkbox', 'radio', 'range', 'checkboxes']
 // What a reader meets of them, where each choice has two options.
-export const controls = { textbox: 3, combobox: 1, radio: 2, checkbox: 3 } as const
+export const controls = { textbox: 3, combobox: 1, radio: 2, slider: 1, checkbox: 3 } as const
 
 const formOf = (language: Spoken, long: boolean) => {
   const { label, text, ...say } = words[language]
@@ -42,7 +42,8 @@ const formOf = (language: Spoken, long: boolean) => {
       name: blockType,
       label: `${label} ${blockType}${end}`,
       help: text + end,
-      ...(['select', 'radio', 'checkboxes'].includes(blockType) && {
+      required: blockType === 'range',
+      ...(['select', 'radio', 'range', 'checkboxes'].includes(blockType) && {
         options: [1, 2].map((at) => ({ label: `${label} ${at}${end}`, value: `value-${at}` })),
       }),
     })),

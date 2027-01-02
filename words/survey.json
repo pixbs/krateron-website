@@ -12,7 +12,7 @@
     "questions": [
       {
         "name": "overall",
-        "type": "one",
+        "type": "step",
         "text": "How was Krateron for you?",
         "choices": {
           "A1": "Very good",
@@ -45,7 +45,7 @@
       },
       {
         "name": "hard",
-        "type": "one",
+        "type": "step",
         "text": "How hard were the planets?",
         "choices": {
           "A1": "Far too easy",
@@ -93,7 +93,7 @@
     "questions": [
       {
         "name": "overall",
-        "type": "one",
+        "type": "step",
         "text": "Wie war Krateron für dich?",
         "choices": {
           "A1": "Sehr gut",
@@ -126,7 +126,7 @@
       },
       {
         "name": "hard",
-        "type": "one",
+        "type": "step",
         "text": "Wie schwer waren die Planeten?",
         "choices": {
           "A1": "Viel zu leicht",
@@ -174,7 +174,7 @@
     "questions": [
       {
         "name": "overall",
-        "type": "one",
+        "type": "step",
         "text": "Comment as-tu trouvé Krateron ?",
         "choices": {
           "A1": "Très bien",
@@ -207,7 +207,7 @@
       },
       {
         "name": "hard",
-        "type": "one",
+        "type": "step",
         "text": "Les planètes étaient-elles faciles ou difficiles ?",
         "choices": {
           "A1": "Beaucoup trop faciles",
@@ -255,7 +255,7 @@
     "questions": [
       {
         "name": "overall",
-        "type": "one",
+        "type": "step",
         "text": "¿Qué te pareció Krateron?",
         "choices": {
           "A1": "Muy bueno",
@@ -288,7 +288,7 @@
       },
       {
         "name": "hard",
-        "type": "one",
+        "type": "step",
         "text": "¿Te parecieron fáciles o difíciles los planetas?",
         "choices": {
           "A1": "Demasiado fáciles",
@@ -336,7 +336,7 @@
     "questions": [
       {
         "name": "overall",
-        "type": "one",
+        "type": "step",
         "text": "O que você achou do Krateron?",
         "choices": {
           "A1": "Muito bom",
@@ -369,7 +369,7 @@
       },
       {
         "name": "hard",
-        "type": "one",
+        "type": "step",
         "text": "Os planetas foram fáceis ou difíceis?",
         "choices": {
           "A1": "Fáceis demais",
@@ -417,7 +417,7 @@
     "questions": [
       {
         "name": "overall",
-        "type": "one",
+        "type": "step",
         "text": "Come ti è sembrato Krateron?",
         "choices": {
           "A1": "Molto bello",
@@ -450,7 +450,7 @@
       },
       {
         "name": "hard",
-        "type": "one",
+        "type": "step",
         "text": "Quanto erano difficili i pianeti?",
         "choices": {
           "A1": "Decisamente troppo facili",
@@ -498,7 +498,7 @@
     "questions": [
       {
         "name": "overall",
-        "type": "one",
+        "type": "step",
         "text": "Jak oceniasz Krateron?",
         "choices": {
           "A1": "Bardzo dobrze",
@@ -531,7 +531,7 @@
       },
       {
         "name": "hard",
-        "type": "one",
+        "type": "step",
         "text": "Jak trudne były planety?",
         "choices": {
           "A1": "O wiele za łatwe",
@@ -579,7 +579,7 @@
     "questions": [
       {
         "name": "overall",
-        "type": "one",
+        "type": "step",
         "text": "Krateron’u nasıl buldun?",
         "choices": {
           "A1": "Çok iyi",
@@ -612,7 +612,7 @@
       },
       {
         "name": "hard",
-        "type": "one",
+        "type": "step",
         "text": "Gezegenler ne kadar zordu?",
         "choices": {
           "A1": "Fazlasıyla kolay",
@@ -660,7 +660,7 @@
     "questions": [
       {
         "name": "overall",
-        "type": "one",
+        "type": "step",
         "text": "Bagaimana Krateron menurutmu?",
         "choices": {
           "A1": "Sangat bagus",
@@ -693,7 +693,7 @@
       },
       {
         "name": "hard",
-        "type": "one",
+        "type": "step",
         "text": "Seberapa sulit planet-planetnya?",
         "choices": {
           "A1": "Terlalu mudah",
@@ -741,7 +741,7 @@
     "questions": [
       {
         "name": "overall",
-        "type": "one",
+        "type": "step",
         "text": "Як тобі Krateron?",
         "choices": {
           "A1": "Дуже добре",
@@ -774,7 +774,7 @@
       },
       {
         "name": "hard",
-        "type": "one",
+        "type": "step",
         "text": "Наскільки складними були планети?",
         "choices": {
           "A1": "Занадто легкими",
@@ -822,7 +822,7 @@
     "questions": [
       {
         "name": "overall",
-        "type": "one",
+        "type": "step",
         "text": "Как тебе Krateron?",
         "choices": {
           "A1": "Очень хорошо",
@@ -855,7 +855,7 @@
       },
       {
         "name": "hard",
-        "type": "one",
+        "type": "step",
         "text": "Насколько сложными были планеты?",
         "choices": {
           "A1": "Слишком лёгкими",
@@ -903,7 +903,7 @@
     "questions": [
       {
         "name": "overall",
-        "type": "one",
+        "type": "step",
         "text": "Krateronはいかがでしたか？",
         "choices": {
           "A1": "とても良い",
@@ -936,7 +936,7 @@
       },
       {
         "name": "hard",
-        "type": "one",
+        "type": "step",
         "text": "星の難しさはどうでしたか？",
         "choices": {
           "A1": "簡単すぎる",
@@ -984,7 +984,7 @@
     "questions": [
       {
         "name": "overall",
-        "type": "one",
+        "type": "step",
         "text": "Krateron은 어땠나요?",
         "choices": {
           "A1": "아주 좋았어요",
@@ -1017,7 +1017,7 @@
       },
       {
         "name": "hard",
-        "type": "one",
+        "type": "step",
         "text": "별의 난이도는 어땠나요?",
         "choices": {
           "A1": "너무 쉬웠어요",
@@ -1065,7 +1065,7 @@
     "questions": [
       {
         "name": "overall",
-        "type": "one",
+        "type": "step",
         "text": "你觉得 Krateron 怎么样？",
         "choices": {
           "A1": "很好",
@@ -1098,7 +1098,7 @@
       },
       {
         "name": "hard",
-        "type": "one",
+        "type": "step",
         "text": "这些星球的难度怎么样？",
         "choices": {
           "A1": "太简单",
@@ -1146,7 +1146,7 @@
     "questions": [
       {
         "name": "overall",
-        "type": "one",
+        "type": "step",
         "text": "你覺得 Krateron 怎麼樣？",
         "choices": {
           "A1": "很好",
@@ -1179,7 +1179,7 @@
       },
       {
         "name": "hard",
-        "type": "one",
+        "type": "step",
         "text": "這些星球的難度怎麼樣？",
         "choices": {
           "A1": "太簡單",

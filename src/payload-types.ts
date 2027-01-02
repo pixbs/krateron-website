@@ -481,7 +481,7 @@ export interface FormBlock {
 export interface Form {
   id: number;
   title: string;
-  fields?: (Checkbox | Email | Select | Text | Textarea | Radio | Checkboxes)[] | null;
+  fields?: (Checkbox | Email | Select | Text | Textarea | Radio | Checkboxes | Range)[] | null;
   submitButtonLabel?: string | null;
   /**
    * The thanks after a send. Empty: the words of the site.
@@ -643,6 +643,28 @@ export interface Checkboxes {
   id?: string | null;
   blockName?: string | null;
   blockType: 'checkboxes';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Range".
+ */
+export interface Range {
+  name: string;
+  label?: string | null;
+  /**
+   * A line under the label. Empty: none.
+   */
+  help?: string | null;
+  width?: number | null;
+  required?: boolean | null;
+  options: {
+    label: string;
+    value: string;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'range';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1427,6 +1449,24 @@ export interface FormsSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        range?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              help?: T;
+              width?: T;
+              required?: T;
+              options?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   submitButtonLabel?: T;
   confirmationMessage?: T;
@@ -1750,7 +1790,7 @@ export interface Word {
      */
     failed?: string | null;
     /**
-     * The first line of a list to choose from. Empty: “Choose”
+     * The first line of a list to choose from, and what stands over a slider nobody has moved. Empty: “Choose”
      */
     choose?: string | null;
     /**

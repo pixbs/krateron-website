@@ -14,6 +14,7 @@ import { type Block, type CollectionBeforeValidateHook, type Field, ValidationEr
 
 import { isAdmin, isSite, signedIn, signedInOrSite } from '@/access'
 import type { Form, FormSubmission } from '@/payload-types'
+import { revalidateChange, revalidateDelete } from '@/hooks/revalidate'
 import { forAgents } from '@/mcp'
 
 // An answer takes the place of every form and Site's address gets the mail, so a form has no say in these.
@@ -194,7 +195,11 @@ export const forms: PluginConfig = {
     access: { read: signedInOrSite, create: signedIn, update: signedIn, delete: signedIn },
     admin: { group: 'Content' },
     authorship: false,
-    hooks: { beforeValidate: [keepRows, noAddress] },
+    hooks: {
+      afterChange: [revalidateChange],
+      afterDelete: [revalidateDelete],
+      beforeValidate: [keepRows, noAddress],
+    },
     llmInstructions: forAgents(
       'Forms',
       '',

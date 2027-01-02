@@ -26,6 +26,10 @@ Cloudflare builds every push to `main` and puts it online: Worker `krateron-webs
 
 So the builds are stopped first, step 11. The Worker itself stays: it is the way back.
 
+## State
+
+2027-01-02: steps 1 to 5 and 7 are done, by an agent over the command line of Vercel. Every address of today answers there, with the same words but for the privacy policy, and looks the same on phone and desktop. krateron.com is still at Cloudflare. The owner stays on the free plan for now.
+
 ## Build it beside today's site
 
 Visitors see nothing of steps 1 to 9.
@@ -37,11 +41,11 @@ Visitors see nothing of steps 1 to 9.
    - Nothing else to set: `vercel.json` names framework, build command, region `fra1` and the daily cleanup, `package.json` the version of Node.
    - Until step 15 Vercel also builds each push to `main`. That build is of no use, and no required check.
 3. **Owner: the database.** Storage, Create Database, [Neon](https://neon.com/docs/guides/vercel-managed-integration). Plan Free, region Frankfurt (`aws-eu-central-1`), next to `fra1`.
-   - Connect it for Production and Preview, without a connection name.
-   - Under "Create database branch for deployment" tick **Preview**, not Production. Without it a preview migrates the live database.
+   - Two of them, as dimm-os has: `krateron-website` for Production, `krateron-website-preview` for Preview. So no preview reaches the live data, and no answer of a player is copied. All previews share one.
+   - By command: `vercel integration add neon --name <name> --meta region=fra1 --billing-plan free_v3 -e <environment> --no-env-pull`.
    - Leave "Sensitive" on.
 4. **Owner: the pictures.** Storage, Blob, public, region Frankfurt. Connect it for Production and Preview and tick [**Add a read-write token env var to this connection**](https://vercel.com/docs/vercel-blob): Payload needs `BLOB_READ_WRITE_TOKEN`.
-   - One store for both, or previews have no pictures. So nobody deletes or replaces a picture in the admin of a preview: it would be gone on the live site too.
+   - Two of them too, with the same names. By command: `vercel blob create-store <name> --access public --region fra1 -e <environment> --yes`.
 5. **Owner: the environment variables.**
 
    | Name | Production | Preview | Value |
@@ -174,5 +178,4 @@ Free plans, a month, read on 2027-01-02.
 
 With [Vercel Pro](https://vercel.com/docs/plans/pro-plan): $20 a month with one seat, $20 of use included, then more costs more. Set a limit under [Spend Management](https://vercel.com/docs/spend-management). Neon and Blob can stay as they are.
 
-- Each pull request with a preview keeps a branch in Neon until Vercel deletes its deployment, [30 days](https://vercel.com/docs/deployment-retention) by default. Ten are the limit, `main` is one. So set Settings, Build and Deployment, Deployment Retention Policy, for previews to the shortest time that works, such as a week.
-- A preview's database is a copy of the live one, answers of the questionnaire included. It lies behind the sign-in and goes with the branch.
+- The previews have a database of their own. `pnpm fill` fills it once.

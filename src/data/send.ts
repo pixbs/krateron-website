@@ -3,9 +3,11 @@ import 'server-only'
 import config from '@payload-config'
 import { getPayload } from 'payload'
 
+import { dayOf } from '@/collections/Forms'
 import { SENDER_WINDOW } from '@/collections/Senders'
 import { senderKey } from '@/data/senders'
 import type { Language } from '@/i18n/address'
+import type { Form } from '@/payload-types'
 
 // A person takes longer than this to fill a form, and a form left open longer is opened again.
 const QUICKEST = 3000
@@ -19,10 +21,27 @@ const address = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 export type Sent =
   | { ok: true }
   | { ok: false; missing: string[]; invalid: string[] }
+  | { ok: false; empty: true }
   | { ok: false; limited: true }
 
+// What is kept of a field: a text as it was typed, and of a choice only what the form offers.
+const valueOf = (field: NonNullable<Form['fields']>[number], raw: unknown) => {
+  const offered = ('options' in field && field.options ? field.options : []).map((one) => one.value)
+  switch (field.blockType) {
+    case 'checkbox':
+      return raw === true ? 'true' : ''
+    case 'checkboxes':
+      return offered.filter((value) => Array.isArray(raw) && raw.includes(value)).join(', ')
+    case 'radio':
+    case 'select':
+      return offered.find((value) => value === raw) ?? ''
+    default:
+      return typeof raw === 'string' ? raw.trim() : ''
+  }
+}
+
 // A message from a form: checked against the form's own fields, kept as a submission of what was typed alone, and
-// mailed to Site's address. What a bot fills, or sends too soon, is answered as sent and dropped; how long the form
+// mailed to Site's address. Of one to an anonymous form nothing of the sender is kept, not even for the limit. What a bot fills, or sends too soon, is answered as sent and dropped; how long the form
 // was open is measured on the visitor's own clock, so a device whose clock differs from the server's is no bot.
 export async function send(input: {
   form: unknown
@@ -50,20 +69,20 @@ export async function send(input: {
     .catch(() => null)
   if (!form) return null
 
-  const typed = (form.fields ?? []).map((field) => {
-    const raw = input.values[field.name]
-    const value =
-      field.blockType === 'checkbox' ? (raw === true ? 'true' : '') : String(raw ?? '').trim()
-    return { ...field, value }
-  })
+  const typed = (form.fields ?? []).map((field) => ({
+    ...field,
+    value: valueOf(field, input.values[field.name]),
+  }))
   const missing = typed.filter(({ required, value }) => required && !value).map(({ name }) => name)
   const invalid = typed
     .filter(({ blockType, value }) => blockType === 'email' && value && !address.test(value))
     .map(({ name }) => name)
   if (missing.length || invalid.length) return { ok: false, missing, invalid }
+  const filled = typed.filter(({ value }) => value)
+  if (!filled.length) return { ok: false, empty: true }
 
   // A sender is counted under a keyed hash of where it came from, and rows past the window are gone at each send.
-  if (input.sender) {
+  if (input.sender && !form.anonymous) {
     const since = new Date(Date.now() - SENDER_WINDOW).toISOString()
     const key = senderKey(payload, input.sender)
     await payload.delete({
@@ -81,16 +100,18 @@ export async function send(input: {
     await payload.create({ collection: 'senders', data: { key }, depth: 0, ...site })
   }
 
-  const filled = typed.filter(({ value }) => value)
   await payload.create({
     collection: 'form-submissions',
     data: {
       form: form.id,
+      language: input.lang,
+      day: dayOf(Date.now()),
       submissionData: filled.map(({ name, value }) => ({ field: name, value })),
     },
     depth: 0,
     ...site,
   })
+  if (form.anonymous) return { ok: true }
   const { email } = await payload.findGlobal({
     slug: 'site',
     depth: 0,

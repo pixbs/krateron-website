@@ -14,19 +14,31 @@ export type FormWords = Dictionary['form']
 type Wrong = { missing: string[]; invalid: string[] }
 const fine: Wrong = { missing: [], invalid: [] }
 
+// A box alone is ticked or not, several of them are a list, and all else is a text.
+const valueOf = (data: FormData, { kind, name }: FormField) =>
+  kind === 'checkbox'
+    ? data.get(name) === 'on'
+    : kind === 'checkboxes'
+      ? data.getAll(name)
+      : String(data.get(name) ?? '')
+
 // The fields of the form builder in their order. The server checks them, and what was typed stays until it is sent.
 // Once it is sent, the answer takes the place of the form.
 export function Form(props: {
   form: number
   fields: FormField[]
   submit: string | null
+  // The form's own words once it is sent, in place of the site's.
+  thanks?: ReactNode
   language: Language
   words: FormWords
   privacy?: ReactNode
   children?: ReactNode
 }) {
   const { fields, words } = props
-  const [state, setState] = useState<'idle' | 'sending' | 'limited' | 'failed' | 'sent'>('idle')
+  const [state, setState] = useState<'idle' | 'sending' | 'empty' | 'limited' | 'failed' | 'sent'>(
+    'idle',
+  )
   const [wrong, setWrong] = useState(fine)
   const opened = useRef(0)
   const form = useRef<HTMLFormElement>(null)
@@ -38,7 +50,7 @@ export function Form(props: {
 
   // Focus goes to the answer: the first field at fault, or the words that take the form's place.
   useEffect(() => {
-    form.current?.querySelector<HTMLElement>('[aria-invalid]')?.focus()
+    form.current?.querySelector<HTMLElement>('[data-fault] :is(input, textarea, select)')?.focus()
   }, [wrong])
   useEffect(() => {
     if (state === 'sent') answer.current?.focus()
@@ -57,19 +69,15 @@ export function Form(props: {
         body: JSON.stringify({
           form: props.form,
           lang: props.language,
-          values: Object.fromEntries(
-            fields.map(({ name, kind }) => [
-              name,
-              kind === 'checkbox' ? data.get(name) === 'on' : String(data.get(name) ?? ''),
-            ]),
-          ),
+          values: Object.fromEntries(fields.map((field) => [field.name, valueOf(data, field)])),
           trap: data.get('website'),
           waited: performance.now() - opened.current,
         }),
       })
       if (response.ok) return setState('sent')
       if (response.status === 422) {
-        const { missing, invalid } = (await response.json()) as Wrong
+        const { empty, missing, invalid } = (await response.json()) as Wrong & { empty?: true }
+        if (empty) return setState('empty')
         setWrong({ missing, invalid })
         return setState('idle')
       }
@@ -128,11 +136,15 @@ export function Form(props: {
       <div className="form__status" role={state === 'sent' ? undefined : 'status'}>
         {state === 'sent' ? (
           <div className="done" ref={answer} tabIndex={-1}>
-            <p className="title">{words.sentTitle}</p>
-            <p className="lead">{words.sent}</p>
+            {props.thanks ?? (
+              <>
+                <h2>{words.sentTitle}</h2>
+                <p>{words.sent}</p>
+              </>
+            )}
           </div>
         ) : (
-          status && <p className="role">{status}</p>
+          status && <p>{status}</p>
         )}
       </div>
       {state === 'sent' && props.children}

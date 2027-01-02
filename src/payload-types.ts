@@ -165,6 +165,16 @@ export type LexicalNodes_B4295D93 =
   | SerializedHeadingNode<LexicalNodes_B4295D93, 'h2' | 'h3'>;
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "LexicalNodes_EB3128F0".
+ */
+export type LexicalNodes_EB3128F0 =
+  | SerializedTextNode
+  | SerializedTabNode
+  | SerializedLineBreakNode
+  | SerializedParagraphNode<LexicalNodes_EB3128F0>
+  | SerializedHeadingNode<LexicalNodes_EB3128F0, 'h2'>;
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "LexicalNodes_3DE324E4".
  */
 export type LexicalNodes_3DE324E4 =
@@ -384,8 +394,20 @@ export interface FormBlock {
 export interface Form {
   id: number;
   title: string;
-  fields?: (Checkbox | Email | Select | Text | Textarea)[] | null;
+  fields?: (Checkbox | Email | Select | Text | Textarea | Radio | Checkboxes)[] | null;
   submitButtonLabel?: string | null;
+  /**
+   * The thanks after a send. Empty: the words of the site.
+   */
+  confirmationMessage?: LexicalRichText<LexicalNodes_EB3128F0> | null;
+  /**
+   * Keeps an answer with the form, the language and the day alone: no time, no address, no sender, and no mail goes out.
+   */
+  anonymous?: boolean | null;
+  /**
+   * Older answers are deleted every night. Empty: after 90 days, or never on an anonymous form.
+   */
+  keepDays?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -396,6 +418,10 @@ export interface Form {
 export interface Checkbox {
   name: string;
   label?: string | null;
+  /**
+   * A line under the label. Empty: none.
+   */
+  help?: string | null;
   width?: number | null;
   required?: boolean | null;
   defaultValue?: boolean | null;
@@ -410,6 +436,10 @@ export interface Checkbox {
 export interface Email {
   name: string;
   label?: string | null;
+  /**
+   * A line under the label. Empty: none.
+   */
+  help?: string | null;
   width?: number | null;
   required?: boolean | null;
   id?: string | null;
@@ -423,6 +453,10 @@ export interface Email {
 export interface Select {
   name: string;
   label?: string | null;
+  /**
+   * A line under the label. Empty: none.
+   */
+  help?: string | null;
   width?: number | null;
   defaultValue?: string | null;
   placeholder?: string | null;
@@ -445,6 +479,10 @@ export interface Select {
 export interface Text {
   name: string;
   label?: string | null;
+  /**
+   * A line under the label. Empty: none.
+   */
+  help?: string | null;
   width?: number | null;
   defaultValue?: string | null;
   required?: boolean | null;
@@ -459,12 +497,65 @@ export interface Text {
 export interface Textarea {
   name: string;
   label?: string | null;
+  /**
+   * A line under the label. Empty: none.
+   */
+  help?: string | null;
   width?: number | null;
   defaultValue?: string | null;
   required?: boolean | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'textarea';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Radio".
+ */
+export interface Radio {
+  name: string;
+  label?: string | null;
+  /**
+   * A line under the label. Empty: none.
+   */
+  help?: string | null;
+  width?: number | null;
+  defaultValue?: string | null;
+  options?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  required?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'radio';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Checkboxes".
+ */
+export interface Checkboxes {
+  name: string;
+  label?: string | null;
+  /**
+   * A line under the label. Empty: none.
+   */
+  help?: string | null;
+  width?: number | null;
+  required?: boolean | null;
+  options?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'checkboxes';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -580,6 +671,8 @@ export interface Sender {
 export interface FormSubmission {
   id: number;
   form: number | Form;
+  language: string;
+  day: string;
   submissionData?:
     | {
         field: string;
@@ -587,8 +680,6 @@ export interface FormSubmission {
         id?: string | null;
       }[]
     | null;
-  updatedAt: string;
-  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -990,6 +1081,7 @@ export interface FormsSelect<T extends boolean = true> {
           | {
               name?: T;
               label?: T;
+              help?: T;
               width?: T;
               required?: T;
               defaultValue?: T;
@@ -1001,6 +1093,7 @@ export interface FormsSelect<T extends boolean = true> {
           | {
               name?: T;
               label?: T;
+              help?: T;
               width?: T;
               required?: T;
               id?: T;
@@ -1011,6 +1104,7 @@ export interface FormsSelect<T extends boolean = true> {
           | {
               name?: T;
               label?: T;
+              help?: T;
               width?: T;
               defaultValue?: T;
               placeholder?: T;
@@ -1030,6 +1124,7 @@ export interface FormsSelect<T extends boolean = true> {
           | {
               name?: T;
               label?: T;
+              help?: T;
               width?: T;
               defaultValue?: T;
               required?: T;
@@ -1041,14 +1136,55 @@ export interface FormsSelect<T extends boolean = true> {
           | {
               name?: T;
               label?: T;
+              help?: T;
               width?: T;
               defaultValue?: T;
               required?: T;
               id?: T;
               blockName?: T;
             };
+        radio?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              help?: T;
+              width?: T;
+              defaultValue?: T;
+              options?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              required?: T;
+              id?: T;
+              blockName?: T;
+            };
+        checkboxes?:
+          | T
+          | {
+              name?: T;
+              label?: T;
+              help?: T;
+              width?: T;
+              required?: T;
+              options?:
+                | T
+                | {
+                    label?: T;
+                    value?: T;
+                    id?: T;
+                  };
+              id?: T;
+              blockName?: T;
+            };
       };
   submitButtonLabel?: T;
+  confirmationMessage?: T;
+  anonymous?: T;
+  keepDays?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1058,6 +1194,8 @@ export interface FormsSelect<T extends boolean = true> {
  */
 export interface FormSubmissionsSelect<T extends boolean = true> {
   form?: T;
+  language?: T;
+  day?: T;
   submissionData?:
     | T
     | {
@@ -1065,8 +1203,6 @@ export interface FormSubmissionsSelect<T extends boolean = true> {
         value?: T;
         id?: T;
       };
-  updatedAt?: T;
-  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1245,6 +1381,10 @@ export interface Word {
      */
     address?: string | null;
     /**
+     * Empty: “The form is still empty. One field is enough.”
+     */
+    empty?: string | null;
+    /**
      * The fault when too many messages come from one place. Empty: “Too many messages from here. Try again in an hour.”
      */
     limited?: string | null;
@@ -1365,6 +1505,7 @@ export interface WordsSelect<T extends boolean = true> {
         sent?: T;
         missing?: T;
         address?: T;
+        empty?: T;
         limited?: T;
         failed?: T;
         choose?: T;

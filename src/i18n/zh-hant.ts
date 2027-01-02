@@ -11,6 +11,7 @@ const words: Dictionary = {
     sent: '謝謝。',
     missing: '請填寫：{list}。',
     address: '電子郵件地址不完整。',
+    empty: '表單還是空的。填一項就行。',
     limited: '從這裡送出的訊息太多了。請一小時後再試。',
     failed: '沒有送出成功。請再試一次。',
     choose: '請選擇',

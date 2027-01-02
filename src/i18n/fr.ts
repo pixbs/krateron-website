@@ -11,6 +11,7 @@ const words: Dictionary = {
     sent: 'Merci.',
     missing: 'À remplir : {list}.',
     address: 'L’adresse mail n’est pas complète.',
+    empty: 'Le formulaire est encore vide. Un seul champ suffit.',
     limited: 'Trop de messages d’ici. Réessaie dans une heure.',
     failed: 'L’envoi a échoué. Réessaie.',
     choose: 'Choisir',

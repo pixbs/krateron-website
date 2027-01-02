@@ -1,8 +1,6 @@
 # The words of krateron.com in simplified Chinese.
 
 language: 简体中文
-nav.legal: 法律信息
-nav.languages: 语言
 share.picture: 像素字写成的Krateron，下方是一颗冰星球，上面有红蓝两方的小队。
 
 home.title: Krateron：小星球上的回合制策略游戏
@@ -18,11 +16,6 @@ badge.web: 最新版本
 link.privacy: 隐私
 link.imprint: 运营者信息
 link.support: 技术支持
-
-missing.title: 页面不存在：Krateron
-missing.description: 这个页面不存在。
-missing.name: 迷失太空
-missing.text: 这里没有页面。回到[Krateron]({home})。
 
 support.title: Krateron技术支持
 support.description: Krateron出了问题，或者有不清楚的地方？给我们写邮件，或在GitHub上提交问题。这里说明要写些什么，以及游戏进度存在哪里。
@@ -49,7 +42,7 @@ imprint.letters.text: 日文、韩文和中文字形根据TakWolf的Fusion Pixel
 privacy.title: Krateron隐私政策
 privacy.description: Krateron不向我们发送关于您的数据：无需在我们这里注册账号，没有广告，没有跟踪。本页说明游戏保存什么、Apple和Google会得到什么，以及您的权利。
 privacy.name: 隐私政策
-privacy.date: 版本日期：2026年12月31日。适用于iPhone、iPad、Android和网页上的游戏Krateron，以及本网站krateron.com。
+privacy.date: 版本日期：2027年1月2日。适用于iPhone、iPad、Android和网页上的游戏Krateron，以及本网站krateron.com。
 privacy.short: 本游戏不向我们发送关于您的数据。我们不设账号，没有广告，没有内购，我们不做统计，没有跟踪。从1.5版起（包括其测试版），如果您愿意，游戏可以连接Game Center或Play 游戏。
 
 privacy.who: 由谁负责
@@ -98,16 +91,27 @@ privacy.stores.test: 如果您在发布之前试用某个版本，Apple和Google
 privacy.stores.review: 您撰写的评论是公开的，并显示您在那里选用的名称。
 
 privacy.site: 本网站和~网页版游戏
-privacy.site.text: 本网站和网页版游戏由Cloudflare, Inc.（101 Townsend Street, San Francisco, CA 94107, 美国）为我们分发。每次请求时，您的浏览器会发送：
+privacy.site.text: 本网站和网页版游戏由Vercel Inc.（440 N Barranca Avenue #4133, Covina, CA 91723, 美国）从多个国家为我们分发。本网站的服务器程序在德国Frankfurt运行。网页版游戏存放在Cloudflare, Inc.（101 Townsend Street, San Francisco, CA 94107, 美国），再由Vercel传送。每次请求时，您的浏览器会发送：
 privacy.site.what: 哪些信息
-privacy.site.what.text: 您的IP地址、时间、页面或文件的地址、您从哪个页面而来、您偏好的语言，以及浏览器和系统的类型。如果网站无法访问，您的浏览器可能会向Cloudflare报告该错误。
+privacy.site.what.text: 您的IP地址、时间、页面或文件的地址、您从哪个页面而来、您偏好的语言，以及浏览器和系统的类型。您打开网页版游戏时，Vercel会把请求和您的IP地址传给Cloudflare。如果网站无法访问，您的浏览器可能会向Cloudflare报告该错误。
 privacy.site.why: 用途
 privacy.site.why.text: 用于分发网站、以您的语言打开网站以及抵御攻击。这是我们的正当利益（GDPR第6条第1款f项）。
 privacy.site.long: 保存多久
-privacy.site.long.text: 我们不保留日志。Cloudflare不再为此需要日志时，会删除自己的日志。
+privacy.site.long.text: 我们不保留日志。在Vercel的日志中，我们最多只能查看一天以内的内容。Vercel和Cloudflare不再需要日志时，会删除自己的日志。
 privacy.site.usa: 美国
-privacy.site.usa.text: Cloudflare依据合同为我们工作（GDPR第28条），并已获得欧盟-美国数据隐私框架认证（GDPR第45条）。另有标准合同条款作为后盾（GDPR第46条）。
-privacy.site.cookies: 我们不设置Cookie，也不从其他网站加载任何内容。只有当Cloudflare将某次访问视为攻击时，它才可能要求进行验证，并设置一个Cookie来记住验证结果。详见：[Cloudflare隐私政策]({cloudflare})。
+privacy.site.usa.text: Vercel和Cloudflare已获得欧盟-美国数据隐私框架认证（GDPR第45条）。Cloudflare依据合同为我们工作（GDPR第28条）。另有标准合同条款作为后盾（GDPR第46条）。
+privacy.site.cookies: 我们不设置Cookie，也不从其他网站加载任何内容。我们的画面文件存放在Vercel，可能从那里的地址加载。只有当Vercel或Cloudflare将某次访问视为攻击时，它才可能要求进行验证，并设置一个Cookie来记住验证结果。详见：[Vercel隐私声明](https://vercel.com/legal/privacy-notice)、[Cloudflare隐私政策]({cloudflare})。
+
+privacy.survey: 问卷
+privacy.survey.text: 本网站的一个页面上有关于游戏的问卷。填写出于自愿，且为匿名。请不要在其中写姓名和地址。
+privacy.survey.what: 我们保存什么
+privacy.survey.what.text: 您的回答、是哪一份问卷、语言和日期。我们不保存您的姓名、邮箱地址、IP地址或浏览器信息。因此我们无法知道哪些回答是您的。
+privacy.survey.why: 用途
+privacy.survey.why.text: 用于改进游戏。这是我们的正当利益（GDPR第6条第1款f项）。如果从回答中仍能看出您是谁，我们以此为依据。
+privacy.survey.long: 保存多久
+privacy.survey.long.text: 365天。之后，回答会自动删除。
+privacy.survey.where: 保存在哪里
+privacy.survey.where.text: 和其他请求一样，您的回答经由Vercel进入本网站的数据库。该数据库由Databricks, Inc.（One Sansome St., Suite 2900, San Francisco, CA 94104, 美国）以Neon之名依据合同为我们运营（GDPR第28条）。Databricks已获得欧盟-美国数据隐私框架认证（GDPR第45条）。另有标准合同条款作为后盾（GDPR第46条）。详见：[Databricks隐私声明](https://www.databricks.com/legal/privacynotice)。我们在Google表格中阅读回答，表格从本网站读取这些回答。该服务由Google Ireland Limited（Gordon House, Barrow Street, Dublin 4, 爱尔兰）运营。回答只在我们于此保存期间显示在那里。
 
 privacy.write: 如果您~写信给我们
 privacy.write.mail: 邮件

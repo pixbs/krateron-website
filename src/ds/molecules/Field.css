@@ -1,0 +1,207 @@
+.field {
+  /* 48 px, for a field is hit more often than a link. */
+  --hit: calc(var(--touch) * 12 / 11);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  /* A legend and a choice grow with their longest word, unless it may break anywhere. */
+  overflow-wrap: anywhere;
+}
+
+/* The name of a field is as bold as a word in a text. */
+.field > label:not(.choice),
+.field > legend {
+  padding: 0;
+  letter-spacing: var(--k);
+  text-shadow: var(--bold);
+}
+
+/* A legend is no part of the column, so it brings its own distance. */
+.field > legend {
+  margin-bottom: var(--s-1);
+}
+
+.field__help {
+  color: var(--shade);
+}
+
+.field__fault {
+  width: fit-content;
+  padding: 0 var(--s-1);
+  background: var(--night);
+  color: var(--snow);
+}
+
+.field > :is(input, select, textarea) {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--hit);
+  margin: 0;
+  padding: var(--s-2);
+  border: var(--k) solid var(--night);
+  border-radius: 0;
+  background: var(--snow);
+  color: inherit;
+  font: var(--small);
+  appearance: none;
+}
+
+.field > textarea {
+  display: block;
+  field-sizing: content;
+  min-height: calc(3 * var(--line) + 2 * var(--s-2));
+  resize: vertical;
+}
+
+/* The arrow of the list of languages, in three lines. */
+.field > select {
+  padding-right: calc(2 * var(--s-2) + var(--arrow-w));
+  background:
+    linear-gradient(var(--night) 0 0) calc(100% - var(--s-2)) calc(50% - var(--k)) /
+      calc(5 * var(--k)) var(--k) no-repeat,
+    linear-gradient(var(--night) 0 0) calc(100% - var(--s-2) - var(--k)) 50% / calc(3 * var(--k))
+      var(--k) no-repeat,
+    linear-gradient(var(--night) 0 0) calc(100% - var(--s-2) - 2 * var(--k)) calc(50% + var(--k)) /
+      var(--k) var(--k) no-repeat,
+    var(--snow);
+  cursor: pointer;
+}
+
+.field > :is(input, select, textarea):focus-visible,
+.choice:has(:focus-visible) {
+  outline: var(--k) solid var(--night);
+}
+
+.choice:has(:focus-visible) {
+  outline-offset: var(--underline);
+}
+
+/* The whole line of a choice is hit, not its box alone. */
+.choice {
+  display: flex;
+  gap: var(--s-2);
+  padding-block: calc((var(--hit) - var(--line)) / 2);
+  cursor: pointer;
+}
+
+/* A finger would leave the tone behind. */
+@media (hover: hover) {
+  .choice:hover {
+    color: var(--shade);
+  }
+}
+
+.choice input {
+  box-sizing: border-box;
+  flex: none;
+  width: calc(12 * var(--k));
+  height: calc(12 * var(--k));
+  margin: calc((var(--line) - 12 * var(--k)) / 2) 0 0;
+  border: var(--k) solid currentColor;
+  border-radius: 0;
+  background: var(--snow);
+  color: inherit;
+  outline: 0;
+  appearance: none;
+  cursor: inherit;
+}
+
+/* A hook of eight pixels by seven. */
+.choice input:checked::before {
+  content: '';
+  display: block;
+  width: calc(8 * var(--k));
+  height: calc(7 * var(--k));
+  margin: var(--k);
+  background: currentColor;
+  clip-path: polygon(
+    0 42.86%,
+    12.5% 42.86%,
+    12.5% 57.14%,
+    25% 57.14%,
+    25% 71.43%,
+    37.5% 71.43%,
+    37.5% 57.14%,
+    50% 57.14%,
+    50% 42.86%,
+    62.5% 42.86%,
+    62.5% 28.57%,
+    75% 28.57%,
+    75% 14.29%,
+    87.5% 14.29%,
+    87.5% 0,
+    100% 0,
+    100% 28.57%,
+    87.5% 28.57%,
+    87.5% 42.86%,
+    75% 42.86%,
+    75% 57.14%,
+    62.5% 57.14%,
+    62.5% 71.43%,
+    50% 71.43%,
+    50% 85.71%,
+    37.5% 85.71%,
+    37.5% 100%,
+    25% 100%,
+    25% 85.71%,
+    12.5% 85.71%,
+    12.5% 71.43%,
+    0 71.43%
+  );
+}
+
+/* One of several is round: a dark plate with a bright one in it, as the button is made. */
+.choice [type='radio'] {
+  position: relative;
+  border: 0;
+  background: currentColor;
+  clip-path: var(--cut);
+}
+
+.choice [type='radio']::after {
+  content: '';
+  position: absolute;
+  inset: var(--k);
+  background: var(--snow);
+  clip-path: var(--cut);
+}
+
+.choice [type='radio']:checked::before {
+  position: absolute;
+  z-index: 1;
+  inset: calc(3 * var(--k));
+  width: auto;
+  height: auto;
+  margin: 0;
+  clip-path: polygon(
+    0 var(--a),
+    var(--a) var(--a),
+    var(--a) 0,
+    var(--x) 0,
+    var(--x) var(--a),
+    100% var(--a),
+    100% var(--x),
+    var(--x) var(--x),
+    var(--x) 100%,
+    var(--a) 100%,
+    var(--a) var(--x),
+    0 var(--x)
+  );
+}
+
+/* With the colours of the system the boxes of the browser are the ones that can be seen. */
+@media (forced-colors: active) {
+  .choice input {
+    appearance: auto;
+    clip-path: none;
+  }
+
+  .choice input::before,
+  .choice input::after {
+    display: none;
+  }
+}

@@ -1,0 +1,101 @@
+.links {
+  position: relative;
+  color: var(--quiet);
+}
+
+.links,
+.links > nav {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: var(--s-5);
+}
+
+.links a,
+.links summary {
+  min-height: var(--touch);
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.links > nav a:hover,
+.links > nav a:focus-visible,
+.links > nav [aria-current],
+.links summary:hover,
+.links summary:focus-visible,
+.links [open] > summary {
+  color: var(--snow);
+}
+
+.links summary {
+  gap: var(--s-1);
+  cursor: pointer;
+  list-style: none;
+}
+
+.links summary::-webkit-details-marker {
+  display: none;
+}
+
+/* An arrow in steps of one pixel. */
+.links summary::after {
+  content: '';
+  width: var(--arrow-w);
+  height: var(--arrow-h);
+  background: currentColor;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 33.4%,
+    80% 33.4%,
+    80% 66.7%,
+    60% 66.7%,
+    60% 100%,
+    40% 100%,
+    40% 66.7%,
+    20% 66.7%,
+    20% 33.4%,
+    0 33.4%
+  );
+}
+
+/* The languages, on a plate */
+.links details nav {
+  position: absolute;
+  z-index: 1;
+  right: 0;
+  top: 100%;
+  box-sizing: border-box;
+  width: max-content;
+  padding: var(--s-2) var(--s-3);
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  column-gap: var(--s-5);
+  border: var(--k) solid var(--night);
+  background: var(--snow);
+  color: var(--shade);
+  text-shadow: none;
+  clip-path: var(--cut);
+}
+
+.links details nav a {
+  white-space: nowrap;
+}
+
+.links details nav a:hover,
+.links details nav a:focus-visible,
+.links details nav [aria-current] {
+  color: var(--night);
+}
+
+.links details nav a:hover {
+  text-decoration: underline;
+}
+
+@media (width <= 759px) {
+  .links details nav {
+    left: 0;
+    right: auto;
+    grid-template-columns: repeat(2, auto);
+  }
+}

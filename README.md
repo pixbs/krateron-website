@@ -4,12 +4,25 @@
 
 The website of [Krateron](https://github.com/pixbs/krateron-strategy), a turn-based strategy game on a small planet: https://krateron.com. The game itself runs at https://krateron.com/play.
 
-Plain HTML, CSS and JavaScript. The planet is drawn by the game's own code, as WebAssembly. Drag turns it, a tap brings the next one. The site speaks the 15 languages of the game, each under its own address: `/en/`, `/de/`, `/ja/`.
+The planet is drawn by the game's own code, as WebAssembly. Drag turns it, a tap brings the next one. The site speaks the 15 languages of the game, each under its own address: `/en/`, `/de/`, `/ja/`.
 
-```sh
-npx wrangler dev    # the site, at http://localhost:8787
-node --test         # the tests
-```
+## Built with
+
+Payload CMS 4, Next.js 16 and React 19 on Vercel, with Postgres on Neon.
+
+What runs where: [docs/hosting.md](docs/hosting.md).
+
+## Run it on your computer
+
+You need Docker, Node 24 and pnpm 11.
+
+1. Copy `.env.example` to `.env`.
+2. `docker compose up -d` starts the database.
+3. `pnpm install`, then `pnpm payload migrate` and `pnpm fill`: all pages in all languages, with a mark in place of the postal address.
+4. `pnpm dev`. The site is at <http://localhost:3000>, the admin at <http://localhost:3000/admin>.
+5. Sign in with `ADMIN_EMAIL` and `ADMIN_PASSWORD` from `.env`.
+
+## Working on it
 
 [AGENTS.md](AGENTS.md) says how a change gets in. Only collaborators can open pull requests. If you see something wrong, open an issue.
 

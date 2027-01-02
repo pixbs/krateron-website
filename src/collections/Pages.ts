@@ -1,0 +1,147 @@
+import type { CollectionConfig, TextareaFieldValidation } from 'payload'
+import { textarea } from 'payload/shared'
+
+import { signedIn, signedInOrPublished } from '@/access'
+import { Form } from '@/blocks/form/config'
+import { Hero } from '@/blocks/hero/config'
+import { Text } from '@/blocks/text/config'
+import { noteDraft, revalidateChange, revalidateDelete } from '@/hooks/revalidate'
+import { HOME, languages, origin, system } from '@/i18n/address'
+import { forAgents } from '@/mcp'
+import { structured } from '@/seo/fields'
+
+// A page is published in a language only with a description in it, and the answer names that language, which Payload
+// sets for each one it checks, also when it publishes all at once.
+const description: TextareaFieldValidation = (value, options) => {
+  const { data, req } = options
+  if ((data as { _status?: string })._status === 'published' && !value?.trim()) {
+    const where = req.locale && req.locale !== 'all' ? ` with locale "${req.locale}"` : ''
+    return `Needed to publish: write the description${where} first.`
+  }
+  return textarea(value, options)
+}
+
+// The names a page's address may not take: the language codes and the site's own routes.
+const reserved: string[] = [...languages, ...system]
+
+// Where someone signed in sees the latest draft of a page, as the admin copies it and an agent hands it on.
+const preview = new URL('/api/preview', origin()).href
+
+const draftOf = (slug: string, locale: string) => `?${new URLSearchParams({ locale, slug })}`
+
+export const Pages: CollectionConfig = {
+  slug: 'pages',
+  access: {
+    create: signedIn,
+    read: signedInOrPublished,
+    readVersions: signedIn,
+    update: signedIn,
+    delete: signedIn,
+  },
+  admin: {
+    group: 'Content',
+    useAsTitle: 'title',
+    defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
+    preview: (doc, { locale }) =>
+      typeof doc.slug === 'string' ? preview + draftOf(doc.slug, locale) : null,
+    livePreview: {
+      // The panel is offered once there is a page to show, with a slug and a title here or in English, even an emptied one,
+      // and a relative address keeps it on the admin's own origin.
+      url: async ({ data, locale, req }) => {
+        if (!data.slug) return null
+        const written =
+          data.title ??
+          (
+            await req.payload.findByID({
+              id: data.id,
+              collection: 'pages',
+              depth: 0,
+              disableErrors: true,
+              draft: true,
+              fallbackLocale: false,
+              locale: languages[0],
+              overrideAccess: false,
+              select: { title: true },
+              user: req.user,
+            })
+          )?.title
+        return typeof written === 'string' ? `/api/preview${draftOf(data.slug, locale.code)}` : null
+      },
+    },
+  },
+  authorship: false,
+  llmInstructions: forAgents(
+    'Pages',
+    '',
+    `- The page with the slug "${HOME}" is the first page, at /en/.`,
+    '- A page that does not start with a hero shows its title first.',
+    '- Use each block for what its name says, and leave out what there is no fact for.',
+    '- searchTitle and description are for search results and shared links: no two pages share either, in any language.',
+    '- structured is filled on the one page that is about the thing itself, as a rule the first. Every other page leaves it out.',
+    `- After a write, hand the owner the address of the draft: ${preview}?locale={locale}&slug={slug}, with the locale written and the page's slug. It opens for someone signed in alone.`,
+  ),
+  fields: [
+    { name: 'title', type: 'text', localized: true, required: true },
+    {
+      name: 'sections',
+      type: 'blocks',
+      localized: true,
+      labels: { singular: 'Section', plural: 'Sections' },
+      blocks: [Hero, Text, Form],
+    },
+    {
+      name: 'searchTitle',
+      type: 'text',
+      localized: true,
+      maxLength: 70,
+      admin: {
+        description:
+          'The whole title in search results and shared links, about 60 characters. Without it: the title and the name of the site.',
+      },
+    },
+    {
+      name: 'description',
+      type: 'textarea',
+      localized: true,
+      maxLength: 160,
+      validate: description,
+      admin: {
+        description:
+          'For search results and shared links: up to 160 characters, needed to publish.',
+      },
+    },
+    {
+      name: 'image',
+      type: 'upload',
+      relationTo: 'media',
+      admin: {
+        description: 'For shared links, cut to 1200 by 630. Without it: the picture of Site.',
+      },
+    },
+    structured,
+    {
+      name: 'hidden',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: {
+        description: 'Reached by its address alone: no search engine and no sitemap names it.',
+        position: 'sidebar',
+      },
+    },
+    {
+      name: 'slug',
+      type: 'slug',
+      useAsSlug: 'title',
+      admin: { description: `“${HOME}” is the first page.` },
+      validate: (value: null | string | undefined) =>
+        !value || !reserved.includes(value) || 'This name belongs to the system.',
+    },
+  ],
+  hooks: {
+    afterChange: [revalidateChange],
+    afterDelete: [revalidateDelete],
+    beforeOperation: [noteDraft],
+  },
+  // The panel follows each save, so a pause of 375 ms saves, as Payload's docs set it for a live preview, and not 800.
+  versions: { drafts: { autosave: { interval: 375 } }, maxPerDoc: 100 },
+}

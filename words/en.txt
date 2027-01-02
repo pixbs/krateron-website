@@ -1,14 +1,12 @@
 # The words of krateron.com. A name, a colon, a blank, the text. The name is never translated.
-# [text](address) is a link. {mail}, {address} and what else stands in curly brackets is put in by the build.
+# [text](address) is a link. {mail}, {address} and what else stands in curly brackets is put in by src/fill/words.ts.
 # ~ stands where a long word may break: a word in a heading has 14 letters at most in one piece. In Japanese and Chinese a
 # line with ~ breaks only there.
 # How a language is written: docs/words.md of the game, from version 1.4.0, https://github.com/pixbs/krateron-strategy.
 
 # How the language calls itself.
 language: English
-# For screen readers: the two lists of links, and what the picture for sharing shows.
-nav.legal: Legal
-nav.languages: Languages
+# What the picture for sharing shows.
 share.picture: The name Krateron in pixel letters over a planet of ice with red and blue squads.
 
 # In search results and shared links. Titles 60 letters at most, descriptions 70 to 160.
@@ -28,11 +26,6 @@ badge.web: Latest version
 link.privacy: Privacy
 link.imprint: Imprint
 link.support: Support
-
-missing.title: No such page: Krateron
-missing.description: This page does not exist.
-missing.name: Lost in space
-missing.text: There is no page here. Back to [Krateron]({home}).
 
 support.title: Support for Krateron
 support.description: Something in Krateron is wrong or unclear? Write us a mail or open an issue on GitHub. What to say, and where your progress is.
@@ -61,7 +54,7 @@ imprint.letters.text: The Japanese, Korean and Chinese letters are made from Fus
 privacy.title: Privacy policy of Krateron
 privacy.description: Krateron sends us no data about you: no account with us, no ads, no tracking. What the game saves, what Apple and Google get, and your rights.
 privacy.name: Privacy policy
-privacy.date: As of 31 December 2026. For the game Krateron on iPhone, iPad, Android and the web, and for this website, krateron.com.
+privacy.date: As of 2 January 2027. For the game Krateron on iPhone, iPad, Android and the web, and for this website, krateron.com.
 privacy.short: The game sends us no data about you. No account with us, no ads, no purchases, no statistics of ours, no tracking. From version 1.5 on, its test versions included, it can connect to Game Center or Play Games, if you want it to.
 
 privacy.who: Who is responsible
@@ -110,16 +103,27 @@ privacy.stores.test: If you try a version before its release, Apple and Google s
 privacy.stores.review: A review you write is public, under the name you chose there.
 
 privacy.site: This website and the web game
-privacy.site.text: Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA, delivers them for us. With each request your browser sends:
+privacy.site.text: Vercel Inc., 440 N Barranca Avenue #4133, Covina, CA 91723, USA, delivers them for us, from many countries. The server functions of this site run in Frankfurt, Germany. The web game lies at Cloudflare, Inc., 101 Townsend Street, San Francisco, CA 94107, USA, and Vercel passes it on. With each request your browser sends:
 privacy.site.what: What
-privacy.site.what.text: Your IP address, the time, the address of the page or file, the page you came from, the languages you prefer, and the kind of browser and system. If the site cannot be reached, your browser may report that error to Cloudflare.
+privacy.site.what.text: Your IP address, the time, the address of the page or file, the page you came from, the languages you prefer, and the kind of browser and system. When you open the web game, Vercel passes the request on to Cloudflare, with your IP address. If the site cannot be reached, your browser may report that error to Cloudflare.
 privacy.site.why: What for
 privacy.site.why.text: To deliver the site, to open it in your language and to keep attacks away. That is our legitimate interest (Art. 6 (1) (f) GDPR).
 privacy.site.long: How long
-privacy.site.long.text: We keep no logs. Cloudflare deletes its own when it no longer needs them for this.
+privacy.site.long.text: We keep no logs. In those of Vercel we can look back one day at most. Vercel and Cloudflare delete their own when they no longer need them.
 privacy.site.usa: USA
-privacy.site.usa.text: Cloudflare works for us under a contract (Art. 28 GDPR) and is certified under the EU-US Data Privacy Framework (Art. 45 GDPR). Standard contractual clauses stand behind it (Art. 46 GDPR).
-privacy.site.cookies: We set no cookies and load nothing from other sites. Only if Cloudflare takes a visit for an attack, it may ask for a check and set a cookie that remembers the result. More: [privacy policy of Cloudflare]({cloudflare}).
+privacy.site.usa.text: Vercel and Cloudflare are certified under the EU-US Data Privacy Framework (Art. 45 GDPR). Cloudflare works for us under a contract (Art. 28 GDPR), and standard contractual clauses stand behind it (Art. 46 GDPR).
+privacy.site.cookies: We set no cookies and load nothing from other sites. Our pictures lie at Vercel and may come from an address there. Only if Vercel or Cloudflare takes a visit for an attack, it may ask for a check and set a cookie that remembers the result. More: [privacy notice of Vercel](https://vercel.com/legal/privacy-notice), [privacy policy of Cloudflare]({cloudflare}).
+
+privacy.survey: Questionnaire
+privacy.survey.text: One page of this site has a questionnaire about the game. It is voluntary and anonymous. Please write no names and no addresses into it.
+privacy.survey.what: What we keep
+privacy.survey.what.text: Your answers, which questionnaire it was, the language and the day. Not your name, your mail address, your IP address or your browser. So we cannot tell which answers are yours.
+privacy.survey.why: What for
+privacy.survey.why.text: To make the game better. That is our legitimate interest (Art. 6 (1) (f) GDPR). We rely on it if your answers tell who you are after all.
+privacy.survey.long: How long
+privacy.survey.long.text: 365 days. Then the answers are deleted by themselves.
+privacy.survey.where: Where
+privacy.survey.where.text: Like any request, your answers go through Vercel, and from there into the database of this site. Databricks, Inc., One Sansome St., Suite 2900, San Francisco, CA 94104, USA, runs it for us under the name Neon, under a contract (Art. 28 GDPR). Databricks is certified under the EU-US Data Privacy Framework (Art. 45 GDPR), and standard contractual clauses stand behind it (Art. 46 GDPR). More: [privacy notice of Databricks](https://www.databricks.com/legal/privacynotice). We read the answers in Google Sheets, which fetches them from this site. Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland, runs it. An answer stands there only as long as we keep it here.
 
 privacy.write: If you write to us
 privacy.write.mail: Mail

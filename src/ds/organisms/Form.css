@@ -1,0 +1,42 @@
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-7) var(--s-5);
+  margin-top: var(--s-3);
+}
+
+.form > * {
+  grid-column: 1 / -1;
+}
+
+/* Two fields of half a width share a row where there is room. */
+@media (width >= 600px) {
+  .form > [data-half] {
+    grid-column: span 1;
+  }
+
+  /* Beside each other their boxes stand at one height, whichever has help. */
+  .form > [data-half]:not(fieldset) > :is(.field__help, .field__fault) {
+    order: 1;
+  }
+}
+
+.form__trap {
+  position: absolute;
+  left: -100vw;
+}
+
+.form__status > p {
+  width: fit-content;
+  padding: var(--s-1) var(--s-2);
+  background: var(--night);
+  color: var(--snow);
+}
+
+/* The answer takes the focus to be read, not to be used. */
+.done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  outline: 0;
+}

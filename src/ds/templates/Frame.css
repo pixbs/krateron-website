@@ -1,0 +1,55 @@
+/* A page of text: a sheet with a torn edge, as the receipt after a win, under the name of the site. */
+.text {
+  box-sizing: border-box;
+  min-height: var(--h-page);
+  display: flex;
+  flex-direction: column;
+  padding: var(--s-4) var(--m) var(--s-7);
+  background: var(--night) var(--stars);
+  font: var(--small);
+  image-rendering: pixelated;
+  overflow-wrap: break-word;
+}
+
+.header,
+.sheet {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--w-sheet);
+  margin-inline: auto;
+}
+
+/* The sheet of a short page reaches the foot of the window. The sky under that of a long one is the padding of the
+   page, so this goes on with the sheet there: it gets a height only where the window has one to give, and is drawn twice
+   as high. */
+.text::after {
+  content: '';
+  flex: 999 0 0;
+  width: 100%;
+  max-width: var(--w-sheet);
+  max-height: var(--s-7);
+  margin-inline: auto;
+  background: var(--snow);
+  /* Over the seam, which part of a pixel would show. */
+  box-shadow: 0 calc(-1 * var(--k)) var(--snow);
+  transform: scaleY(2);
+  transform-origin: top;
+}
+
+.sheet {
+  flex: 1 0 auto;
+  margin-top: var(--s-6);
+  padding: var(--sheet-top) var(--sheet-side) var(--sheet-foot);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  background:
+    repeating-linear-gradient(90deg, var(--snow) 0 var(--tear), transparent 0 calc(2 * var(--tear)))
+      0 0 / 100% var(--tear) no-repeat,
+    linear-gradient(var(--snow) 0 0) 0 var(--tear) / 100% calc(100% - var(--tear)) no-repeat;
+  color: var(--night);
+}
+
+.sheet a:hover {
+  color: var(--night);
+}

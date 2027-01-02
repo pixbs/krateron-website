@@ -1,0 +1,272 @@
+/* A screen of its own: a heading in the largest letters, words, links on plates, and a scene behind them all. HeroFit.ts
+   makes k and p whole pixels of the screen, and a scene sets its tones here. */
+.home {
+  --rim:
+    var(--k) 0 var(--night), calc(-1 * var(--k)) 0 var(--night), 0 var(--k) var(--night),
+    0 calc(-1 * var(--k)) var(--night);
+  position: relative;
+  min-height: var(--h-screen);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--night);
+  color: var(--snow);
+}
+
+/* The empty places let a finger through to the scene, which lies behind and reaches under the links of the site. */
+.home__main,
+.home > footer {
+  position: relative;
+  pointer-events: none;
+  padding: 0 var(--m);
+}
+
+.home__main {
+  z-index: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(22 * var(--k));
+}
+
+/* Without the links of the site at its foot. */
+.home__main:last-child {
+  padding-bottom: var(--s-5);
+}
+
+.home > footer {
+  padding-block: var(--s-3);
+}
+
+.home canvas {
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+  pointer-events: auto;
+  touch-action: pan-y;
+}
+
+.home .links {
+  pointer-events: auto;
+  width: fit-content;
+  text-shadow: var(--rim);
+}
+
+/* There it opens upwards, for it stands at the foot. */
+.home .links details nav {
+  left: 0;
+  right: auto;
+  top: auto;
+  bottom: 100%;
+}
+
+.home .links summary::after {
+  transform: scaleY(-1);
+}
+
+/* Eight letters fill the width of a phone. */
+.home__heading {
+  --one-line: calc(1.5vh);
+  /* The gap after the last letter of a line is not seen and may stand out. */
+  margin: calc(var(--gap) / -2 * var(--p)) calc(-3 * var(--p)) calc(var(--gap) / -2 * var(--p)) 0;
+  font: calc(26 * var(--p)) / calc(var(--lead) * var(--p)) var(--face-big);
+  text-shadow: var(--rim);
+  text-transform: uppercase;
+}
+
+.home__heading > span {
+  white-space: nowrap;
+}
+
+.home__heading > span > span {
+  display: inline-block;
+  animation: fall var(--fall) steps(8) calc(var(--i) * var(--fall-after)) backwards;
+}
+
+.home__words {
+  margin-top: calc(22 * var(--k));
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--k));
+  overflow-wrap: anywhere;
+  text-shadow: var(--rim);
+}
+
+.home__words p {
+  width: fit-content;
+  max-width: calc(290 * var(--k));
+  text-wrap: balance;
+}
+
+.home__words > :first-child {
+  font: var(--big);
+}
+
+.home__words > :last-child:not(:first-child) {
+  color: var(--quiet);
+}
+
+/* On a low window the pixels are larger than the picture asks for. */
+.home__heading[data-low] ~ .home__words > :first-child {
+  font: var(--small);
+}
+
+.home__heading[data-low] ~ .home__words p {
+  max-width: calc(340 * var(--k));
+}
+
+/* Where the scene stands between the words and the links. On a wide window it stands beside them. */
+.home__room {
+  display: none;
+}
+
+.home__links {
+  pointer-events: auto;
+  width: max-content;
+  min-width: calc(162 * var(--k));
+  max-width: 100%;
+  margin-top: var(--s-6);
+  display: grid;
+  gap: var(--s-2);
+}
+
+.badge {
+  display: block;
+  padding: var(--k);
+  background: var(--snow);
+  color: var(--night);
+  text-decoration: none;
+  clip-path: var(--cut);
+}
+
+.badge > span {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: calc(11 * var(--k));
+  min-height: calc(34 * var(--k));
+  padding: var(--s-1) var(--s-3);
+  background: var(--snow);
+  overflow-wrap: anywhere;
+  clip-path: var(--cut);
+}
+
+.badge svg {
+  flex: none;
+  width: calc(20 * var(--k));
+  height: calc(20 * var(--k));
+  fill: currentColor;
+  shape-rendering: crispEdges;
+}
+
+.badge b,
+.badge i {
+  display: block;
+  font: calc(13 * var(--k)) / calc(13 * var(--k)) var(--face);
+}
+
+.badge i {
+  color: var(--shade);
+}
+
+.badge:hover > span,
+.badge:focus-visible > span {
+  background: var(--night);
+}
+
+.badge:hover,
+.badge:focus-visible {
+  color: var(--snow);
+  outline: 0;
+}
+
+.badge:hover i,
+.badge:focus-visible i {
+  color: var(--quiet);
+}
+
+.badge:active {
+  transform: scale(0.95);
+}
+
+.badge__star {
+  animation: beat var(--beat) steps(2) infinite;
+}
+
+@media (width > 759px) and (orientation: landscape) {
+  /* More than three would push the last ones out of the window. */
+  .home__links:has(> :nth-child(4)) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width <= 759px), (orientation: portrait) {
+  .home__main {
+    padding-top: var(--s-5);
+  }
+
+  .home__heading {
+    --one-line: calc(100vw);
+  }
+
+  .home__words {
+    margin-top: var(--s-5);
+    gap: calc(2 * var(--k));
+  }
+
+  .home__words p {
+    max-width: none;
+  }
+
+  .home__words > :first-child {
+    font: var(--small);
+  }
+
+  .home__room {
+    display: block;
+    flex: 1;
+  }
+
+  .home__room[data-scene] {
+    min-height: calc(160 * var(--k));
+  }
+
+  .home__links {
+    width: auto;
+  }
+}
+
+@keyframes fall {
+  from {
+    transform: translateY(calc(-40 * var(--p)));
+  }
+}
+
+@keyframes beat {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+
+  70% {
+    transform: scale(1.2);
+  }
+
+  80% {
+    transform: none;
+  }
+
+  90% {
+    transform: scale(1.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home__heading > span > span,
+  .badge__star {
+    animation: none;
+  }
+}

@@ -9,7 +9,6 @@
     "ci": "cross-env NODE_OPTIONS=--no-deprecation DATABASE_URL=$DATABASE_URL_UNPOOLED payload migrate && pnpm build",
     "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev",
     "fill": "cross-env NODE_OPTIONS=--no-deprecation NODE_ENV=production payload run src/fill/run.ts",
-    "fixture": "cross-env NODE_OPTIONS=--no-deprecation payload run tests/fixtures/fill.ts",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "generate:importmap": "cross-env NODE_OPTIONS=--no-deprecation payload generate:importmap",

@@ -1,0 +1,61 @@
+import en from '../../src/i18n/en'
+import { asAdmin } from './content'
+import { expect, PATIENCE, test } from './visitor'
+
+test.use({ viewport: { width: 390, height: 844 } })
+
+test('the questionnaire is filled by keyboard and sent, and nothing of the sender is kept', async ({
+  baseURL,
+  page,
+}) => {
+  await page.goto('/en/survey')
+  await page.waitForTimeout(PATIENCE)
+  const mark = `Written by a test at ${Date.now()}`
+  const focused = page.locator(':focus')
+  // Tab goes from question to question: in each the first choice, or a few words, until the button.
+  for (let step = 0; step < 80; step++) {
+    await page.keyboard.press('Tab')
+    const { kind, open } = await focused.evaluate((one: HTMLInputElement) => ({
+      kind: one.type,
+      open: !document.querySelector(`[name="${one.name}"]:checked`),
+    }))
+    if (kind === 'submit') break
+    if (kind === 'textarea') await page.keyboard.type(mark)
+    if (['radio', 'checkbox'].includes(kind) && open) await page.keyboard.press('Space')
+  }
+  await expect(focused).toHaveText(en.form.send)
+  const form = page.locator('form')
+  const questions = await form
+    .getByRole('radiogroup')
+    .or(form.getByRole('group'))
+    .or(form.getByRole('textbox'))
+    .count()
+  expect(questions).toBeGreaterThan(5)
+  await page.keyboard.press('Enter')
+  await expect(page.getByText('Thank you! Your answers help')).toBeVisible()
+  await expect(form).toHaveCount(0)
+
+  const api = await asAdmin(baseURL!)
+  const found = await api.get(
+    `/api/form-submissions?depth=0&where[submissionData.value][equals]=${encodeURIComponent(mark)}`,
+  )
+  const { docs } = await found.json()
+  expect(docs).toHaveLength(1)
+  const [{ id, day, submissionData, ...rest }] = docs
+  await api.delete(`/api/form-submissions/${id}`)
+  await api.dispose()
+  // The form, the language and the day, always at noon: no time, no address, no device.
+  expect(rest).toEqual({ form: expect.any(Number), language: 'en' })
+  expect(day).toMatch(/T12:00:00\.000Z$/)
+  expect(submissionData).toHaveLength(questions)
+  for (const answer of submissionData)
+    expect(Object.keys(answer).sort()).toEqual(['field', 'id', 'value'])
+})
+
+test('a questionnaire sent empty is answered kindly and stays open', async ({ page }) => {
+  await page.goto('/en/survey')
+  await page.waitForTimeout(PATIENCE)
+  await page.getByRole('button', { name: en.form.send }).click()
+  await expect(page.getByRole('status')).toHaveText(en.form.empty)
+  await expect(page.locator('form')).toBeVisible()
+})

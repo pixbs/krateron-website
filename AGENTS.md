@@ -91,6 +91,8 @@ Those of the game, https://github.com/pixbs/krateron-strategy, `docs/words.md`: 
 | `pnpm payload migrate:create <name>` | the migration for it |
 | `pnpm test:unit`, `pnpm test:int` | the tests, `test:int` with the database |
 | `pnpm build` | the production build |
+| `pnpm test:e2e` | the whole site in a browser, over the production build with what `pnpm fill` wrote. `SITE=https://<address>` before it: looks at a site that is online and writes nothing |
+| `node scripts/lighthouse.mjs <address> /en/ ...` | Lighthouse on phone and desktop for the pages named |
 | `node --test`, `npx wrangler dev` | the site before this one: its tests, and the site at http://localhost:8787. Until the switch |
 
 ## Smallest diff that passes

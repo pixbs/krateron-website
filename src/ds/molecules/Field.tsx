@@ -2,35 +2,79 @@ import { useId } from 'react'
 
 import type { FormField } from '@/blocks/form/view'
 
-// One field of a form. Its label lies in it, and moves up once something is written.
+// One field of a form under its label and its line of help. A choice whose options are all seen is a group of them.
 export function Field(props: { field: FormField; fault?: string; choose: string }) {
   const { field, fault } = props
   const id = useId()
+  const help = field.help && (
+    <span className="field__help" id={`${id}-help`}>
+      {field.help}
+    </span>
+  )
+  const said = fault && (
+    <span className="field__fault" id={`${id}-fault`}>
+      {fault}
+    </span>
+  )
+  const frame = {
+    className: 'field',
+    'data-fault': Boolean(fault) || undefined,
+    'data-half': field.half || undefined,
+  }
+  const described = {
+    'aria-describedby':
+      [help && `${id}-help`, said && `${id}-fault`].filter(Boolean).join(' ') || undefined,
+  }
+
+  if (field.kind === 'radio' || field.kind === 'checkboxes') {
+    const one = field.kind === 'radio'
+    return (
+      <fieldset
+        {...frame}
+        {...described}
+        {...(one && {
+          'aria-invalid': Boolean(fault) || undefined,
+          'aria-required': field.required || undefined,
+          role: 'radiogroup',
+        })}
+      >
+        <legend>{field.label}</legend>
+        {help}
+        {field.options.map(({ label, value }) => (
+          <label className="choice" key={value}>
+            <input name={field.name} type={one ? 'radio' : 'checkbox'} value={value} />
+            {label}
+          </label>
+        ))}
+        {said}
+      </fieldset>
+    )
+  }
+
   const shared = {
-    'aria-describedby': fault ? `${id}-fault` : undefined,
+    ...described,
     'aria-invalid': Boolean(fault) || undefined,
     id,
     name: field.name,
     required: field.required,
   }
-  const said = fault && (
-    // A checkbox is named by all its label holds, so the fault there is heard as its description alone.
-    <span aria-hidden={field.kind === 'checkbox' || undefined} className="fault" id={`${id}-fault`}>
-      {fault}
-    </span>
-  )
   if (field.kind === 'checkbox')
     return (
-      <label className="check" data-half={field.half || undefined} htmlFor={id}>
-        <input {...shared} type="checkbox" />
-        {field.label}
+      <div {...frame}>
+        <label className="choice">
+          <input {...shared} type="checkbox" />
+          {field.label}
+        </label>
+        {help}
         {said}
-      </label>
+      </div>
     )
   return (
-    <div className="field" data-half={field.half || undefined}>
+    <div {...frame}>
+      <label htmlFor={id}>{field.label}</label>
+      {help}
       {field.kind === 'textarea' ? (
-        <textarea {...shared} placeholder=" " />
+        <textarea {...shared} rows={3} />
       ) : field.kind === 'select' ? (
         <select {...shared} defaultValue="">
           <option value="">{props.choose}</option>
@@ -44,11 +88,9 @@ export function Field(props: { field: FormField; fault?: string; choose: string 
         <input
           {...shared}
           autoComplete={field.kind === 'email' ? 'email' : undefined}
-          placeholder=" "
           type={field.kind}
         />
       )}
-      <label htmlFor={id}>{field.label}</label>
       {said}
     </div>
   )

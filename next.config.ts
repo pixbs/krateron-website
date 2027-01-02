@@ -59,7 +59,10 @@ const nextConfig: NextConfig = {
       headers: [{ key: 'Content-Language', value: tagOf(one) }],
     })),
   ],
-  rewrites: async () => [{ source: '/play/:path*', destination: `${GAME}/:path*` }],
+  rewrites: async () => [
+    { source: '/play/:path*', destination: `${GAME}/:path*` },
+    ...(blob ? [{ source: '/files/:path*', destination: `${blob}/:path*` }] : []),
+  ],
   images: {
     // A picture is made at these widths alone, as AVIF or WebP at one quality, and kept 31 days: the plan makes 5,000
     // sizes a month and then stops.

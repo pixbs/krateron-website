@@ -26,5 +26,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // Payload's routes, the framework's files, the game and what forms post to pass untouched.
-  matcher: ['/((?!(?:api|admin|_next|assets|play|send)(?:/|$)).*)', '/play'],
+  matcher: ['/((?!(?:api|admin|_next|assets|files|play|send)(?:/|$)).*)', '/play'],
 }

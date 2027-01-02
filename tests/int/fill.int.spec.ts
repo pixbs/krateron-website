@@ -171,8 +171,8 @@ describe('the site of today in the database', () => {
       _status: 'published',
       description: asked.welcome[0],
       hidden: true,
-      searchTitle: asked.title,
-      title: asked.title,
+      searchTitle: asked.title.replaceAll('~', ''),
+      title: asked.title.replaceAll('~', '\u200b'),
     })
     const { form: id, text } = page.sections![0] as FormBlock
     expect(text!.split('\n')).toEqual(asked.welcome)

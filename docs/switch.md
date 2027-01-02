@@ -79,7 +79,7 @@ Visitors see nothing of steps 1 to 9.
      curl -s -o /dev/null -H 'Accept-Language: de' -w "%{http_code} $p %{redirect_url}\n" "$new$p"; done   # 302 to /de/..., /play 301
    ```
 
-   - The tests of [#29](https://github.com/pixbs/krateron-website/issues/29) against `<new>`: heads, `hreflang`, headers, Lighthouse.
+   - `SITE=https://<new> pnpm test:e2e`: addresses, heads, `hreflang`, headers, axe. It writes nothing. Then `node scripts/lighthouse.mjs https://<new> /en/ /en/privacy /en/survey`.
    - Pictures of old and new over each other: phone, tablet, desktop, in `en`, `de`, `ja`.
    - Canonical links, sitemap and share pictures name https://krateron.com.
    - Imprint and policy show the postal address, not the mark `(address)`.
@@ -106,7 +106,7 @@ Half an hour. Order matters.
 
 15. **Agent: `payload` becomes `main`**, a quiet day later. First Vercel, Branch Tracking: `main`. Then one pull request `payload` into `main`, `Closes #21`. The merge is the next production deployment. Look once more.
 16. **Two weeks later, the way back is no longer needed.**
-    - **Agent**, an issue of its own: remove `worker.js`, `wrangler.jsonc`, `today`, `languages.js`, `test`, `scripts/build.mjs`, the job `today` in `.github/workflows/ci.yml`, the section "Until the switch" in `AGENTS.md`, and `cloudflare-workers` and `static-site` in `scripts/repo/apply-settings.sh`.
+    - **Agent**, an issue of its own: remove `worker.js`, `wrangler.jsonc`, `today`, `languages.js`, `test`, `scripts/build.mjs`, `scripts/live.mjs`, the job `today` in `.github/workflows/ci.yml`, the section "Until the switch" in `AGENTS.md`, and `cloudflare-workers` and `static-site` in `scripts/repo/apply-settings.sh`.
     - **Owner**: delete the Worker `krateron-website` at Cloudflare. **Never the Worker `krateron`: that is the game.**
 
 ## The way back

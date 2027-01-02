@@ -44,9 +44,9 @@ test('the questionnaire is filled by keyboard and sent, and nothing of the sende
   const [{ id, day, submissionData, ...rest }] = docs
   await api.delete(`/api/form-submissions/${id}`)
   await api.dispose()
-  // The form, the language and the day, at midnight: no time, no address, no device.
+  // The form, the language and the day, always at noon: no time, no address, no device.
   expect(rest).toEqual({ form: expect.any(Number), language: 'en' })
-  expect(day).toMatch(/T00:00:00\.000Z$/)
+  expect(day).toMatch(/T12:00:00\.000Z$/)
   expect(submissionData).toHaveLength(questions)
   for (const answer of submissionData)
     expect(Object.keys(answer).sort()).toEqual(['field', 'id', 'value'])

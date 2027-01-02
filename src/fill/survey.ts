@@ -6,7 +6,7 @@ import { breaks, read } from './words'
 
 type Question = {
   name: string
-  type: 'long' | 'one' | 'several'
+  type: 'long' | 'one' | 'several' | 'step'
   text: string
   help?: string
   choices?: Record<string, string>
@@ -15,7 +15,7 @@ type Survey = { title: string; welcome: string[]; thanks: string[]; questions: Q
 
 const all: Record<Language, Survey> = JSON.parse(read('words/survey.json'))
 
-const kinds = { long: 'textarea', one: 'radio', several: 'checkboxes' } as const
+const kinds = { long: 'textarea', one: 'radio', several: 'checkboxes', step: 'range' } as const
 
 // What an answer is kept as, the same in every language: the English choice in small letters.
 const valueOf = (at: number, choice: string) => all.en.questions[at].choices![choice].toLowerCase()

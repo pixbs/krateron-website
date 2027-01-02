@@ -1,0 +1,241 @@
+/* A slider of steps: places at one distance from each other, where the first is no step and the handle waits. Each
+   part stands at the place --at of --steps, as the handle of the browser does. */
+.range {
+  --handle: calc(17 * var(--k));
+  --way: calc(100% - var(--handle));
+  --first: calc(var(--way) / var(--steps) + var(--handle) / 2);
+  display: flex;
+  flex-direction: column;
+}
+
+/* The words of the step stand over the middle of the handle, as far as the ends of the slider let them. */
+.range__words {
+  display: grid;
+  container-type: inline-size;
+}
+
+.range__words > span {
+  grid-area: 1 / 1;
+  align-self: end;
+  width: fit-content;
+  translate: clamp(
+    0%,
+    calc(var(--handle) / 2 + (100cqi - var(--handle)) * var(--at) / var(--steps) - 50%),
+    calc(100cqi - 100%)
+  );
+  visibility: hidden;
+}
+
+.range__words > [data-on] {
+  visibility: inherit;
+}
+
+.range__words > :first-child,
+.range__ends {
+  color: var(--shade);
+}
+
+.range__bar {
+  position: relative;
+  height: max(var(--hit), calc(28 * var(--k)));
+}
+
+/* The line from the first step to the last, and dots from where the handle waits. */
+.range__bar::before,
+.range__bar::after {
+  content: '';
+  position: absolute;
+  top: calc(50% - var(--k));
+  left: var(--first);
+  right: calc(var(--handle) / 2);
+  height: var(--k);
+  background: var(--night);
+}
+
+.range__bar::after {
+  left: calc(var(--handle) + var(--s-1));
+  right: calc(100% - var(--first));
+  background: repeating-linear-gradient(
+    90deg,
+    var(--night) 0 var(--k),
+    transparent 0 calc(3 * var(--k))
+  );
+}
+
+/* Every height is an odd number of pixels, so all have the line in their middle. */
+.range__step,
+.range__handle {
+  --w: calc(3 * var(--k));
+  --h: calc(9 * var(--k));
+  position: absolute;
+  left: calc(var(--handle) / 2 + var(--way) * var(--at) / var(--steps) - var(--w) / 2);
+  top: calc(50% - (var(--h) + var(--k)) / 2);
+  width: var(--w);
+  height: var(--h);
+  background: var(--night);
+}
+
+/* A cross, where a tap takes the answer back. */
+.range__step:first-child {
+  --w: calc(7 * var(--k));
+  --h: calc(7 * var(--k));
+  background: var(--shade);
+  clip-path: polygon(
+    0 0,
+    14.29% 0,
+    14.29% 14.29%,
+    28.57% 14.29%,
+    28.57% 28.57%,
+    42.86% 28.57%,
+    42.86% 42.86%,
+    57.14% 42.86%,
+    57.14% 28.57%,
+    71.43% 28.57%,
+    71.43% 14.29%,
+    85.71% 14.29%,
+    85.71% 0,
+    100% 0,
+    100% 14.29%,
+    85.71% 14.29%,
+    85.71% 28.57%,
+    71.43% 28.57%,
+    71.43% 42.86%,
+    57.14% 42.86%,
+    57.14% 57.14%,
+    71.43% 57.14%,
+    71.43% 71.43%,
+    85.71% 71.43%,
+    85.71% 85.71%,
+    100% 85.71%,
+    100% 100%,
+    85.71% 100%,
+    85.71% 85.71%,
+    71.43% 85.71%,
+    71.43% 71.43%,
+    57.14% 71.43%,
+    57.14% 57.14%,
+    42.86% 57.14%,
+    42.86% 71.43%,
+    28.57% 71.43%,
+    28.57% 85.71%,
+    14.29% 85.71%,
+    14.29% 100%,
+    0 100%,
+    0 85.71%,
+    14.29% 85.71%,
+    14.29% 71.43%,
+    28.57% 71.43%,
+    28.57% 57.14%,
+    42.86% 57.14%,
+    42.86% 42.86%,
+    28.57% 42.86%,
+    28.57% 28.57%,
+    14.29% 28.57%,
+    14.29% 14.29%,
+    0 14.29%
+  );
+}
+
+/* The plate of a badge: bright until it stands on a step. */
+.range__handle {
+  --w: var(--handle);
+  --h: calc(25 * var(--k));
+  z-index: 1;
+  color: var(--night);
+  clip-path: var(--cut);
+}
+
+.range__handle::before,
+.range__handle::after {
+  content: '';
+  position: absolute;
+  inset: var(--k);
+  background: var(--snow);
+  clip-path: var(--cut);
+}
+
+/* Three lines to hold it by. */
+.range__handle::after {
+  inset: calc(8 * var(--k)) calc(6 * var(--k));
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0 var(--k),
+    transparent 0 calc(2 * var(--k))
+  );
+  clip-path: none;
+}
+
+.range__handle[data-on] {
+  color: var(--snow);
+}
+
+.range__handle[data-on]::before {
+  background: var(--night);
+}
+
+.range__bar input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  appearance: none;
+  background: none;
+  opacity: 0;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+/* As wide as the drawn one, so that both stand at the same place. */
+.range__bar input::-webkit-slider-thumb {
+  width: var(--handle);
+  height: 100%;
+  appearance: none;
+}
+
+.range__bar input::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--handle);
+  height: 100%;
+}
+
+.range:has(:focus-visible) {
+  outline: var(--k) solid var(--night);
+  outline-offset: var(--underline);
+}
+
+/* The words of both ends, each under its step. */
+.range__ends {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding-left: calc(var(--first) - 1.5 * var(--k));
+  text-wrap: balance;
+}
+
+/* Longer ones are read whole over the handle. */
+.range__ends > span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.range__ends > :last-child {
+  text-align: right;
+}
+
+/* With the colours of the system, and where nothing moves the drawing, the slider of the browser is seen. */
+@media (forced-colors: active), (scripting: none) {
+  .range__bar > span,
+  .range__bar::before,
+  .range__bar::after {
+    display: none;
+  }
+
+  .range__bar input {
+    appearance: auto;
+    opacity: 100%;
+  }
+}

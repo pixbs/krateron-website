@@ -14,13 +14,21 @@ export type FormWords = Dictionary['form']
 type Wrong = { missing: string[]; invalid: string[] }
 const fine: Wrong = { missing: [], invalid: [] }
 
-// A box alone is ticked or not, several of them are a list, and all else is a text.
-const valueOf = (data: FormData, { kind, name }: FormField) =>
-  kind === 'checkbox'
-    ? data.get(name) === 'on'
-    : kind === 'checkboxes'
-      ? data.getAll(name)
-      : String(data.get(name) ?? '')
+// A box alone is ticked or not, several of them are a list, a slider holds the number of its step, and all else is a
+// text.
+const valueOf = (data: FormData, field: FormField) => {
+  const value = data.get(field.name)
+  switch (field.kind) {
+    case 'checkbox':
+      return value === 'on'
+    case 'checkboxes':
+      return data.getAll(field.name)
+    case 'range':
+      return field.options[Number(value) - 1]?.value ?? ''
+    default:
+      return String(value ?? '')
+  }
+}
 
 // The fields of the form builder in their order. The server checks them, and what was typed stays until it is sent.
 // Once it is sent, the answer takes the place of the form.

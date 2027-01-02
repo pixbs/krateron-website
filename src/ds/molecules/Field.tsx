@@ -2,6 +2,8 @@ import { useId } from 'react'
 
 import type { FormField } from '@/blocks/form/view'
 
+import { Range } from './FieldRange'
+
 // One field of a form under its label and its line of help. A choice whose options are all seen is a group of them.
 export function Field(props: { field: FormField; fault?: string; choose: string }) {
   const { field, fault } = props
@@ -84,6 +86,9 @@ export function Field(props: { field: FormField; fault?: string; choose: string 
             </option>
           ))}
         </select>
+      ) : field.kind === 'range' ? (
+        // A slider knows no `required`.
+        <Range {...shared} choose={props.choose} options={field.options} required={undefined} />
       ) : (
         <input
           {...shared}

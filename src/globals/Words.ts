@@ -19,7 +19,8 @@ const where: Record<string, string> = {
   'form.address': 'The fault when the email address is not complete.',
   'form.limited': 'The fault when too many messages come from one place.',
   'form.failed': 'The fault when a form is not sent.',
-  'form.choose': 'The first line of a list to choose from.',
+  'form.choose':
+    'The first line of a list to choose from, and what stands over a slider nobody has moved.',
   'form.required': 'Beside a field that must be filled in.',
   'form.incomplete': 'Beside a field that is not complete.',
   lost: 'The page for a wrong address.',

@@ -19,6 +19,7 @@ const fields = [
   { blockType: 'radio', name: 'single', label: 'Single', options },
   { blockType: 'checkboxes', name: 'several', label: 'Several', help: 'More than one.', options },
   { blockType: 'textarea', name: 'text', label: 'Text' },
+  { blockType: 'range', name: 'step', label: 'Step', options },
 ] as Form['fields']
 
 const make = (data: Partial<Form>) =>
@@ -83,7 +84,9 @@ describe('an answer', () => {
     const mail = watched()
     const form = await make({ anonymous: true })
     const before = await senders()
-    expect(await fill(form, { single: 'two', several: ['three', 'one'], text: ' Hi ' })).toEqual({
+    expect(
+      await fill(form, { single: 'two', several: ['three', 'one'], text: ' Hi ', step: 'one' }),
+    ).toEqual({
       ok: true,
     })
     const [answer, ...others] = await answersOf(form)
@@ -95,9 +98,10 @@ describe('an answer', () => {
       ['single', 'two'],
       ['several', 'one, three'],
       ['text', 'Hi'],
+      ['step', 'one'],
     ])
     // An id that Payload makes begins with the second it was made, which rows made together share.
-    expect(new Set(submissionData?.map((row) => row.id?.slice(0, 8))).size).toBe(3)
+    expect(new Set(submissionData?.map((row) => row.id?.slice(0, 8))).size).toBe(4)
     expect(await senders()).toBe(before)
     expect(mail).not.toHaveBeenCalled()
   })
@@ -114,7 +118,7 @@ describe('an answer', () => {
   it('is not kept when it is empty, too quick, caught in the trap or not among the options', async () => {
     const form = await make({ anonymous: true })
     expect(await fill(form, { text: '  ', several: [] })).toEqual({ ok: false, empty: true })
-    expect(await fill(form, { single: 'four' })).toEqual({ ok: false, empty: true })
+    expect(await fill(form, { single: 'four', step: '1' })).toEqual({ ok: false, empty: true })
     expect(await fill(form, { text: 'Hi' }, { waited: 100 })).toEqual({ ok: true })
     expect(await fill(form, { text: 'Hi' }, { trap: 'x' })).toEqual({ ok: true })
     expect(await answersOf(form)).toEqual([])
@@ -149,7 +153,12 @@ describe('a form', () => {
       id: form.id,
       ...trusted,
     })
-    expect(english?.map((field) => field.help ?? null)).toEqual([null, 'More than one.', null])
+    expect(english?.map((field) => field.help ?? null)).toEqual([
+      null,
+      'More than one.',
+      null,
+      null,
+    ])
     await expect(write(german.slice(1))).rejects.toThrow()
   })
 })

@@ -148,6 +148,39 @@ for (const address of ['/en/', '/en/privacy', '/en/survey', '/en/nothing-here'])
       ).toEqual([])
     })
 
+// A strip over the whole width of the sheet, whose foot is blank.
+const strip = async (page: Page, bottom: number) => {
+  const { x, width } = (await page.locator('.sheet').boundingBox())!
+  return page.screenshot({ clip: { x, y: bottom - 8, width, height: 8 } })
+}
+
+for (const address of ['/en/support', '/en/imprint', '/en/nothing-here'])
+  for (const width of [390, 1440])
+    test(`the sheet of ${address} reaches the foot of a higher window, ${width} px`, async ({
+      page,
+    }) => {
+      const height = 2400
+      await page.setViewportSize({ width, height })
+      await page.goto(address)
+      const { y, height: own } = (await page.locator('.sheet').boundingBox())!
+      expect(await strip(page, height)).toEqual(await strip(page, y + own))
+      const long = await page.evaluate(() => document.documentElement.scrollHeight)
+      expect(long, 'no scrollbar').toBe(height)
+    })
+
+test('the sheet of a long page ends above the foot of the page, with the sky under it', async ({
+  page,
+}) => {
+  await page.goto('/en/privacy')
+  const under = await page.evaluate(
+    () =>
+      document.documentElement.scrollHeight -
+      scrollY -
+      document.querySelector('.sheet')!.getBoundingClientRect().bottom,
+  )
+  expect(under).toBeCloseTo(48)
+})
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false })
 

@@ -6,7 +6,7 @@ type Base = { name: string; label: string; help: string | null; required: boolea
 export type FormField =
   | (Base & { kind: 'text' | 'email' | 'textarea' | 'checkbox' })
   | (Base & {
-      kind: 'select' | 'radio' | 'checkboxes'
+      kind: 'select' | 'radio' | 'range' | 'checkboxes'
       options: { label: string; value: string }[]
     })
 
@@ -24,6 +24,7 @@ export const formFields = (form: Form): FormField[] =>
     switch (field.blockType) {
       case 'select':
       case 'radio':
+      case 'range':
       case 'checkboxes':
         return {
           ...base,

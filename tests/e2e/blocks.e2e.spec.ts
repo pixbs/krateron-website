@@ -1,7 +1,8 @@
 import type { Page } from '@playwright/test'
 
+import en from '../../src/i18n/en'
 import { cases, controls, type Spoken, words } from './content'
-import { expect, PLANET, test } from './visitor'
+import { expect, PATIENCE, PLANET, test } from './visitor'
 
 // Each text and control that stands outside the window at its side, and the page itself where it scrolls that way.
 const outside = (page: Page) =>
@@ -53,3 +54,15 @@ for (const [slug, { links }] of Object.entries(cases))
         await expect(main.locator('canvas')).toBeVisible(PLANET)
         expect(await outside(page)).toEqual([])
       })
+
+test('a required slider nobody has moved is a fault', async ({ page }) => {
+  await page.goto('/en/blocks-one')
+  await page.waitForTimeout(PATIENCE)
+  await page.getByRole('textbox').first().fill('A word')
+  await page.getByRole('button', { name: en.form.send }).click()
+  const slider = page.getByRole('slider')
+  await expect(slider).toBeFocused()
+  await expect(slider).toHaveAttribute('aria-invalid', 'true')
+  await expect(slider).toHaveAccessibleDescription(new RegExp(`${en.form.required}$`))
+  await expect(page.getByRole('status')).toContainText('Label range')
+})

@@ -49,7 +49,7 @@ imprint.letters.text: Японські, корейські та китайськ
 privacy.title: Політика конфіденційності Krateron
 privacy.description: Krateron не надсилає нам даних про вас: немає акаунта в нас, реклами й відстеження. Що зберігає гра, що отримують Apple і Google та які у вас права.
 privacy.name: Політика конфіден~ційності
-privacy.date: Станом на 31 грудня 2026 року. Для гри Krateron на iPhone, iPad, Android і в браузері та для цього сайту, krateron.com.
+privacy.date: Станом на 2 січня 2027 року. Для гри Krateron на iPhone, iPad, Android і в браузері та для цього сайту, krateron.com.
 privacy.short: Гра не надсилає нам даних про вас. Немає акаунта в нас, реклами, покупок, нашої статистики й відстеження. Починаючи з версії 1.5, зокрема й у її тестових версіях, вона може підключатися до Game Center або Play Ігор, якщо ви цього хочете.
 
 privacy.who: Хто відповідає за опрацювання даних
@@ -118,7 +118,7 @@ privacy.survey.why.text: Щоб зробити гру кращою. Це наш 
 privacy.survey.long: Як довго
 privacy.survey.long.text: 365 днів. Потім відповіді видаляються автоматично.
 privacy.survey.where: Де
-privacy.survey.where.text: Як і будь-який запит, ваші відповіді проходять через Vercel, а звідти потрапляють до бази даних цього сайту. Її веде для нас під назвою Neon компанія Databricks, Inc., One Sansome St., Suite 2900, San Francisco, CA 94104, США, за договором (ст. 28 GDPR). Databricks сертифікована за програмою EU-US Data Privacy Framework (ст. 45 GDPR). Додатковою гарантією є стандартні договірні положення (ст. 46 GDPR). Докладніше: [повідомлення про конфіденційність Databricks](https://www.databricks.com/legal/privacynotice).
+privacy.survey.where.text: Як і будь-який запит, ваші відповіді проходять через Vercel, а звідти потрапляють до бази даних цього сайту. Її веде для нас під назвою Neon компанія Databricks, Inc., One Sansome St., Suite 2900, San Francisco, CA 94104, США, за договором (ст. 28 GDPR). Databricks сертифікована за програмою EU-US Data Privacy Framework (ст. 45 GDPR). Додатковою гарантією є стандартні договірні положення (ст. 46 GDPR). Докладніше: [повідомлення про конфіденційність Databricks](https://www.databricks.com/legal/privacynotice). Відповіді ми читаємо в Google Таблицях, які отримують їх із цього сайту. Сервіс надає Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ірландія. Відповідь видно там лише доти, доки ми зберігаємо її тут.
 
 privacy.write: Якщо ви нам пишете
 privacy.write.mail: Електронна пошта

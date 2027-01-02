@@ -49,7 +49,7 @@ imprint.letters.text: Japonca, Korece ve Çince harfler, TakWolf'un [SIL Open Fo
 privacy.title: Krateron gizlilik politikası
 privacy.description: Krateron bize hakkınızda veri göndermez: bizde hesap yok, reklam yok, izleme yok. Oyunun neyi kaydettiği, Apple ve Google'ın ne aldığı ve haklarınız.
 privacy.name: Gizlilik politikası
-privacy.date: 31 Aralık 2026 itibarıyla. iPhone, iPad, Android ve web'deki Krateron oyunu ve bu web sitesi (krateron.com) için.
+privacy.date: 2 Ocak 2027 itibarıyla. iPhone, iPad, Android ve web'deki Krateron oyunu ve bu web sitesi (krateron.com) için.
 privacy.short: Oyun bize hakkınızda veri göndermez. Bizde hesap yok, reklam yok, satın alma yok, bize ait istatistik yok, izleme yok. 1.5 sürümünden itibaren, test sürümleri de dahil, isterseniz Game Center'a veya Play Games'e bağlanabilir.
 
 privacy.who: Veri sorumlusu
@@ -118,7 +118,7 @@ privacy.survey.why.text: Oyunu daha iyi yapmak için. Bu bizim meşru menfaatimi
 privacy.survey.long: Ne kadar süre
 privacy.survey.long.text: 365 gün. Sonra yanıtlar kendiliğinden silinir.
 privacy.survey.where: Nerede
-privacy.survey.where.text: Her istek gibi yanıtlarınız da Vercel üzerinden geçer ve oradan bu sitenin veritabanına gider. Veritabanını bizim için Neon adıyla Databricks, Inc. (One Sansome St., Suite 2900, San Francisco, CA 94104, ABD) bir sözleşme kapsamında işletir (GDPR madde 28). Databricks, AB-ABD Veri Gizliliği Çerçevesi sertifikasına sahiptir (GDPR madde 45). Bunu standart sözleşme maddeleri destekler (GDPR madde 46). Daha fazlası: [Databricks gizlilik bildirimi](https://www.databricks.com/legal/privacynotice).
+privacy.survey.where.text: Her istek gibi yanıtlarınız da Vercel üzerinden geçer ve oradan bu sitenin veritabanına gider. Veritabanını bizim için Neon adıyla Databricks, Inc. (One Sansome St., Suite 2900, San Francisco, CA 94104, ABD) bir sözleşme kapsamında işletir (GDPR madde 28). Databricks, AB-ABD Veri Gizliliği Çerçevesi sertifikasına sahiptir (GDPR madde 45). Bunu standart sözleşme maddeleri destekler (GDPR madde 46). Daha fazlası: [Databricks gizlilik bildirimi](https://www.databricks.com/legal/privacynotice). Cevapları, onları bu siteden alan Google E-Tablolar’da okuyoruz. Hizmeti Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, İrlanda işletir. Bir cevap orada yalnızca burada sakladığımız sürece görünür.
 
 privacy.write: Bize yazarsanız
 privacy.write.mail: E-posta

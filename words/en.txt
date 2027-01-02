@@ -61,7 +61,7 @@ imprint.letters.text: The Japanese, Korean and Chinese letters are made from Fus
 privacy.title: Privacy policy of Krateron
 privacy.description: Krateron sends us no data about you: no account with us, no ads, no tracking. What the game saves, what Apple and Google get, and your rights.
 privacy.name: Privacy policy
-privacy.date: As of 31 December 2026. For the game Krateron on iPhone, iPad, Android and the web, and for this website, krateron.com.
+privacy.date: As of 2 January 2027. For the game Krateron on iPhone, iPad, Android and the web, and for this website, krateron.com.
 privacy.short: The game sends us no data about you. No account with us, no ads, no purchases, no statistics of ours, no tracking. From version 1.5 on, its test versions included, it can connect to Game Center or Play Games, if you want it to.
 
 privacy.who: Who is responsible
@@ -130,7 +130,7 @@ privacy.survey.why.text: To make the game better. That is our legitimate interes
 privacy.survey.long: How long
 privacy.survey.long.text: 365 days. Then the answers are deleted by themselves.
 privacy.survey.where: Where
-privacy.survey.where.text: Like any request, your answers go through Vercel, and from there into the database of this site. Databricks, Inc., One Sansome St., Suite 2900, San Francisco, CA 94104, USA, runs it for us under the name Neon, under a contract (Art. 28 GDPR). Databricks is certified under the EU-US Data Privacy Framework (Art. 45 GDPR), and standard contractual clauses stand behind it (Art. 46 GDPR). More: [privacy notice of Databricks](https://www.databricks.com/legal/privacynotice).
+privacy.survey.where.text: Like any request, your answers go through Vercel, and from there into the database of this site. Databricks, Inc., One Sansome St., Suite 2900, San Francisco, CA 94104, USA, runs it for us under the name Neon, under a contract (Art. 28 GDPR). Databricks is certified under the EU-US Data Privacy Framework (Art. 45 GDPR), and standard contractual clauses stand behind it (Art. 46 GDPR). More: [privacy notice of Databricks](https://www.databricks.com/legal/privacynotice). We read the answers in Google Sheets, which fetches them from this site. Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Ireland, runs it. An answer stands there only as long as we keep it here.
 
 privacy.write: If you write to us
 privacy.write.mail: Mail

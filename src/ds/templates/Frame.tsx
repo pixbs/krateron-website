@@ -7,6 +7,7 @@ import type { Page } from '@/payload-types'
 import { loadLetters } from '../atoms/letters'
 import { Heading } from '../molecules/Heading'
 import { Links, type SiteLink } from '../molecules/Links'
+import { Opening } from './HeroStage'
 
 type Section = NonNullable<Page['sections']>[number]
 
@@ -50,7 +51,7 @@ export function Frame(props: {
     band.hero ? (
       <div className="home" key={at}>
         <Main className="home__main" lang={lang}>
-          {band.parts}
+          {at === 0 ? <Opening>{band.parts}</Opening> : band.parts}
         </Main>
         {at === 0 && <footer>{links}</footer>}
       </div>

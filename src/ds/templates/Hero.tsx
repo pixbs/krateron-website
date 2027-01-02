@@ -11,8 +11,13 @@ import { HeroHeading, HeroStage } from './HeroStage'
 
 // A screen with a heading in the largest letters, lines under it, links on plates and a scene behind it all. Frame.tsx
 // stands around it.
-export function Hero(props: { language: Language; section: HeroBlock; title: string }) {
-  const { language, section, title } = props
+export function Hero(props: {
+  language: Language
+  name: string
+  section: HeroBlock
+  title: string
+}) {
+  const { language, name, section, title } = props
   const { anchor } = section
   // A draft has rows that are not written yet.
   const lines = (section.lines ?? []).filter(({ text }) => text)
@@ -26,6 +31,7 @@ export function Hero(props: { language: Language; section: HeroBlock; title: str
       <HeroStage key={scene} scene={scene} />
       <HeroHeading
         high={highOf(pieces)}
+        isName={heading === name}
         id={anchor ?? undefined}
         label={heading.replace(/[\u00ad\u200b]/g, '')}
         pieces={pieces}

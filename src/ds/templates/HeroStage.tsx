@@ -20,10 +20,12 @@ export function HeroHeading(props: {
   id?: string
   label: string
   high: number
+  // The name of the site stays as it is when a browser translates the page.
+  isName: boolean
   pieces: Piece[]
   sizes: number[]
 }) {
-  const { high, id, label, pieces, sizes } = props
+  const { high, id, isName, label, pieces, sizes } = props
   // Between two lines, which one word never has.
   const gap = pieces.length > 1 ? 4 : 0
   const lead = high + gap
@@ -47,7 +49,7 @@ export function HeroHeading(props: {
       id={id}
       style={{ '--gap': gap, '--lead': lead, '--p': `max(${p.join(', ')})` } as React.CSSProperties}
       suppressHydrationWarning
-      translate="no"
+      translate={isName ? 'no' : undefined}
     >
       {pieces.map(({ after, letters }, at) => (
         <Fragment key={at}>

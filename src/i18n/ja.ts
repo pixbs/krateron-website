@@ -19,6 +19,8 @@ const words: Dictionary = {
   },
   lost: {
     title: '宇宙で迷子',
+    tab: 'ページが見つかりません：{name}',
+    description: 'このページは存在しません。',
     text: 'ここにページはありません。[{name}]に戻る。',
   },
   error: {

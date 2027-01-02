@@ -1,0 +1,217 @@
+/* The first screen */
+.home {
+  position: relative;
+  min-height: var(--h-screen);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.home canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  image-rendering: pixelated;
+  touch-action: pan-y;
+}
+.home__main,
+.home footer {
+  position: relative;
+  pointer-events: none;
+  padding: 0 var(--m);
+}
+.home__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding-top: calc(22 * var(--k));
+}
+.home footer {
+  padding-block: calc(12 * var(--k));
+}
+.home .links {
+  pointer-events: auto;
+  width: fit-content;
+  text-shadow: var(--rim);
+}
+/* There it opens upwards, for it stands at the foot. */
+.home details nav {
+  left: 0;
+  right: auto;
+  top: auto;
+  bottom: 100%;
+}
+.home summary::after {
+  transform: scaleY(-1);
+}
+.home h1 {
+  white-space: nowrap;
+  font: calc(26 * var(--p)) / calc(18 * var(--p)) var(--face-big);
+  text-shadow: var(--rim);
+}
+.home h1 span {
+  display: inline-block;
+  animation: fall var(--fall) steps(8) calc(var(--i) * var(--fall-after)) backwards;
+}
+.home h1 :nth-child(1) {
+  --i: 0;
+}
+.home h1 :nth-child(2) {
+  --i: 1;
+}
+.home h1 :nth-child(3) {
+  --i: 2;
+}
+.home h1 :nth-child(4) {
+  --i: 3;
+}
+.home h1 :nth-child(5) {
+  --i: 4;
+}
+.home h1 :nth-child(6) {
+  --i: 5;
+}
+.home h1 :nth-child(7) {
+  --i: 6;
+}
+.home h1 :nth-child(8) {
+  --i: 7;
+}
+.words {
+  margin-top: calc(22 * var(--k));
+  display: flex;
+  flex-direction: column;
+  gap: calc(8 * var(--k));
+  text-shadow: var(--rim);
+}
+.words p {
+  width: fit-content;
+  max-width: calc(290 * var(--k));
+  text-wrap: balance;
+}
+.words > :first-child {
+  font: var(--big);
+}
+.words > :last-child {
+  color: var(--quiet);
+}
+.low .words > :first-child {
+  font: var(--small);
+}
+.low .words p {
+  max-width: calc(340 * var(--k));
+}
+.room {
+  display: none;
+}
+.badges {
+  pointer-events: auto;
+  width: max-content;
+  min-width: calc(162 * var(--k));
+  margin-top: calc(18 * var(--k));
+  display: flex;
+  flex-direction: column;
+  gap: calc(6 * var(--k));
+}
+
+.badge {
+  display: block;
+  padding: var(--k);
+  background: var(--snow);
+  color: var(--night);
+  text-decoration: none;
+}
+.badge > span {
+  display: flex;
+  align-items: center;
+  gap: calc(11 * var(--k));
+  height: calc(34 * var(--k));
+  padding: 0 calc(12 * var(--k));
+  background: var(--snow);
+}
+.badge svg {
+  width: calc(20 * var(--k));
+  height: calc(20 * var(--k));
+  fill: currentColor;
+  shape-rendering: crispEdges;
+}
+.badge b,
+.badge i {
+  display: block;
+  font: calc(13 * var(--k)) / calc(13 * var(--k)) var(--face);
+}
+.badge i {
+  color: var(--shade);
+}
+a.badge:hover > span,
+a.badge:focus-visible > span {
+  background: var(--night);
+}
+a.badge:hover,
+a.badge:focus-visible {
+  color: var(--snow);
+  outline: 0;
+}
+a.badge:hover i,
+a.badge:focus-visible i {
+  color: var(--quiet);
+}
+a.badge:active {
+  transform: scale(0.95);
+}
+a.badge .star {
+  animation: beat var(--beat) steps(2) infinite;
+}
+.badge,
+.badge > span {
+  clip-path: var(--cut);
+}
+@media (width <= 759px), (orientation: portrait) {
+  .home__main {
+    padding-top: calc(16 * var(--k));
+  }
+  .words {
+    margin-top: calc(16 * var(--k));
+    gap: calc(2 * var(--k));
+  }
+  .words p {
+    max-width: none;
+  }
+  .words > :first-child {
+    font: var(--small);
+  }
+  .room {
+    display: block;
+    flex: 1;
+    min-height: calc(160 * var(--k));
+  }
+  .badges {
+    width: auto;
+  }
+}
+@keyframes fall {
+  from {
+    transform: translateY(calc(-40 * var(--p)));
+  }
+}
+@keyframes beat {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  70% {
+    transform: scale(1.2);
+  }
+  80% {
+    transform: none;
+  }
+  90% {
+    transform: scale(1.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home h1 span,
+  a.badge .star {
+    animation: none;
+  }
+}

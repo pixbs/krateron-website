@@ -1,0 +1,4 @@
+/* A quieter line before a text. */
+.note {
+  color: var(--shade);
+}

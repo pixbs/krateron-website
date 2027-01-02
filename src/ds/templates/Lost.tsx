@@ -1,3 +1,7 @@
+import { fromAddress, languages } from '@/i18n/address'
+
+import { loadLetters } from '../atoms/letters'
+import { Button } from '../molecules/Button'
 import { Heading, wholeOf } from '../molecules/Heading'
 
 // An address that has nothing, or a page that failed. In its text, [{name}] is the link to the first page.
@@ -8,6 +12,7 @@ export function Lost(props: {
   onRetry?: () => void
 }) {
   const { home, name, onRetry, words } = props
+  loadLetters(fromAddress(home).language ?? languages[0])
   const [before, after] = words.text.split('[{name}]')
   return (
     <div className="text">
@@ -16,7 +21,7 @@ export function Lost(props: {
           {name}
         </a>
       </header>
-      <main>
+      <main className="sheet">
         <Heading>{words.title}</Heading>
         <p>
           <span className={wholeOf(words.text)}>
@@ -29,13 +34,7 @@ export function Lost(props: {
             )}
           </span>
         </p>
-        {onRetry && (
-          <p>
-            <button onClick={onRetry} type="button">
-              {words.retry}
-            </button>
-          </p>
-        )}
+        {onRetry && <Button onClick={onRetry}>{words.retry}</Button>}
       </main>
     </div>
   )

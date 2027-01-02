@@ -1,0 +1,202 @@
+/* The only file that holds raw values. Everything else refers to these by name.
+   k is one pixel of the picture and the letters, and every length is a number of them. */
+
+@font-face {
+  font-family: Krateron;
+  src: url(/assets/krateron.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Krateron Big';
+  src: url(/assets/krateron-big.woff2) format('woff2');
+  font-display: block;
+}
+/* One character has another form in each of these languages. Latin letters and figures are ours. */
+@font-face {
+  font-family: 'Krateron ja';
+  src: url(/assets/krateron-ja.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Krateron Big ja';
+  src: url(/assets/krateron-big-ja.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Krateron ko';
+  src: url(/assets/krateron-ko.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Krateron Big ko';
+  src: url(/assets/krateron-big-ko.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Krateron zh-Hans';
+  src: url(/assets/krateron-zh-Hans.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Krateron Big zh-Hans';
+  src: url(/assets/krateron-big-zh-Hans.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Krateron zh-Hant';
+  src: url(/assets/krateron-zh-Hant.woff2) format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: 'Krateron Big zh-Hant';
+  src: url(/assets/krateron-big-zh-Hant.woff2) format('woff2');
+  font-display: block;
+}
+
+/* p is one pixel of the largest heading of a first screen. A scene may set both to whole pixels of the screen, and the
+   tones to its own. Here they are those of a planet of ice. */
+:root {
+  --k: max(1.5px, min(0.2317vh, 0.15625vw));
+  --p: min((100vw - 60 * var(--k)) / 110, 1.5vh);
+  --m: calc(30 * var(--k));
+  --night: #0c0a1e;
+  --shade: #363a82;
+  --quiet: #5f98a8;
+  --snow: #eff9f7;
+  --face: Krateron, monospace;
+  --face-big: 'Krateron Big', monospace;
+}
+@media (width <= 759px), (orientation: portrait) {
+  :root {
+    --k: 1.5px;
+    --m: calc(12 * var(--k));
+    --p: calc((100vw - 2 * var(--m)) / 110);
+  }
+}
+:root:lang(ja) {
+  --face: 'Krateron ja', Krateron, monospace;
+  --face-big: 'Krateron Big ja', 'Krateron Big', monospace;
+}
+:root:lang(ko) {
+  --face: 'Krateron ko', Krateron, monospace;
+  --face-big: 'Krateron Big ko', 'Krateron Big', monospace;
+}
+:root:lang(zh-Hans) {
+  --face: 'Krateron zh-Hans', Krateron, monospace;
+  --face-big: 'Krateron Big zh-Hans', 'Krateron Big', monospace;
+}
+:root:lang(zh-Hant) {
+  --face: 'Krateron zh-Hant', Krateron, monospace;
+  --face-big: 'Krateron Big zh-Hant', 'Krateron Big', monospace;
+}
+
+/* A page of text does not grow with the window. */
+.text {
+  --k: 2px;
+  --m: calc(12 * var(--k));
+}
+@media (width <= 599px) {
+  .text {
+    --k: 1.5px;
+  }
+}
+
+/* What is made of k, once for each k. */
+:root,
+.text {
+  /* type, as size / line and face */
+  --small: calc(13 * var(--k)) / var(--line) var(--face);
+  --big: calc(26 * var(--k)) / calc(28 * var(--k)) var(--face-big);
+  --huge: calc(52 * var(--k)) / calc(48 * var(--k)) var(--face-big);
+  --line: calc(16 * var(--k));
+  /* Bold is the same letter drawn twice, one pixel apart. */
+  --bold: var(--k) 0 currentColor;
+  /* A dark edge around letters that stand on a picture. */
+  --rim:
+    var(--k) 0 var(--night), calc(-1 * var(--k)) 0 var(--night), 0 var(--k) var(--night),
+    0 calc(-1 * var(--k)) var(--night);
+
+  /* space */
+  --s-1: calc(4 * var(--k));
+  --s-2: calc(6 * var(--k));
+  --s-3: calc(12 * var(--k));
+  --s-4: calc(14 * var(--k));
+  --s-5: calc(16 * var(--k));
+  --s-6: calc(18 * var(--k));
+  --s-7: calc(24 * var(--k));
+  --underline: calc(2 * var(--k));
+
+  /* what a finger hits, and a row of a list of links */
+  --touch: 44px;
+  --row: max(40px, calc(17 * var(--k)));
+  --plate: calc(36 * var(--k));
+
+  /* the sheet a text stands on */
+  --w-sheet: calc(430 * var(--k));
+  --sheet-top: calc(27 * var(--k));
+  --sheet-side: calc(20 * var(--k));
+  --sheet-foot: calc(32 * var(--k));
+  --tear: calc(3 * var(--k));
+  --w-name: calc(100 * var(--k));
+  --stars: url(/assets/stars.png) 0 0 / calc(480 * var(--k)) auto;
+
+  /* small drawings */
+  --arrow-w: calc(5 * var(--k));
+  --arrow-h: calc(3 * var(--k));
+  --dot: calc(3 * var(--k));
+
+  /* Corners cut in steps of three pixels. */
+  --a: var(--k);
+  --b: calc(2 * var(--k));
+  --c: calc(3 * var(--k));
+  --x: calc(100% - var(--a));
+  --y: calc(100% - var(--b));
+  --z: calc(100% - var(--c));
+  --cut: polygon(
+    0 var(--c),
+    var(--a) var(--c),
+    var(--a) var(--b),
+    var(--b) var(--b),
+    var(--b) var(--a),
+    var(--c) var(--a),
+    var(--c) 0,
+    var(--z) 0,
+    var(--z) var(--a),
+    var(--y) var(--a),
+    var(--y) var(--b),
+    var(--x) var(--b),
+    var(--x) var(--c),
+    100% var(--c),
+    100% var(--z),
+    var(--x) var(--z),
+    var(--x) var(--y),
+    var(--y) var(--y),
+    var(--y) var(--x),
+    var(--z) var(--x),
+    var(--z) 100%,
+    var(--c) 100%,
+    var(--c) var(--x),
+    var(--b) var(--x),
+    var(--b) var(--y),
+    var(--a) var(--y),
+    var(--a) var(--z),
+    0 var(--z)
+  );
+
+  --h-page: 100vh;
+  --h-screen: 100svh;
+}
+.text {
+  --line: calc(17 * var(--k));
+}
+@media (width <= 599px) {
+  .text {
+    --sheet-side: calc(16 * var(--k));
+  }
+}
+/* motion, in steps as the pictures of a game */
+:root {
+  --fall: 0.42s;
+  --fall-after: 70ms;
+  --beat: 4s;
+}

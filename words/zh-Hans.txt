@@ -109,16 +109,16 @@ privacy.site.usa: 美国
 privacy.site.usa.text: Vercel和Cloudflare已获得欧盟-美国数据隐私框架认证（GDPR第45条）。Cloudflare依据合同为我们工作（GDPR第28条）。另有标准合同条款作为后盾（GDPR第46条）。
 privacy.site.cookies: 我们不设置Cookie，也不从其他网站加载任何内容。我们的画面文件存放在Vercel，可能从那里的地址加载。只有当Vercel或Cloudflare将某次访问视为攻击时，它才可能要求进行验证，并设置一个Cookie来记住验证结果。详见：[Vercel隐私声明](https://vercel.com/legal/privacy-notice)、[Cloudflare隐私政策]({cloudflare})。
 
-privacy.survey: 意见表
-privacy.survey.text: 本网站的一个页面上有关于游戏的意见表。填写出于自愿，且不记名。请不要在其中写姓名和地址。
+privacy.survey: 问卷
+privacy.survey.text: 本网站的一个页面上有关于游戏的问卷。填写出于自愿，且为匿名。请不要在其中写姓名和地址。
 privacy.survey.what: 我们保存什么
-privacy.survey.what.text: 您填写的内容、是哪一份意见表、语言和日期。我们不保存您的姓名、邮箱地址、IP地址或浏览器信息。因此我们无法知道哪些内容是您写的。
+privacy.survey.what.text: 您的回答、是哪一份问卷、语言和日期。我们不保存您的姓名、邮箱地址、IP地址或浏览器信息。因此我们无法知道哪些回答是您的。
 privacy.survey.why: 用途
-privacy.survey.why.text: 用于改进游戏。这是我们的正当利益（GDPR第6条第1款f项）。如果从内容中仍能看出您是谁，我们以此为依据。
+privacy.survey.why.text: 用于改进游戏。这是我们的正当利益（GDPR第6条第1款f项）。如果从回答中仍能看出您是谁，我们以此为依据。
 privacy.survey.long: 保存多久
-privacy.survey.long.text: 365天。之后会自动删除。
+privacy.survey.long.text: 365天。之后，回答会自动删除。
 privacy.survey.where: 保存在哪里
-privacy.survey.where.text: 和其他请求一样，您填写的内容经由Vercel进入本网站的数据库。该数据库由Databricks, Inc.（One Sansome St., Suite 2900, San Francisco, CA 94104, 美国）以Neon之名依据合同为我们运营（GDPR第28条）。Databricks已获得欧盟-美国数据隐私框架认证（GDPR第45条）。另有标准合同条款作为后盾（GDPR第46条）。详见：[Databricks隐私声明](https://www.databricks.com/legal/privacynotice)。
+privacy.survey.where.text: 和其他请求一样，您的回答经由Vercel进入本网站的数据库。该数据库由Databricks, Inc.（One Sansome St., Suite 2900, San Francisco, CA 94104, 美国）以Neon之名依据合同为我们运营（GDPR第28条）。Databricks已获得欧盟-美国数据隐私框架认证（GDPR第45条）。另有标准合同条款作为后盾（GDPR第46条）。详见：[Databricks隐私声明](https://www.databricks.com/legal/privacynotice)。
 
 privacy.write: 如果您~写信给我们
 privacy.write.mail: 邮件

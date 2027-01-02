@@ -109,16 +109,16 @@ privacy.site.usa: 米国
 privacy.site.usa.text: VercelとCloudflareは、EU-米国データプライバシーフレームワークの認証を受けています（GDPR第45条）。Cloudflareは、契約に基づいて当方のために業務を行います（GDPR第28条）。その裏付けとして、標準契約条項があります（GDPR第46条）。
 privacy.site.cookies: 当方はCookieを設定せず、ほかのサイトから何も読み込みません。当方の画像はVercelにあり、そのアドレスから読み込まれることがあります。VercelまたはCloudflareがアクセスを攻撃と見なした場合にのみ、確認を求め、その結果を記憶するCookieを設定することがあります。詳しくは[Vercelのプライバシーポリシー](https://vercel.com/legal/privacy-notice)と[Cloudflareのプライバシーポリシー]({cloudflare})をご覧ください。
 
-privacy.survey: ゲームへの~ご意見
-privacy.survey.text: このサイトには、ゲームについてのご意見をうかがう質問のページが1つあります。書くかどうかは自由です。お名前は要らず、どなたが書いたかは当方には分かりません。名前や住所は書かないでください。
+privacy.survey: アンケート
+privacy.survey.text: このサイトの1つのページに、ゲームについてのアンケートがあります。回答は任意で、匿名です。名前や住所は書かないでください。
 privacy.survey.what: 保管するもの
-privacy.survey.what.text: お書きいただいた内容、どの質問のページか、言語、日付。お名前、メールアドレス、IPアドレス、ブラウザは保管しません。そのため、どれがお客様の書いたものか、当方には分かりません。
+privacy.survey.what.text: 回答の内容、どのアンケートか、言語、日付。お名前、メールアドレス、IPアドレス、ブラウザは保管しません。そのため、どれがお客様の回答か、当方には分かりません。
 privacy.survey.why: 目的
-privacy.survey.why.text: ゲームをよりよくするためです。これは当方の正当な利益です（GDPR第6条第1項(f)）。それでも内容からお客様がどなたか分かる場合、当方はこれを根拠とします。
+privacy.survey.why.text: ゲームをよりよくするためです。これは当方の正当な利益です（GDPR第6条第1項(f)）。それでも回答からお客様がどなたか分かる場合、当方はこれを根拠とします。
 privacy.survey.long: 保管期間
-privacy.survey.long.text: 365日です。その後、自動で削除されます。
+privacy.survey.long.text: 365日です。その後、回答は自動で削除されます。
 privacy.survey.where: 保管場所
-privacy.survey.where.text: お書きいただいた内容は、ほかのリクエストと同じようにVercelを経て、このサイトのデータの保管先に入ります。この保管先は、Databricks, Inc.（One Sansome St., Suite 2900, San Francisco, CA 94104, 米国）が、Neonという名前で、契約に基づいて当方のために運営しています（GDPR第28条）。Databricksは、EU-米国データプライバシーフレームワークの認証を受けています（GDPR第45条）。その裏付けとして、標準契約条項があります（GDPR第46条）。詳しくは[Databricksのプライバシーポリシー](https://www.databricks.com/legal/privacynotice)をご覧ください。
+privacy.survey.where.text: 回答は、ほかのリクエストと同じようにVercelを経て、このサイトのデータベースに入ります。このデータベースは、Databricks, Inc.（One Sansome St., Suite 2900, San Francisco, CA 94104, 米国）が、Neonという名前で、契約に基づいて当方のために運営しています（GDPR第28条）。Databricksは、EU-米国データプライバシーフレームワークの認証を受けています（GDPR第45条）。その裏付けとして、標準契約条項があります（GDPR第46条）。詳しくは[Databricksのプライバシーポリシー](https://www.databricks.com/legal/privacynotice)をご覧ください。
 
 privacy.write: 当方に~連絡する場合
 privacy.write.mail: メール
